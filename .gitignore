@@ -22,3 +22,8 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Agent workspace files
+/.agents
+PROJECT.md
+TEST_INFRA.md
