@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureUserRole::class,
             'auth.custom' => \App\Http\Middleware\AuthenticateCustom::class,
+            'admin.web' => \App\Http\Middleware\AdminWebMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
