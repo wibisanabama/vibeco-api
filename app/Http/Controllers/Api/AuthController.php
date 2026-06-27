@@ -110,4 +110,36 @@ class AuthController extends Controller
 
         return $data;
     }
+
+    /**
+     * Student Login returning JWT.
+     */
+    public function studentLogin(Request $request)
+    {
+        $request->validate([
+            'nis' => 'string|required',
+            'password' => 'string|required',
+        ]);
+
+        $user = User::where('login_identifier', $request->nis)
+            ->where('userable_type', Student::class)
+            ->first();
+
+        if (!$user || !Hash::check($request->password, $user->password)) {
+            return response()->json([
+                'message' => 'Invalid credentials'
+            ], 401);
+        }
+
+        // Generate JWT token
+        $jwtToken = \App\Services\JwtService::generateToken($user->id, [
+            'role' => 'student',
+            'nis' => $request->nis,
+        ]);
+
+        return response()->json([
+            'token' => $jwtToken,
+            'user' => $this->formatUserResponse($user)
+        ]);
+    }
 }

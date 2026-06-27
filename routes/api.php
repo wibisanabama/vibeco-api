@@ -11,8 +11,9 @@ use App\Http\Controllers\Api\VerificationController;
 use App\Http\Controllers\Api\AdminSettingsController;
 
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/student/login', [AuthController::class, 'studentLogin']);
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware('auth.custom')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
 

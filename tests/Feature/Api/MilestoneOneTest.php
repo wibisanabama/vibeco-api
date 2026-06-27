@@ -56,6 +56,32 @@ test('login endpoints authenticate students, teachers, and admins polymorphicall
         ->assertJson(['message' => 'Invalid credentials']);
 });
 
+test('student JWT login and JWT authenticated requests work successfully', function () {
+    // 1. Successful student JWT login
+    $response = $this->postJson('/api/student/login', [
+        'nis' => '10001',
+        'password' => 'password',
+    ]);
+    $response->assertStatus(200)
+        ->assertJsonStructure(['token', 'user' => ['id', 'user_id', 'name', 'role', 'nis']]);
+        
+    $jwtToken = $response->json('token');
+    
+    // Ensure the token has 3 parts (is a valid JWT format)
+    expect(count(explode('.', $jwtToken)))->toBe(3);
+
+    // 2. Access /api/me with valid JWT token -> Success
+    $this->withHeader('Authorization', 'Bearer ' . $jwtToken)
+        ->getJson('/api/me')
+        ->assertStatus(200)
+        ->assertJsonPath('user.nis', '10001');
+
+    // 3. Access /api/me with invalid JWT token -> Unauthenticated
+    $this->withHeader('Authorization', 'Bearer ' . $jwtToken . 'invalid')
+        ->getJson('/api/me')
+        ->assertStatus(401);
+});
+
 test('auth middleware endpoints (logout and me) require authentication', function () {
     // Test me when unauthenticated
     $this->getJson('/api/me')->assertStatus(401);
