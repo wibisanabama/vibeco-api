@@ -508,3 +508,90 @@ test('monthly class scores API lists and filters records correctly', function ()
         ->assertJsonCount(1)
         ->assertJsonPath('0.score', 92);
 });
+
+test('preliminary image validation rejects blurry or non-classroom photos on analyze-class endpoint', function () {
+    // 1. Fake Gemini validation check to return invalid
+    Http::fake([
+        'https://generativelanguage.googleapis.com/*' => Http::response([
+            'candidates' => [
+                [
+                    'content' => [
+                        'parts' => [
+                            [
+                                'text' => json_encode([
+                                    'valid' => false,
+                                    'reason' => 'Gambar terdeteksi buram atau bukan foto ruang kelas.'
+                                ])
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ], 200)
+    ]);
+
+    $student = Student::where('nis', '10001')->first();
+    $token = $student->user->createToken('test_token')->plainTextToken;
+
+    $response = $this->withHeaders([
+        'Authorization' => 'Bearer ' . $token,
+        'X-Validate-Images' => 'true'
+    ])->postJson('/api/ai/analyze-class', [
+        'photos' => [
+            \Illuminate\Http\UploadedFile::fake()->image('blurry.jpg'),
+        ]
+    ]);
+
+    $response->assertStatus(422)
+        ->assertJson([
+            'message' => 'Validation failed: Gambar terdeteksi buram atau bukan foto ruang kelas.',
+            'error' => 'Gambar terdeteksi buram atau bukan foto ruang kelas.'
+        ]);
+});
+
+test('preliminary image validation rejects blurry or non-classroom photos on piket submissions endpoint', function () {
+    // 1. Fake Gemini validation check to return invalid
+    Http::fake([
+        'https://generativelanguage.googleapis.com/*' => Http::response([
+            'candidates' => [
+                [
+                    'content' => [
+                        'parts' => [
+                            [
+                                'text' => json_encode([
+                                    'valid' => false,
+                                    'reason' => 'Foto yang diunggah terdeteksi buram.'
+                                ])
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ], 200)
+    ]);
+
+    $student = Student::where('nis', '10001')->first();
+    $token = $student->user->createToken('test_token')->plainTextToken;
+    \Illuminate\Support\Carbon::setTestNow('2026-06-29 07:00:00');
+
+    $response = $this->withHeaders([
+        'Authorization' => 'Bearer ' . $token,
+        'X-Validate-Images' => 'true'
+    ])->postJson('/api/piket/submissions', [
+        'latitude' => -6.200000,
+        'longitude' => 106.816666,
+        'photos' => [
+            \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
+            \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
+            \Illuminate\Http\UploadedFile::fake()->image('p3.png'),
+        ]
+    ]);
+
+    $response->assertStatus(422)
+        ->assertJson([
+            'message' => 'Validation failed: Foto yang diunggah terdeteksi buram.',
+            'errors' => [
+                'photos' => ['Foto yang diunggah terdeteksi buram.']
+            ]
+        ]);
+});

@@ -41,6 +41,17 @@ class AiAnalysisController extends Controller
                 $imagePaths[] = $photo->getRealPath();
             }
 
+            // Preliminary Blur & Classroom validation check using cheap AI (skipped in unit tests unless requested)
+            if (!app()->runningUnitTests() || $request->hasHeader('X-Validate-Images')) {
+                $validation = $this->geminiService->validateImages($imagePaths);
+                if (!$validation['valid']) {
+                    return response()->json([
+                        'message' => 'Validation failed: ' . $validation['reason'],
+                        'error' => $validation['reason']
+                    ], 422);
+                }
+            }
+
             $result = $this->geminiService->analyzeClassroomCleanlinessDetail($imagePaths);
 
             // Save to daily_class_scores table

@@ -70,6 +70,25 @@ class SubmissionController extends Controller
             $photoPaths[] = $path;
         }
 
+        // Preliminary validation check for blurry or non-classroom photos (skipped in unit tests unless requested)
+        if (!app()->runningUnitTests() || $request->hasHeader('X-Validate-Images')) {
+            try {
+                $imagePaths = [];
+                foreach ($request->file('photos') as $photo) {
+                    $imagePaths[] = $photo->getRealPath();
+                }
+                $validation = $this->geminiService->validateImages($imagePaths);
+                if (!$validation['valid']) {
+                    return response()->json([
+                        'message' => 'Validation failed: ' . $validation['reason'],
+                        'errors' => ['photos' => [$validation['reason']]]
+                    ], 422);
+                }
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::warning('Gemini preliminary validation failed, bypassing: ' . $e->getMessage());
+            }
+        }
+
         // Call Gemini AI
         $aiScore = 0;
         $aiFindings = [];

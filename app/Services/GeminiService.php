@@ -291,4 +291,99 @@ class GeminiService
             'saran_perbaikan' => $saranPerbaikan
         ];
     }
+
+    /**
+     * Validate if images are sharp (not blurry) and represent a classroom.
+     *
+     * @param array $imagePaths
+     * @return array ['valid' => bool, 'reason' => string|null]
+     */
+    public function validateImages(array $imagePaths): array
+    {
+        if (empty($this->apiKey)) {
+            throw new Exception("Gemini API key is not configured.");
+        }
+
+        $parts = [
+            [
+                'text' => "Analyze the provided image(s). Determine if any of the images are: \n" .
+                          "1. Extremely blurry or low quality.\n" .
+                          "2. NOT pictures of a school classroom (e.g. random objects, outdoor landscapes, documents, selfies, people's faces as primary content).\n\n" .
+                          "Respond ONLY with a JSON object matching this schema:\n" .
+                          "{\n" .
+                          "  \"valid\": true/false,\n" .
+                          "  \"reason\": \"Detailed explanation in Indonesian why it is invalid, or empty string if valid\"\n" .
+                          "}"
+            ]
+        ];
+
+        foreach ($imagePaths as $path) {
+            $realPath = is_string($path) ? $path : (method_exists($path, 'getRealPath') ? $path->getRealPath() : null);
+            if (!$realPath || !file_exists($realPath)) {
+                continue;
+            }
+
+            $mimeType = mime_content_type($realPath) ?: 'image/jpeg';
+            $base64Data = base64_encode(file_get_contents($realPath));
+
+            $parts[] = [
+                'inlineData' => [
+                    'mimeType' => $mimeType,
+                    'data' => $base64Data
+                ]
+            ];
+        }
+
+        if (count($parts) === 1) {
+            throw new Exception("No valid images provided for validation.");
+        }
+
+        $response = Http::timeout(20)
+            ->post("https://generativelanguage.googleapis.com/v1beta/models/{$this->model}:generateContent?key={$this->apiKey}", [
+                'contents' => [
+                    [
+                        'parts' => $parts
+                    ]
+                ],
+                'generationConfig' => [
+                    'responseMimeType' => 'application/json',
+                    'responseSchema' => [
+                        'type' => 'OBJECT',
+                        'properties' => [
+                            'valid' => [
+                                'type' => 'BOOLEAN',
+                                'description' => 'Whether the images are sharp and represent a classroom'
+                            ],
+                            'reason' => [
+                                'type' => 'STRING',
+                                'description' => 'Explanation in Indonesian if invalid, or empty string'
+                            ]
+                        ],
+                        'required' => ['valid', 'reason']
+                    ]
+                ]
+            ]);
+
+        if ($response->failed()) {
+            Log::warning('Gemini API image validation check failed, defaulting to valid: ' . $response->reason());
+            return ['valid' => true, 'reason' => null];
+        }
+
+        $result = $response->json();
+        $responseText = $result['candidates'][0]['content']['parts'][0]['text'] ?? null;
+
+        if (!$responseText) {
+            return ['valid' => true, 'reason' => null];
+        }
+
+        $parsed = json_decode($responseText, true);
+        if (json_last_error() !== JSON_ERROR_NONE || !isset($parsed['valid'])) {
+            return ['valid' => true, 'reason' => null];
+        }
+
+        return [
+            'valid' => (bool) $parsed['valid'],
+            'reason' => $parsed['valid'] ? null : (string) ($parsed['reason'] ?? 'Gambar terdeteksi buram atau bukan foto ruang kelas.')
+        ];
+    }
 }
