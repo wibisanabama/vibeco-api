@@ -58,6 +58,20 @@ class AiAnalysisController extends Controller
                 ]
             );
 
+            // Recalculate monthly class score
+            $today = \Carbon\Carbon::today();
+            $year = $today->year;
+            $month = $today->month;
+            $averageScore = \App\Models\DailyClassScore::where('school_class_id', $student->school_class_id)
+                ->whereYear('date', $year)
+                ->whereMonth('date', $month)
+                ->avg('score') ?? 0;
+
+            \App\Models\MonthlyClassScore::updateOrCreate(
+                ['school_class_id' => $student->school_class_id, 'year' => $year, 'month' => $month],
+                ['score' => (int) round($averageScore)]
+            );
+
             return response()->json($result);
         } catch (Exception $e) {
             return response()->json([

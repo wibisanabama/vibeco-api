@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\RankingController;
 use App\Http\Controllers\Api\VerificationController;
 use App\Http\Controllers\Api\AdminSettingsController;
 use App\Http\Controllers\Api\AiAnalysisController;
+use App\Http\Controllers\Api\MonthlyClassScoreController;
 
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/student/login', [AuthController::class, 'studentLogin']);
@@ -20,6 +21,7 @@ Route::middleware('auth.custom')->group(function () {
     
     // AI Classroom Analysis
     Route::post('/ai/analyze-class', [AiAnalysisController::class, 'analyze']);
+    Route::get('/monthly-class-scores', [MonthlyClassScoreController::class, 'index']);
 
     // Submissions & logs
     Route::post('/piket/submissions', [SubmissionController::class, 'store'])->middleware('role:student');

@@ -457,3 +457,54 @@ test('detailed AI classroom analysis API endpoint works and returns correct JSON
         'kategori' => 'Bersih',
     ]);
 });
+
+test('monthly class scores API lists and filters records correctly', function () {
+    // 1. Create dummy monthly scores
+    $student = Student::where('nis', '10001')->first();
+    
+    \App\Models\MonthlyClassScore::create([
+        'school_class_id' => $student->school_class_id,
+        'year' => 2026,
+        'month' => 6,
+        'score' => 88
+    ]);
+    
+    \App\Models\MonthlyClassScore::create([
+        'school_class_id' => $student->school_class_id,
+        'year' => 2026,
+        'month' => 5,
+        'score' => 92
+    ]);
+
+    // 2. Login student
+    $token = $student->user->createToken('test_token')->plainTextToken;
+
+    // 3. Request monthly scores
+    $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        ->getJson('/api/monthly-class-scores');
+
+    $response->assertStatus(200)
+        ->assertJsonCount(2)
+        ->assertJsonStructure([
+            '*' => [
+                'id',
+                'school_class_id',
+                'school_class_name',
+                'year',
+                'month',
+                'score',
+                'created_at',
+                'updated_at'
+            ]
+        ])
+        ->assertJsonPath('0.score', 88)
+        ->assertJsonPath('1.score', 92);
+
+    // 4. Request with filters (month=5)
+    $responseFiltered = $this->withHeader('Authorization', 'Bearer ' . $token)
+        ->getJson('/api/monthly-class-scores?month=5');
+
+    $responseFiltered->assertStatus(200)
+        ->assertJsonCount(1)
+        ->assertJsonPath('0.score', 92);
+});
