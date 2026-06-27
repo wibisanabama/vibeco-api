@@ -26,6 +26,13 @@ class AiAnalysisController extends Controller
             'photos.*' => 'required|image|mimes:jpeg,png,jpg|max:10240', // max 10MB per photo
         ]);
 
+        $student = $request->user()->userable;
+        if (!$student || !($student instanceof \App\Models\Student)) {
+            return response()->json([
+                'message' => 'Unauthorized. Only students can perform classroom AI analysis.'
+            ], 403);
+        }
+
         try {
             $photos = $request->file('photos');
             $imagePaths = [];
@@ -35,6 +42,21 @@ class AiAnalysisController extends Controller
             }
 
             $result = $this->geminiService->analyzeClassroomCleanlinessDetail($imagePaths);
+
+            // Save to daily_class_scores table
+            \App\Models\DailyClassScore::updateOrCreate(
+                [
+                    'school_class_id' => $student->school_class_id,
+                    'date' => \Carbon\Carbon::today()->toDateString(),
+                ],
+                [
+                    'score' => $result['skor_total'],
+                    'kategori' => $result['kategori'],
+                    'aspek_penilaian' => $result['aspek_penilaian'],
+                    'temuan_objek' => $result['temuan_objek'],
+                    'saran_perbaikan' => $result['saran_perbaikan'],
+                ]
+            );
 
             return response()->json($result);
         } catch (Exception $e) {

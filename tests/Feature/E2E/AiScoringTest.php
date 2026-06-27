@@ -403,12 +403,16 @@ test('detailed AI classroom analysis API endpoint works and returns correct JSON
                         'parts' => [
                             [
                                 'text' => json_encode([
-                                    'skor_kerapihan' => 85,
-                                    'skor_kebersihan' => 90,
-                                    'analisis' => [
-                                        'saran_perbaikan' => 'Sapu debu di pojok ruangan.',
-                                        'hal_sudah_baik' => 'Meja dan kursi tersusun rapi.'
-                                    ]
+                                    'skor_total' => 85,
+                                    'kategori' => 'Bersih',
+                                    'aspek_penilaian' => [
+                                        'kebersihan_lantai' => ['skor' => 90, 'catatan' => 'Lantai mengkilap'],
+                                        'kerapian_meja_kursi' => ['skor' => 75, 'catatan' => 'Beberapa berantakan'],
+                                        'kebersihan_papan_tulis' => ['skor' => 100, 'catatan' => 'Bersih total'],
+                                        'manajemen_sampah' => ['skor' => 70, 'catatan' => 'Tempat sampah terisi setengah']
+                                    ],
+                                    'temuan_objek' => ['Botol plastik'],
+                                    'saran_perbaikan' => ['Rapikan kursi']
                                 ])
                             ]
                         ]
@@ -434,11 +438,22 @@ test('detailed AI classroom analysis API endpoint works and returns correct JSON
     // 4. Assert success and structure
     $response->assertStatus(200)
         ->assertJson([
-            'skor_kerapihan' => 85,
-            'skor_kebersihan' => 90,
-            'analisis' => [
-                'saran_perbaikan' => 'Sapu debu di pojok ruangan.',
-                'hal_sudah_baik' => 'Meja dan kursi tersusun rapi.'
-            ]
+            'skor_total' => 85,
+            'kategori' => 'Bersih',
+            'aspek_penilaian' => [
+                'kebersihan_lantai' => ['skor' => 90, 'catatan' => 'Lantai mengkilap'],
+                'kerapian_meja_kursi' => ['skor' => 75, 'catatan' => 'Beberapa berantakan'],
+                'kebersihan_papan_tulis' => ['skor' => 100, 'catatan' => 'Bersih total'],
+                'manajemen_sampah' => ['skor' => 70, 'catatan' => 'Tempat sampah terisi setengah']
+            ],
+            'temuan_objek' => ['Botol plastik'],
+            'saran_perbaikan' => ['Rapikan kursi']
         ]);
+
+    $this->assertDatabaseHas('daily_class_scores', [
+        'school_class_id' => $student->school_class_id,
+        'date' => \Carbon\Carbon::today()->toDateString() . ' 00:00:00',
+        'score' => 85,
+        'kategori' => 'Bersih',
+    ]);
 });

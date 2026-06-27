@@ -16,11 +16,18 @@ class DailyClassScore extends Model
         'school_class_id',
         'date',
         'score',
+        'kategori',
+        'aspek_penilaian',
+        'temuan_objek',
+        'saran_perbaikan',
     ];
 
     protected $casts = [
         'date' => 'date',
         'score' => 'integer',
+        'aspek_penilaian' => 'array',
+        'temuan_objek' => 'array',
+        'saran_perbaikan' => 'array',
     ];
 
     public function schoolClass(): BelongsTo

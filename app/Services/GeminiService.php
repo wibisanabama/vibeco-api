@@ -123,7 +123,7 @@ class GeminiService
     }
 
     /**
-     * Detailed classroom cleanliness analysis with neatness and suggestions.
+     * Detailed classroom cleanliness analysis with custom categories and object findings.
      *
      * @param array $imagePaths
      * @return array
@@ -137,13 +137,17 @@ class GeminiService
         $parts = [
             [
                 'text' => "You are an AI inspector for school cleanliness and neatness. " .
-                          "Analyze the provided images of a classroom. " .
-                          "Rate two aspects on a scale from 0 to 100:\n" .
-                          "1. Neatness (Kerapihan) - how organized, aligned, and tidy the furniture/items are.\n" .
-                          "2. Cleanliness (Kebersihan) - how free of dust, dirt, stains, and trash the area is.\n\n" .
+                          "Analyze the provided images of a classroom.\n\n" .
                           "Provide specific details in Indonesian language:\n" .
-                          "- 'saran_perbaikan': text containing suggestions on what needs to be cleaned or tidied up.\n" .
-                          "- 'hal_sudah_baik': text highlighting the positive aspects that are already clean/tidy.\n\n" .
+                          "- 'skor_total': overall score from 0 to 100.\n" .
+                          "- 'kategori': category based on score (e.g. 'Sangat Bersih', 'Bersih', 'Cukup Bersih', 'Kotor').\n" .
+                          "- 'aspek_penilaian': evaluate four aspects:\n" .
+                          "  1. 'kebersihan_lantai' (skor 0-100, catatan: description)\n" .
+                          "  2. 'kerapian_meja_kursi' (skor 0-100, catatan: description)\n" .
+                          "  3. 'kebersihan_papan_tulis' (skor 0-100, catatan: description)\n" .
+                          "  4. 'manajemen_sampah' (skor 0-100, catatan: description)\n" .
+                          "- 'temuan_objek': list of specific items/objects found messy or dirty.\n" .
+                          "- 'saran_perbaikan': list of actionable suggestions/steps to improve cleanliness/neatness.\n\n" .
                           "Return your response as a strict JSON object matching the requested schema."
             ]
         ];
@@ -181,30 +185,64 @@ class GeminiService
                     'responseSchema' => [
                         'type' => 'OBJECT',
                         'properties' => [
-                            'skor_kerapihan' => [
+                            'skor_total' => [
                                 'type' => 'INTEGER',
-                                'description' => 'Neatness score from 0 (very messy) to 100 (perfectly organized)'
+                                'description' => 'Overall total score from 0 to 100'
                             ],
-                            'skor_kebersihan' => [
-                                'type' => 'INTEGER',
-                                'description' => 'Cleanliness score from 0 (very dirty) to 100 (perfectly clean)'
+                            'kategori' => [
+                                'type' => 'STRING',
+                                'description' => 'Category based on score'
                             ],
-                            'analisis' => [
+                            'aspek_penilaian' => [
                                 'type' => 'OBJECT',
                                 'properties' => [
-                                    'saran_perbaikan' => [
-                                        'type' => 'STRING',
-                                        'description' => 'Detailed text containing recommendations for improvement in Indonesian'
+                                    'kebersihan_lantai' => [
+                                        'type' => 'OBJECT',
+                                        'properties' => [
+                                            'skor' => ['type' => 'INTEGER'],
+                                            'catatan' => ['type' => 'STRING']
+                                        ],
+                                        'required' => ['skor', 'catatan']
                                     ],
-                                    'hal_sudah_baik' => [
-                                        'type' => 'STRING',
-                                        'description' => 'Detailed text highlighting what is already clean and well-kept in Indonesian'
+                                    'kerapian_meja_kursi' => [
+                                        'type' => 'OBJECT',
+                                        'properties' => [
+                                            'skor' => ['type' => 'INTEGER'],
+                                            'catatan' => ['type' => 'STRING']
+                                        ],
+                                        'required' => ['skor', 'catatan']
+                                    ],
+                                    'kebersihan_papan_tulis' => [
+                                        'type' => 'OBJECT',
+                                        'properties' => [
+                                            'skor' => ['type' => 'INTEGER'],
+                                            'catatan' => ['type' => 'STRING']
+                                        ],
+                                        'required' => ['skor', 'catatan']
+                                    ],
+                                    'manajemen_sampah' => [
+                                        'type' => 'OBJECT',
+                                        'properties' => [
+                                            'skor' => ['type' => 'INTEGER'],
+                                            'catatan' => ['type' => 'STRING']
+                                        ],
+                                        'required' => ['skor', 'catatan']
                                     ]
                                 ],
-                                'required' => ['saran_perbaikan', 'hal_sudah_baik']
+                                'required' => ['kebersihan_lantai', 'kerapian_meja_kursi', 'kebersihan_papan_tulis', 'manajemen_sampah']
+                            ],
+                            'temuan_objek' => [
+                                'type' => 'ARRAY',
+                                'items' => ['type' => 'STRING'],
+                                'description' => 'List of specific messy/dirty items'
+                            ],
+                            'saran_perbaikan' => [
+                                'type' => 'ARRAY',
+                                'items' => ['type' => 'STRING'],
+                                'description' => 'List of suggestions/recommendations'
                             ]
                         ],
-                        'required' => ['skor_kerapihan', 'skor_kebersihan', 'analisis']
+                        'required' => ['skor_total', 'kategori', 'aspek_penilaian', 'temuan_objek', 'saran_perbaikan']
                     ]
                 ]
             ]);
@@ -227,20 +265,21 @@ class GeminiService
         $parsed = json_decode($responseText, true);
 
         if (json_last_error() !== JSON_ERROR_NONE 
-            || !isset($parsed['skor_kerapihan']) 
-            || !isset($parsed['skor_kebersihan']) 
-            || !isset($parsed['analisis'])) {
+            || !isset($parsed['skor_total']) 
+            || !isset($parsed['kategori']) 
+            || !isset($parsed['aspek_penilaian'])
+            || !isset($parsed['temuan_objek'])
+            || !isset($parsed['saran_perbaikan'])) {
             Log::error('Failed to parse detailed Gemini response text', ['text' => $responseText]);
             throw new Exception("Gemini API did not return the expected JSON structure.");
         }
 
         return [
-            'skor_kerapihan' => (int) $parsed['skor_kerapihan'],
-            'skor_kebersihan' => (int) $parsed['skor_kebersihan'],
-            'analisis' => [
-                'saran_perbaikan' => (string) ($parsed['analisis']['saran_perbaikan'] ?? ''),
-                'hal_sudah_baik' => (string) ($parsed['analisis']['hal_sudah_baik'] ?? '')
-            ]
+            'skor_total' => (int) $parsed['skor_total'],
+            'kategori' => (string) $parsed['kategori'],
+            'aspek_penilaian' => (array) $parsed['aspek_penilaian'],
+            'temuan_objek' => (array) $parsed['temuan_objek'],
+            'saran_perbaikan' => (array) $parsed['saran_perbaikan']
         ];
     }
 }

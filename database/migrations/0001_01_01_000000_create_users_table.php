@@ -100,7 +100,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // 8. Daily Class Scores table
         Schema::create('daily_class_scores', function (Blueprint $table) {
             $table->id();
             $table->foreignId('school_class_id')
@@ -108,6 +107,10 @@ return new class extends Migration
                 ->cascadeOnDelete();
             $table->date('date');
             $table->integer('score');
+            $table->string('kategori')->nullable();
+            $table->json('aspek_penilaian')->nullable();
+            $table->json('temuan_objek')->nullable();
+            $table->json('saran_perbaikan')->nullable();
             $table->timestamps();
 
             $table->unique(['school_class_id', 'date']);
