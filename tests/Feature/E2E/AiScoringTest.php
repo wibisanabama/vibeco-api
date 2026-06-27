@@ -392,3 +392,53 @@ test('T3_COMB_03: End-to-end score lifecycle: upload -> Gemini scores -> teacher
         ->and($submission->final_score)->toBe(90)
         ->and($submission->notes)->toBe('Cleaned well, adjusted');
 });
+
+test('detailed AI classroom analysis API endpoint works and returns correct JSON structure', function () {
+    // 1. Fake Gemini API response with new detailed schema
+    Http::fake([
+        'https://generativelanguage.googleapis.com/*' => Http::response([
+            'candidates' => [
+                [
+                    'content' => [
+                        'parts' => [
+                            [
+                                'text' => json_encode([
+                                    'skor_kerapihan' => 85,
+                                    'skor_kebersihan' => 90,
+                                    'analisis' => [
+                                        'saran_perbaikan' => 'Sapu debu di pojok ruangan.',
+                                        'hal_sudah_baik' => 'Meja dan kursi tersusun rapi.'
+                                    ]
+                                ])
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ], 200)
+    ]);
+
+    // 2. Login a student
+    $student = Student::where('nis', '10001')->first();
+    $token = $student->user->createToken('test_token')->plainTextToken;
+
+    // 3. Post to the analysis endpoint
+    $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        ->postJson('/api/ai/analyze-class', [
+            'photos' => [
+                \Illuminate\Http\UploadedFile::fake()->image('piket1.jpg'),
+                \Illuminate\Http\UploadedFile::fake()->image('piket2.jpg'),
+            ]
+        ]);
+
+    // 4. Assert success and structure
+    $response->assertStatus(200)
+        ->assertJson([
+            'skor_kerapihan' => 85,
+            'skor_kebersihan' => 90,
+            'analisis' => [
+                'saran_perbaikan' => 'Sapu debu di pojok ruangan.',
+                'hal_sudah_baik' => 'Meja dan kursi tersusun rapi.'
+            ]
+        ]);
+});
