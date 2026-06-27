@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirect empty request to public/
+    RewriteRule ^$ public/ [L]
+    
+    # Rewrite other requests to public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_URI} !deploy\.php
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
