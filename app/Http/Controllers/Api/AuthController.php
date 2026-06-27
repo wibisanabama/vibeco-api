@@ -142,4 +142,36 @@ class AuthController extends Controller
             'user' => $this->formatUserResponse($user)
         ]);
     }
+
+    /**
+     * Teacher Login returning JWT.
+     */
+    public function teacherLogin(Request $request)
+    {
+        $request->validate([
+            'nip' => 'string|required',
+            'password' => 'string|required',
+        ]);
+
+        $user = User::where('login_identifier', $request->nip)
+            ->where('userable_type', Teacher::class)
+            ->first();
+
+        if (!$user || !Hash::check($request->password, $user->password)) {
+            return response()->json([
+                'message' => 'Invalid credentials'
+            ], 401);
+        }
+
+        // Generate JWT token
+        $jwtToken = \App\Services\JwtService::generateToken($user->id, [
+            'role' => 'teacher',
+            'nip' => $request->nip,
+        ]);
+
+        return response()->json([
+            'token' => $jwtToken,
+            'user' => $this->formatUserResponse($user)
+        ]);
+    }
 }

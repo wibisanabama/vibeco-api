@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\MonthlyClassScoreController;
 
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/student/login', [AuthController::class, 'studentLogin']);
+Route::post('/teacher/login', [AuthController::class, 'teacherLogin']);
 
 Route::middleware('auth.custom')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);

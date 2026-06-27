@@ -277,3 +277,35 @@ test('T2_VERIFY_05: Verifying a non-existent submission ID returns 404', functio
     // Note: since findOrFail is used on verify, it throws ModelNotFoundException which yields 404.
     $response->assertStatus(404);
 });
+
+test('teacher login endpoint successfully authenticates and returns JWT token', function () {
+    // 1. Post to teacher login with valid credentials (from seed)
+    $response = $this->postJson('/api/teacher/login', [
+        'nip' => 'T1001',
+        'password' => 'password',
+    ]);
+
+    $response->assertStatus(200)
+        ->assertJsonStructure([
+            'token',
+            'user' => [
+                'id',
+                'user_id',
+                'name',
+                'role',
+                'nip',
+                'is_plh',
+                'is_homeroom',
+            ]
+        ])
+        ->assertJsonPath('user.role', 'teacher')
+        ->assertJsonPath('user.nip', 'T1001');
+
+    // 2. Try with invalid password
+    $responseInvalid = $this->postJson('/api/teacher/login', [
+        'nip' => 'T1001',
+        'password' => 'wrong-password',
+    ]);
+
+    $responseInvalid->assertStatus(401);
+});
