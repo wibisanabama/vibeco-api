@@ -54,6 +54,11 @@ class PiketSubmission extends Model
         return $this->belongsTo(Teacher::class, 'verified_by');
     }
 
+    public function dailyClassScore(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(DailyClassScore::class, 'piket_submission_id');
+    }
+
     protected static function booted()
     {
         static::saved(function ($submission) {
@@ -83,11 +88,13 @@ class PiketSubmission extends Model
             ->first();
 
         $scoreValue = 0;
+        $submissionId = null;
 
         if ($submission) {
             if ($submission->status === 'approved' || $submission->status === 'adjusted') {
                 $scoreValue = $submission->final_score ?? $submission->ai_score ?? 0;
             }
+            $submissionId = $submission->id;
         }
 
         $dailyScore = DailyClassScore::where('school_class_id', $schoolClassId)
@@ -95,12 +102,16 @@ class PiketSubmission extends Model
             ->first();
 
         if ($dailyScore) {
-            $dailyScore->update(['score' => $scoreValue]);
+            $dailyScore->update([
+                'score' => $scoreValue,
+                'piket_submission_id' => $submissionId
+            ]);
         } else {
             DailyClassScore::create([
                 'school_class_id' => $schoolClassId,
                 'date' => $date,
-                'score' => $scoreValue
+                'score' => $scoreValue,
+                'piket_submission_id' => $submissionId
             ]);
         }
 

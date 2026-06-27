@@ -14,6 +14,7 @@ class DailyClassScore extends Model
 
     protected $fillable = [
         'school_class_id',
+        'piket_submission_id',
         'date',
         'score',
         'kategori',
@@ -33,5 +34,10 @@ class DailyClassScore extends Model
     public function schoolClass(): BelongsTo
     {
         return $this->belongsTo(SchoolClass::class, 'school_class_id');
+    }
+
+    public function piketSubmission(): BelongsTo
+    {
+        return $this->belongsTo(PiketSubmission::class, 'piket_submission_id');
     }
 }

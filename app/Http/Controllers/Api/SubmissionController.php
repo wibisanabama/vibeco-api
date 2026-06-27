@@ -71,18 +71,17 @@ class SubmissionController extends Controller
         }
 
         // Call Gemini AI
-        $aiScore = null;
-        $aiFindings = null;
+        $aiScore = 0;
+        $aiFindings = [];
         $status = 'pending';
+        $detailedResult = null;
 
         try {
-            $aiResult = $this->geminiService->analyzeCleanliness($request->file('photos'));
-            $aiScore = max(0, min(100, (int) $aiResult['score']));
-            $aiFindings = $aiResult['findings'];
+            $detailedResult = $this->geminiService->analyzeClassroomCleanlinessDetail($request->file('photos'));
+            $aiScore = max(0, min(100, (int) $detailedResult['skor_total']));
+            $aiFindings = $detailedResult['temuan_objek'];
         } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::warning('Gemini AI scoring failed, falling back: ' . $e->getMessage());
-            $aiScore = 0;
-            $aiFindings = [];
+            \Illuminate\Support\Facades\Log::warning('Gemini AI detailed scoring failed, falling back: ' . $e->getMessage());
             $status = 'pending_ai';
         }
 
@@ -99,6 +98,29 @@ class SubmissionController extends Controller
             'status' => $status,
         ]);
 
+        if ($detailedResult) {
+            // Save detailed scores directly to daily_class_scores using whereDate to avoid SQLite formatting conflicts
+            $dailyScore = \App\Models\DailyClassScore::where('school_class_id', $student->school_class_id)
+                ->whereDate('date', $dateStr)
+                ->first();
+
+            $updateData = [
+                'piket_submission_id' => $submission->id,
+                'kategori' => $detailedResult['kategori'],
+                'aspek_penilaian' => $detailedResult['aspek_penilaian'],
+                'temuan_objek' => $detailedResult['temuan_objek'],
+                'saran_perbaikan' => $detailedResult['saran_perbaikan'],
+            ];
+
+            if ($dailyScore) {
+                $dailyScore->update($updateData);
+            } else {
+                \App\Models\DailyClassScore::create(array_merge([
+                    'school_class_id' => $student->school_class_id,
+                    'date' => $dateStr,
+                ], $updateData));
+            }
+        }
 
         return response()->json([
             'submission_id' => $submission->id,
@@ -116,7 +138,7 @@ class SubmissionController extends Controller
         $user = $request->user();
         $userable = $user->userable;
 
-        $query = PiketSubmission::with(['student', 'schoolClass', 'verifier']);
+        $query = PiketSubmission::with(['student', 'schoolClass', 'verifier', 'dailyClassScore']);
 
         if ($userable instanceof Student) {
             // Students can only see their own class's history
@@ -144,7 +166,7 @@ class SubmissionController extends Controller
      */
     public function show($id)
     {
-        $submission = PiketSubmission::with(['student', 'schoolClass', 'verifier'])->findOrFail($id);
+        $submission = PiketSubmission::with(['student', 'schoolClass', 'verifier', 'dailyClassScore'])->findOrFail($id);
         return response()->json($submission);
     }
 }

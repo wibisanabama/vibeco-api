@@ -105,6 +105,10 @@ return new class extends Migration
             $table->foreignId('school_class_id')
                 ->constrained('school_classes')
                 ->cascadeOnDelete();
+            $table->foreignId('piket_submission_id')
+                ->nullable()
+                ->constrained('piket_submissions')
+                ->nullOnDelete();
             $table->date('date');
             $table->integer('score');
             $table->string('kategori')->nullable();
