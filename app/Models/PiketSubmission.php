@@ -26,6 +26,7 @@ class PiketSubmission extends Model
         'verified_at',
         'final_score',
         'notes',
+        'attendance',
     ];
 
     protected $casts = [
@@ -37,6 +38,7 @@ class PiketSubmission extends Model
         'longitude' => 'float',
         'ai_score' => 'integer',
         'final_score' => 'integer',
+        'attendance' => 'array',
     ];
 
     public function student(): BelongsTo

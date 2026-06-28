@@ -104,6 +104,33 @@ class SubmissionController extends Controller
             $status = 'pending_ai';
         }
 
+        // Parse attendance parameter
+        $attendanceIds = $request->input('attendance', []);
+        if (is_string($attendanceIds)) {
+            $attendanceIds = json_decode($attendanceIds, true) ?? [];
+        }
+
+        // Fetch all students scheduled for duty today in this class
+        $todayDayOfWeek = $now->format('l'); // e.g. Monday
+        $scheduledStudentIds = \App\Models\PiketTeam::where('school_class_id', $student->school_class_id)
+            ->where('day_of_week', $todayDayOfWeek)
+            ->pluck('student_id')
+            ->toArray();
+
+        $attendanceData = [];
+        if (!empty($scheduledStudentIds)) {
+            $scheduledStudents = \App\Models\Student::whereIn('id', $scheduledStudentIds)->get();
+            foreach ($scheduledStudents as $s) {
+                $present = in_array($s->id, $attendanceIds) || in_array((string)$s->id, $attendanceIds);
+                $attendanceData[] = [
+                    'student_id' => $s->id,
+                    'name' => $s->name,
+                    'nis' => $s->nis,
+                    'present' => $present
+                ];
+            }
+        }
+
         // Save submission
         $submission = PiketSubmission::create([
             'student_id' => $student->id,
@@ -115,6 +142,7 @@ class SubmissionController extends Controller
             'ai_score' => $aiScore,
             'ai_findings' => $aiFindings,
             'status' => $status,
+            'attendance' => $attendanceData,
         ]);
 
         if ($detailedResult) {

@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\SchoolClass;
 use App\Models\Student;
+use App\Models\PiketTeam;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ScheduleController extends Controller
@@ -260,5 +262,38 @@ class ScheduleController extends Controller
         $team->update(['day_of_week' => $request->day_of_week]);
 
         return response()->json(['message' => 'Schedule updated successfully.']);
+    }
+
+    /**
+     * Get the list of students scheduled for piket duty today.
+     */
+    public function todayDuty(Request $request)
+    {
+        $user = $request->user();
+        $student = $user->userable;
+
+        if (!$student || !($student instanceof Student)) {
+            return response()->json([
+                'message' => 'Only students can access today\'s duty list.'
+            ], 403);
+        }
+
+        $todayDayOfWeek = Carbon::now()->format('l'); // e.g. Monday
+        
+        $teams = PiketTeam::with('student')
+            ->where('school_class_id', $student->school_class_id)
+            ->where('day_of_week', $todayDayOfWeek)
+            ->get();
+
+        return response()->json([
+            'day_of_week' => $todayDayOfWeek,
+            'students' => $teams->map(function ($team) {
+                return [
+                    'id' => $team->student_id,
+                    'nis' => $team->student->nis ?? null,
+                    'name' => $team->student->name ?? null,
+                ];
+            })
+        ]);
     }
 }

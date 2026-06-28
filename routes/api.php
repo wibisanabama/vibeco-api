@@ -50,6 +50,7 @@ Route::middleware('auth.custom')->group(function () {
     // Schedules
     Route::get('/schedule', [ScheduleController::class, 'index']);
     Route::get('/schedule/my-team', [ScheduleController::class, 'myTeam'])->middleware('role:student');
+    Route::get('/piket/today-duty', [ScheduleController::class, 'todayDuty'])->middleware('role:student');
     Route::post('/piket/teams', [ScheduleController::class, 'storeTeam'])->middleware('role:teacher');
     Route::post('/piket/teams/{id}/students', [ScheduleController::class, 'assignStudents'])->middleware('role:teacher');
     Route::post('/piket/schedule', [ScheduleController::class, 'storeSchedule'])->middleware('role:teacher');

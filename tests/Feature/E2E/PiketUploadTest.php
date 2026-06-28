@@ -703,3 +703,65 @@ test('T3_COMB_02: Geofencing + Time Window combination rules', function () {
 
     $response2->assertStatus(403);
 });
+
+test('today duty list endpoint successfully returns students scheduled for today', function () {
+    Carbon::setTestNow('2026-06-29 07:00:00'); // 2026-06-29 is Monday
+    $student = Student::where('nis', '242510037')->first(); // Scheduled on Monday
+    $token = $student->user->createToken('test-token')->plainTextToken;
+
+    $response = $this->withHeaders([
+        'Authorization' => "Bearer $token",
+    ])->getJson('/api/piket/today-duty');
+
+    $response->assertStatus(200)
+        ->assertJsonStructure([
+            'day_of_week',
+            'students' => [
+                '*' => ['id', 'nis', 'name']
+            ]
+        ])
+        ->assertJsonPath('day_of_week', 'Monday')
+        ->assertJsonCount(4, 'students'); // Fake student 10001 + Real students 242510037, 242510038, 242510039
+});
+
+test('photo upload saves attendance checklist successfully', function () {
+    Carbon::setTestNow('2026-06-29 07:00:00'); // Monday
+    // Real student scheduled on Monday
+    $student = Student::where('nis', '242510037')->first();
+    $token = $student->user->createToken('test-token')->plainTextToken;
+
+    // We checkbox ADIFTYA (242510037) and ALYANDRA (242510038) as present, but NOT ANDHIKA (242510039)
+    $adiftya = Student::where('nis', '242510037')->firstOrFail();
+    $alyandra = Student::where('nis', '242510038')->firstOrFail();
+    $andhika = Student::where('nis', '242510039')->firstOrFail();
+
+    $response = $this->withHeaders([
+        'Authorization' => "Bearer $token",
+    ])->postJson('/api/piket/submissions', [
+        'latitude' => -6.200000,
+        'longitude' => 106.816666,
+        'photos' => [
+            UploadedFile::fake()->image('p1.png'),
+            UploadedFile::fake()->image('p2.png'),
+            UploadedFile::fake()->image('p3.png'),
+        ],
+        'attendance' => [$adiftya->id, $alyandra->id]
+    ]);
+
+    $response->assertStatus(201);
+
+    $submission = PiketSubmission::latest()->first();
+    
+    // Check that attendance data was parsed and saved
+    $attendance = $submission->attendance;
+    
+    // Convert to lookup map
+    $attendanceMap = [];
+    foreach ($attendance as $item) {
+        $attendanceMap[$item['nis']] = $item['present'];
+    }
+
+    expect($attendanceMap['242510037'])->toBeTrue();
+    expect($attendanceMap['242510038'])->toBeTrue();
+    expect($attendanceMap['242510039'])->toBeFalse();
+});
