@@ -76,7 +76,8 @@ class DatabaseSeeder extends Seeder
             'homeroom_teacher_id' => null,
         ]);
 
-        // 4. 15 Students: 5 per class (NIS: 10001-10005, 11001-11005, 12001-12005, password: password).
+        // 4. Seed 15 FAKE students: 5 per class (NIS: 10001-10005, 11001-11005, 12001-12005, password: password)
+        // This is required for existing automated E2E tests to pass.
         $students10A = [];
         for ($i = 1; $i <= 5; $i++) {
             $nis = '1000' . $i;
@@ -131,10 +132,9 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 5. Piket Teams: Monday to Friday teams per class, each assigning exactly 1 student of that class.
+        // 5. Seed FAKE Piket Teams (Monday to Friday, 1 student per day)
         $days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
-        // Class 10-A
         foreach ($days as $index => $day) {
             PiketTeam::create([
                 'school_class_id' => $class10A->id,
@@ -143,7 +143,6 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // Class 11-A
         foreach ($days as $index => $day) {
             PiketTeam::create([
                 'school_class_id' => $class11A->id,
@@ -152,13 +151,62 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // Class 12-A
         foreach ($days as $index => $day) {
             PiketTeam::create([
                 'school_class_id' => $class12A->id,
                 'day_of_week' => $day,
                 'student_id' => $students12A[$index]->id,
             ]);
+        }
+
+        // 6. Seed 15 REAL students in Class 10-A (from user's request)
+        $realStudents = [
+            ['nis' => '242510037', 'name' => 'ADIFTYA RAHMAD'],
+            ['nis' => '242510038', 'name' => 'ALYANDRA ADHYTIA SOPYAN'],
+            ['nis' => '242510039', 'name' => 'ANDHIKA NOOR HIDAYAT'],
+            ['nis' => '242510040', 'name' => 'BAMA MAULANA WIBISANA'],
+            ['nis' => '242510041', 'name' => 'DIKA PRAYOGA GUNAWAN'],
+            ['nis' => '242510042', 'name' => 'DIMITAR BAYANAKA MUGIZA'],
+            ['nis' => '242510043', 'name' => 'DZAKY FADHILAH RAHMAWAN'],
+            ['nis' => '242510044', 'name' => 'FARIZ DZULHAMI'],
+            ['nis' => '242510045', 'name' => 'IBNU HAMBAL AL BANTANI RCH'],
+            ['nis' => '242510046', 'name' => 'ILISHA NEOLA PINO'],
+            ['nis' => '242510047', 'name' => 'JIBRIL IBNI JUBAIR'],
+            ['nis' => '242510048', 'name' => 'JIHAN FAUZIAH'],
+            ['nis' => '242510049', 'name' => 'KIANO DEVARO RIDHO'],
+            ['nis' => '242510050', 'name' => 'M ARKAN RAIHAN NUGRAHA'],
+            ['nis' => '242510051', 'name' => 'M RAFI NADHIR ABDURRAHMAN'],
+        ];
+
+        $realStudentModels = [];
+        foreach ($realStudents as $data) {
+            $student = Student::create([
+                'nis' => $data['nis'],
+                'name' => $data['name'],
+                'school_class_id' => $class10A->id,
+            ]);
+            $realStudentModels[] = $student;
+
+            User::create([
+                'userable_type' => Student::class,
+                'userable_id' => $student->id,
+                'login_identifier' => $data['nis'],
+                'password' => Hash::make('password'),
+            ]);
+        }
+
+        // 7. Seed REAL Piket Teams (3 students per day, Mon-Fri)
+        foreach ($days as $dayIndex => $dayName) {
+            for ($i = 0; $i < 3; $i++) {
+                $studentIndex = ($dayIndex * 3) + $i;
+                if (isset($realStudentModels[$studentIndex])) {
+                    PiketTeam::create([
+                        'school_class_id' => $class10A->id,
+                        'day_of_week' => $dayName,
+                        'student_id' => $realStudentModels[$studentIndex]->id,
+                    ]);
+                }
+            }
         }
 
         // 6. App settings: upload window 06:00-08:00, school coordinates -6.200000, 106.816666, radius 100m.
