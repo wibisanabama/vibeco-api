@@ -44,3 +44,19 @@ Route::prefix('admin')->group(function () {
         Route::delete('/settings/holidays/{id}', [AdminDashboardController::class, 'deleteHoliday'])->name('admin.settings.holidays.delete');
     });
 });
+
+Route::get('/run-update-time', function () {
+    try {
+        \App\Models\AppSetting::updateOrCreate(
+            ['key' => 'upload_start_time'],
+            ['value' => '08:00']
+        );
+        \App\Models\AppSetting::updateOrCreate(
+            ['key' => 'upload_end_time'],
+            ['value' => '17:00']
+        );
+        return 'Upload window updated to 08:00 - 17:00 successfully!';
+    } catch (\Exception $e) {
+        return 'Error: ' . $e->getMessage();
+    }
+});
