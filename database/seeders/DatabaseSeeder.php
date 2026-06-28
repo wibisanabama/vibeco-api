@@ -176,6 +176,7 @@ class DatabaseSeeder extends Seeder
             ['nis' => '242510049', 'name' => 'KIANO DEVARO RIDHO'],
             ['nis' => '242510050', 'name' => 'M ARKAN RAIHAN NUGRAHA'],
             ['nis' => '242510051', 'name' => 'M RAFI NADHIR ABDURRAHMAN'],
+            ['nis' => '242510065', 'name' => 'PUTRI MAULIDIA YUSUF'],
         ];
 
         $realStudentModels = [];
@@ -207,6 +208,15 @@ class DatabaseSeeder extends Seeder
                     ]);
                 }
             }
+        }
+
+        // Assign PUTRI MAULIDIA YUSUF to Sunday
+        if (isset($realStudentModels[15])) {
+            PiketTeam::create([
+                'school_class_id' => $class10A->id,
+                'day_of_week' => 'Sunday',
+                'student_id' => $realStudentModels[15]->id,
+            ]);
         }
 
         // 6. App settings: upload window 06:00-08:00, school coordinates -6.200000, 106.816666, radius 100m.
