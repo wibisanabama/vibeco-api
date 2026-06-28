@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use App\Models\Student;
+use App\Models\PiketSubmission;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -191,4 +193,33 @@ test('T2_AUTH_05: Student is forbidden from accessing PLH verification queue', f
     ])->getJson('/api/piket/verification-queue');
 
     $response->assertStatus(403);
+});
+
+test('student profile endpoint successfully returns profile data and personal piket history', function () {
+    $student = Student::where('nis', '242510040')->first(); // BAMA MAULANA WIBISANA
+    $user = $student->user;
+    $token = $user->createToken('test-token')->plainTextToken;
+
+    // Create a submission uploaded by this student
+    $submission = PiketSubmission::factory()->create([
+        'student_id' => $student->id,
+        'school_class_id' => $student->school_class_id,
+        'ai_score' => 88,
+        'status' => 'approved',
+        'submission_date' => '2026-06-28',
+    ]);
+
+    $response = $this->withHeaders([
+        'Authorization' => "Bearer $token",
+    ])->getJson('/api/student/profile');
+
+    $response->assertStatus(200)
+        ->assertJson([
+            'nis' => '242510040',
+            'name' => 'BAMA MAULANA WIBISANA',
+            'school_class_name' => '10-A',
+        ])
+        ->assertJsonCount(1, 'piket_history')
+        ->assertJsonPath('piket_history.0.id', $submission->id)
+        ->assertJsonPath('piket_history.0.ai_score', 88);
 });

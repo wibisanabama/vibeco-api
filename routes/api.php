@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\VerificationController;
 use App\Http\Controllers\Api\AdminSettingsController;
 use App\Http\Controllers\Api\AiAnalysisController;
 use App\Http\Controllers\Api\MonthlyClassScoreController;
+use App\Http\Controllers\Api\StudentProfileController;
 
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/student/login', [AuthController::class, 'studentLogin']);
@@ -19,6 +20,7 @@ Route::post('/teacher/login', [AuthController::class, 'teacherLogin']);
 Route::middleware('auth.custom')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+    Route::get('/student/profile', [StudentProfileController::class, 'show'])->middleware('role:student');
     
     // AI Classroom Analysis
     Route::post('/ai/analyze-class', [AiAnalysisController::class, 'analyze']);
