@@ -25,12 +25,17 @@ class SubmissionValidationService
         $dateStr = $dateTime->toDateString();
         $timeStr = $dateTime->format('H:i:s');
 
-        // 1. Sunday check
+        // 1. Sunday check (Allow if student is explicitly scheduled for Sunday piket)
         if ($dateTime->isSunday()) {
-            return [
-                'valid' => false,
-                'message' => 'Piket submissions are not allowed on Sundays.'
-            ];
+            $isOnDutySunday = PiketTeam::where('student_id', $student->id)
+                ->where('day_of_week', 'Sunday')
+                ->exists();
+            if (!$isOnDutySunday) {
+                return [
+                    'valid' => false,
+                    'message' => 'Piket submissions are not allowed on Sundays.'
+                ];
+            }
         }
 
         // 2. Holiday check
