@@ -44,19 +44,3 @@ Route::prefix('admin')->group(function () {
         Route::delete('/settings/holidays/{id}', [AdminDashboardController::class, 'deleteHoliday'])->name('admin.settings.holidays.delete');
     });
 });
-
-Route::get('/run-update-location', function () {
-    try {
-        \App\Models\AppSetting::updateOrCreate(
-            ['key' => 'school_latitude'],
-            ['value' => '-6.826500']
-        );
-        \App\Models\AppSetting::updateOrCreate(
-            ['key' => 'school_longitude'],
-            ['value' => '107.136700']
-        );
-        return 'School coordinates updated to -6.826500, 107.136700 successfully!';
-    } catch (\Exception $e) {
-        return 'Error: ' . $e->getMessage();
-    }
-});
