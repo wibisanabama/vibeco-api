@@ -277,3 +277,46 @@ test('T3_COMB_06: Piket Schedule RBAC rules', function () {
 
     $this->assertTrue(in_array($response->status(), [200, 201]));
 });
+
+test('T4_CRUD_01: Show schedule details', function () {
+    $student = Student::where('nis', '10001')->first();
+    $team = PiketTeam::where('school_class_id', $student->school_class_id)->first();
+
+    $token = $student->user->createToken('test-token')->plainTextToken;
+
+    $response = $this->withHeaders([
+        'Authorization' => "Bearer $token",
+    ])->getJson("/api/piket/schedule/{$team->id}");
+
+    $response->assertStatus(200)
+        ->assertJsonStructure([
+            'id',
+            'school_class_id',
+            'school_class_name',
+            'day_of_week',
+            'student_id',
+            'student_name',
+            'student_nis',
+        ]);
+});
+
+test('T4_CRUD_02: Delete schedule item by homeroom teacher', function () {
+    $teacher = Teacher::where('nip', 'T1002')->first(); // Homeroom of 10-A
+    $user = $teacher->user;
+    $class = $teacher->homeroomClass;
+    
+    $team = PiketTeam::create([
+        'school_class_id' => $class->id,
+        'day_of_week' => 'Saturday',
+        'student_id' => null,
+    ]);
+
+    $token = $user->createToken('test-token')->plainTextToken;
+
+    $response = $this->withHeaders([
+        'Authorization' => "Bearer $token",
+    ])->deleteJson("/api/piket/schedule/{$team->id}");
+
+    $response->assertStatus(200);
+    $this->assertDatabaseMissing('piket_teams', ['id' => $team->id]);
+});

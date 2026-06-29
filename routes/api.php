@@ -56,7 +56,9 @@ Route::middleware('auth.custom')->group(function () {
     Route::post('/piket/teams', [ScheduleController::class, 'storeTeam'])->middleware('role:teacher');
     Route::post('/piket/teams/{id}/students', [ScheduleController::class, 'assignStudents'])->middleware('role:teacher');
     Route::post('/piket/schedule', [ScheduleController::class, 'storeSchedule'])->middleware('role:teacher');
+    Route::get('/piket/schedule/{id}', [ScheduleController::class, 'showSchedule']);
     Route::put('/piket/schedule/{id}', [ScheduleController::class, 'updateSchedule'])->middleware('role:teacher');
+    Route::delete('/piket/schedule/{id}', [ScheduleController::class, 'destroySchedule'])->middleware('role:teacher');
 
     // PLH Teacher Verification
     Route::get('/piket/verification-queue', [VerificationController::class, 'queue'])->middleware('role:teacher:plh');

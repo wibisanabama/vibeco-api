@@ -16,7 +16,13 @@ class ScheduleController extends Controller
      */
     public function index(Request $request)
     {
-        $classes = SchoolClass::with('piketTeams.student')->get();
+        $query = SchoolClass::with('piketTeams.student');
+
+        if ($request->has('school_class_id')) {
+            $query->where('id', $request->school_class_id);
+        }
+
+        $classes = $query->get();
 
         $schedule = $classes->map(function ($class) {
             return [
@@ -24,6 +30,7 @@ class ScheduleController extends Controller
                 'class_name' => $class->name,
                 'teams' => $class->piketTeams->map(function ($team) {
                     return [
+                        'id' => $team->id,
                         'day_of_week' => $team->day_of_week,
                         'student_id' => $team->student_id,
                         'student_name' => $team->student->name ?? null,
@@ -63,6 +70,7 @@ class ScheduleController extends Controller
             'class_name' => $class->name,
             'teams' => $class->piketTeams->map(function ($team) {
                 return [
+                    'id' => $team->id,
                     'day_of_week' => $team->day_of_week,
                     'student_id' => $team->student_id,
                     'student_name' => $team->student->name ?? null,
@@ -295,5 +303,44 @@ class ScheduleController extends Controller
                 ];
             })
         ]);
+    }
+
+    /**
+     * Display a single piket schedule item.
+     */
+    public function showSchedule(Request $request, $id)
+    {
+        $team = \App\Models\PiketTeam::with('student', 'schoolClass')->findOrFail($id);
+
+        return response()->json([
+            'id' => $team->id,
+            'school_class_id' => $team->school_class_id,
+            'school_class_name' => $team->schoolClass->name ?? null,
+            'day_of_week' => $team->day_of_week,
+            'student_id' => $team->student_id,
+            'student_name' => $team->student->name ?? null,
+            'student_nis' => $team->student->nis ?? null,
+        ]);
+    }
+
+    /**
+     * Delete a piket schedule item.
+     */
+    public function destroySchedule(Request $request, $id)
+    {
+        $team = \App\Models\PiketTeam::findOrFail($id);
+
+        $teacher = $request->user()->userable;
+        if (!$teacher || !($teacher instanceof \App\Models\Teacher)) {
+            return response()->json(['message' => 'Unauthorized.'], 403);
+        }
+
+        if ($team->schoolClass->homeroom_teacher_id !== $teacher->id) {
+            return response()->json(['message' => 'Forbidden. You are not the homeroom teacher of this class.'], 403);
+        }
+
+        $team->delete();
+
+        return response()->json(['message' => 'Schedule deleted successfully.']);
     }
 }
