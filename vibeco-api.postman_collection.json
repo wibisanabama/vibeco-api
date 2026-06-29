@@ -1,0 +1,553 @@
+{
+	"info": {
+		"_postman_id": "38ae8a70-1657-4f0b-bfc3-d8ea558b910d",
+		"name": "ZieClean - Vibeco API",
+		"description": "Postman collection for ZieClean (Vibeco) API - School Piket Cleanliness Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Student Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nis\": \"10001\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/student/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"student",
+								"login"
+							]
+						},
+						"description": "Login as a Student using NIS and password."
+					},
+					"response": []
+				},
+				{
+					"name": "Teacher Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nip\": \"T1003\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/teacher/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"teacher",
+								"login"
+							]
+						},
+						"description": "Login as a Teacher using NIP and password."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Profile (Me)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"me"
+							]
+						},
+						"description": "Get details of currently logged-in user."
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"logout"
+							]
+						},
+						"description": "Logout and revoke the current Sanctum token."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Rankings",
+			"item": [
+				{
+					"name": "Daily Class Rankings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/rankings/daily",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rankings",
+								"daily"
+							]
+						},
+						"description": "Get daily rankings of classes based on cleanliness score."
+					},
+					"response": []
+				},
+				{
+					"name": "Weekly Class Rankings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/rankings/weekly",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rankings",
+								"weekly"
+							]
+						},
+						"description": "Get weekly class rankings."
+					},
+					"response": []
+				},
+				{
+					"name": "Monthly Class Rankings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/rankings/monthly",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rankings",
+								"monthly"
+							]
+						},
+						"description": "Get monthly class rankings."
+					},
+					"response": []
+				},
+				{
+					"name": "Cleanest Day (Classroom Piket Day Ranking)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/rankings/cleanest-day",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rankings",
+								"cleanest-day"
+							],
+							"query": [
+								{
+									"key": "school_class_id",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get daily cleanliness ranking/breakdown within a specific class (default: student's own class)."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Schedules",
+			"item": [
+				{
+					"name": "Get All Schedules",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/schedule",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"schedule"
+							]
+						},
+						"description": "Get all schedule teams."
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Piket Team",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/schedule/my-team",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"schedule",
+								"my-team"
+							]
+						},
+						"description": "Get schedule details for the logged-in student's team."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Today Duty List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/piket/today-duty",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"today-duty"
+							]
+						},
+						"description": "Get list of students assigned to piket duty today in this class."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Submissions",
+			"item": [
+				{
+					"name": "Get Piket History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/piket/submissions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"submissions"
+							]
+						},
+						"description": "Retrieve classroom piket history list."
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Piket Report",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "photos[]",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "photos[]",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "photos[]",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "latitude",
+									"value": "-6.200000",
+									"type": "text"
+								},
+								{
+									"key": "longitude",
+									"value": "106.816666",
+									"type": "text"
+								},
+								{
+									"key": "attendance",
+									"value": "[1, 2]",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/piket/submissions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"submissions"
+							]
+						},
+						"description": "Upload piket photo reports (multipart form-data) with location coordinates and student attendance checklist."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Submission Detail",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/piket/submissions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"submissions",
+								"1"
+							]
+						},
+						"description": "Get detailed information about a specific piket submission."
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Submission (Teacher)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"piket_submission_id\": 1,\n    \"status\": \"approved\",\n    \"override_score\": 90,\n    \"notes\": \"Kelas sudah sangat rapi dan bersih. Terus pertahankan!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/piket/verify",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"verify"
+							]
+						},
+						"description": "Teacher PLH verification action (approve, reject, or adjust score with notes)."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://smartclean.smkn1cianjur.sch.id",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "your_bearer_token_here",
+			"type": "string"
+		}
+	]
+}
