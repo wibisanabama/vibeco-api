@@ -47,6 +47,7 @@ Route::middleware('auth.custom')->group(function () {
         return app(RankingController::class)->index($request);
     });
     Route::get('/rankings/cleanest-day', [RankingController::class, 'cleanestDay']);
+    Route::get('/rankings/class', [RankingController::class, 'cleanestDay']);
 
     // Schedules
     Route::get('/schedule', [ScheduleController::class, 'index']);
