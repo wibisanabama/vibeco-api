@@ -21,7 +21,7 @@ class SubmissionValidationService
      */
     public function validate(Student $student, float $latitude, float $longitude, ?Carbon $dateTime = null): array
     {
-        $dateTime = $dateTime ?? Carbon::now();
+        $dateTime = $dateTime ? $dateTime->copy()->setTimezone('Asia/Jakarta') : Carbon::now('Asia/Jakarta');
         $dateStr = $dateTime->toDateString();
         $timeStr = $dateTime->format('H:i:s');
 
@@ -68,8 +68,8 @@ class SubmissionValidationService
             ?? AppSetting::where('key', 'piket_end_time')->value('value')
             ?? '08:00';
 
-        $startTime = Carbon::parse($startTimeStr)->format('H:i:s');
-        $endTime = Carbon::parse($endTimeStr)->format('H:i:s');
+        $startTime = Carbon::parse($startTimeStr, 'Asia/Jakarta')->format('H:i:s');
+        $endTime = Carbon::parse($endTimeStr, 'Asia/Jakarta')->format('H:i:s');
         $currentTime = $dateTime->format('H:i:s');
 
         if ($currentTime < $startTime || $currentTime > $endTime) {

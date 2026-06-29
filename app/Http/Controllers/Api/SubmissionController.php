@@ -41,7 +41,7 @@ class SubmissionController extends Controller
             return response()->json(['message' => 'Only students can submit piket reports.'], 403);
         }
 
-        $now = Carbon::now();
+        $now = Carbon::now('Asia/Jakarta');
         $dateStr = $now->toDateString();
 
         // Check if class already submitted for today
