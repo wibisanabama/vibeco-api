@@ -238,7 +238,7 @@ test('T3_COMB_04: Leaderboard recalculates dynamically after teacher verificatio
 
     $responseInit->assertStatus(200);
     $initialScore = collect($responseInit->json())->firstWhere('class_name', 'Class A')['score'] ?? 0;
-    expect($initialScore)->toBe(85);
+    expect($initialScore)->toBe(0);
 
     // Forget auth cache
     app('auth')->forgetUser();

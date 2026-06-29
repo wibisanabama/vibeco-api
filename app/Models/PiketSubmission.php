@@ -95,8 +95,6 @@ class PiketSubmission extends Model
         if ($submission) {
             if ($submission->status === 'approved' || $submission->status === 'adjusted') {
                 $scoreValue = $submission->final_score ?? $submission->ai_score ?? 0;
-            } elseif ($submission->status === 'pending') {
-                $scoreValue = $submission->ai_score ?? 0;
             }
             $submissionId = $submission->id;
         }
