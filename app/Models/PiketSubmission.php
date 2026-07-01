@@ -121,14 +121,14 @@ class PiketSubmission extends Model
         $year = $carbonDate->year;
         $month = $carbonDate->month;
 
-        $averageScore = DailyClassScore::where('school_class_id', $schoolClassId)
+        $sumScore = DailyClassScore::where('school_class_id', $schoolClassId)
             ->whereYear('date', $year)
             ->whereMonth('date', $month)
-            ->avg('score') ?? 0;
+            ->sum('score') ?? 0;
 
         MonthlyClassScore::updateOrCreate(
             ['school_class_id' => $schoolClassId, 'year' => $year, 'month' => $month],
-            ['score' => (int) round($averageScore)]
+            ['score' => (int) $sumScore]
         );
     }
 }
