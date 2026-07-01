@@ -215,9 +215,9 @@ test('student profile endpoint successfully returns profile data and personal pi
 
     $response->assertStatus(200)
         ->assertJson([
-            'nis' => '242510040',
-            'name' => 'BAMA MAULANA WIBISANA',
-            'school_class_name' => '10-A',
+             'nis' => '242510040',
+             'name' => 'Siswa Dummy 4',
+             'school_class_name' => '10-A',
         ])
         ->assertJsonCount(1, 'piket_history')
         ->assertJsonPath('piket_history.0.id', $submission->id)

@@ -76,14 +76,21 @@ class DatabaseSeeder extends Seeder
             'homeroom_teacher_id' => null,
         ]);
 
-        // 4. Seed 15 FAKE students: 5 per class (NIS: 10001-10005, 11001-11005, 12001-12005, password: password)
-        // This is required for existing automated E2E tests to pass.
+        // 4. Delete existing student-related data to ensure a clean state
+        \App\Models\PiketSubmission::query()->delete();
+        PiketTeam::query()->delete();
+        \Illuminate\Support\Facades\DB::table('daily_class_scores')->delete();
+        \Illuminate\Support\Facades\DB::table('monthly_class_scores')->delete();
+        User::where('userable_type', Student::class)->delete();
+        Student::query()->delete();
+
+        // 5. Seed fake students for tests: 5 per class (NIS: 10001-10005, 11001-11005, 12001-12005)
         $students10A = [];
         for ($i = 1; $i <= 5; $i++) {
             $nis = '1000' . $i;
             $student = Student::create([
                 'nis' => $nis,
-                'name' => 'Student ' . $nis,
+                'name' => 'Dummy Student ' . $nis,
                 'school_class_id' => $class10A->id,
             ]);
             $students10A[] = $student;
@@ -101,7 +108,7 @@ class DatabaseSeeder extends Seeder
             $nis = '1100' . $i;
             $student = Student::create([
                 'nis' => $nis,
-                'name' => 'Student ' . $nis,
+                'name' => 'Dummy Student ' . $nis,
                 'school_class_id' => $class11A->id,
             ]);
             $students11A[] = $student;
@@ -119,7 +126,7 @@ class DatabaseSeeder extends Seeder
             $nis = '1200' . $i;
             $student = Student::create([
                 'nis' => $nis,
-                'name' => 'Student ' . $nis,
+                'name' => 'Dummy Student ' . $nis,
                 'school_class_id' => $class12A->id,
             ]);
             $students12A[] = $student;
@@ -132,7 +139,7 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 5. Seed FAKE Piket Teams (Monday to Friday, 1 student per day)
+        // 6. Seed FAKE Piket Teams (Monday to Friday, 1 student per day)
         $days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
         foreach ($days as $index => $day) {
@@ -159,34 +166,34 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 6. Seed 15 REAL students in Class 10-A (from user's request)
-        $realStudents = [
-            ['nis' => '242510037', 'name' => 'ADIFTYA RAHMAD'],
-            ['nis' => '242510038', 'name' => 'ALYANDRA ADHYTIA SOPYAN'],
-            ['nis' => '242510039', 'name' => 'ANDHIKA NOOR HIDAYAT'],
-            ['nis' => '242510040', 'name' => 'BAMA MAULANA WIBISANA'],
-            ['nis' => '242510041', 'name' => 'DIKA PRAYOGA GUNAWAN'],
-            ['nis' => '242510042', 'name' => 'DIMITAR BAYANAKA MUGIZA'],
-            ['nis' => '242510043', 'name' => 'DZAKY FADHILAH RAHMAWAN'],
-            ['nis' => '242510044', 'name' => 'FARIZ DZULHAMI'],
-            ['nis' => '242510045', 'name' => 'IBNU HAMBAL AL BANTANI RCH'],
-            ['nis' => '242510046', 'name' => 'ILISHA NEOLA PINO'],
-            ['nis' => '242510047', 'name' => 'JIBRIL IBNI JUBAIR'],
-            ['nis' => '242510048', 'name' => 'JIHAN FAUZIAH'],
-            ['nis' => '242510049', 'name' => 'KIANO DEVARO RIDHO'],
-            ['nis' => '242510050', 'name' => 'M ARKAN RAIHAN NUGRAHA'],
-            ['nis' => '242510051', 'name' => 'M RAFI NADHIR ABDURRAHMAN'],
-            ['nis' => '242510065', 'name' => 'PUTRI MAULIDIA YUSUF'],
+        // 7. Seed 16 Dummy students in Class 10-A with dummy names (3 students per day Mon-Fri, 1 on Sunday)
+        $dummyStudents = [
+            ['nis' => '242510037', 'name' => 'Siswa Dummy 1'],
+            ['nis' => '242510038', 'name' => 'Siswa Dummy 2'],
+            ['nis' => '242510039', 'name' => 'Siswa Dummy 3'],
+            ['nis' => '242510040', 'name' => 'Siswa Dummy 4'],
+            ['nis' => '242510041', 'name' => 'Siswa Dummy 5'],
+            ['nis' => '242510042', 'name' => 'Siswa Dummy 6'],
+            ['nis' => '242510043', 'name' => 'Siswa Dummy 7'],
+            ['nis' => '242510044', 'name' => 'Siswa Dummy 8'],
+            ['nis' => '242510045', 'name' => 'Siswa Dummy 9'],
+            ['nis' => '242510046', 'name' => 'Siswa Dummy 10'],
+            ['nis' => '242510047', 'name' => 'Siswa Dummy 11'],
+            ['nis' => '242510048', 'name' => 'Siswa Dummy 12'],
+            ['nis' => '242510049', 'name' => 'Siswa Dummy 13'],
+            ['nis' => '242510050', 'name' => 'Siswa Dummy 14'],
+            ['nis' => '242510051', 'name' => 'Siswa Dummy 15'],
+            ['nis' => '242510065', 'name' => 'Siswa Dummy 16'],
         ];
 
-        $realStudentModels = [];
-        foreach ($realStudents as $data) {
+        $dummyStudentModels = [];
+        foreach ($dummyStudents as $data) {
             $student = Student::create([
                 'nis' => $data['nis'],
                 'name' => $data['name'],
                 'school_class_id' => $class10A->id,
             ]);
-            $realStudentModels[] = $student;
+            $dummyStudentModels[] = $student;
 
             User::create([
                 'userable_type' => Student::class,
@@ -196,30 +203,31 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 7. Seed REAL Piket Teams (3 students per day, Mon-Fri)
+        // 8. Seed Dummy Piket Teams (3 students per day, Mon-Fri)
         foreach ($days as $dayIndex => $dayName) {
             for ($i = 0; $i < 3; $i++) {
                 $studentIndex = ($dayIndex * 3) + $i;
-                if (isset($realStudentModels[$studentIndex])) {
+                if (isset($dummyStudentModels[$studentIndex])) {
                     PiketTeam::create([
                         'school_class_id' => $class10A->id,
                         'day_of_week' => $dayName,
-                        'student_id' => $realStudentModels[$studentIndex]->id,
+                        'student_id' => $dummyStudentModels[$studentIndex]->id,
                     ]);
                 }
             }
         }
 
-        // Assign PUTRI MAULIDIA YUSUF to Sunday
-        if (isset($realStudentModels[15])) {
+        // Assign Siswa Dummy 16 to Sunday
+        if (isset($dummyStudentModels[15])) {
             PiketTeam::create([
                 'school_class_id' => $class10A->id,
                 'day_of_week' => 'Sunday',
-                'student_id' => $realStudentModels[15]->id,
+                'student_id' => $dummyStudentModels[15]->id,
             ]);
         }
 
-        // 6. App settings: upload window 06:00-08:00, school coordinates -6.200000, 106.816666, radius 100m.
+        // 9. App settings: upload window 06:00-08:00, school coordinates -6.200000, 106.816666, radius 100m.
+        AppSetting::query()->delete();
         AppSetting::create(['key' => 'upload_start_time', 'value' => '06:00']);
         AppSetting::create(['key' => 'upload_end_time', 'value' => '08:00']);
         AppSetting::create(['key' => 'school_latitude', 'value' => '-6.200000']);
