@@ -17,8 +17,8 @@ beforeEach(function () {
     $this->seed();
 
     // Default school configurations
-    AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.200000']);
-    AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '106.816666']);
+    AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.82683444714493']);
+    AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '107.1373220758853']);
     AppSetting::updateOrCreate(['key' => 'school_radius'], ['value' => '100']);
     AppSetting::updateOrCreate(['key' => 'upload_start_time'], ['value' => '06:00']);
     AppSetting::updateOrCreate(['key' => 'upload_end_time'], ['value' => '08:00']);
@@ -52,8 +52,8 @@ test('T1_UPLOAD_01: Successful photo upload with 3 images and coordinates within
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('photo1.jpg'),
             UploadedFile::fake()->image('photo2.jpg'),
@@ -83,8 +83,8 @@ test('T1_UPLOAD_02: Upload exactly 3 photos is accepted', function () {
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -107,8 +107,8 @@ test('T1_UPLOAD_03: Upload exactly 5 photos is accepted', function () {
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -181,8 +181,8 @@ test('T2_UPLOAD_01: Uploading too few photos (2 files) is rejected with 422', fu
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -204,8 +204,8 @@ test('T2_UPLOAD_02: Uploading too many photos (6 files) is rejected with 422', f
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -239,8 +239,8 @@ test('T2_UPLOAD_03: Duplicate upload on the same day is rejected with 400', func
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -263,8 +263,8 @@ test('T2_UPLOAD_04: Student not scheduled today attempts upload is rejected with
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -287,8 +287,8 @@ test('T2_UPLOAD_05: Upload non-image files is rejected with 422', function () {
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->create('report.pdf', 100, 'application/pdf'),
             UploadedFile::fake()->image('p2.png'),
@@ -308,12 +308,12 @@ test('T2_GEO_01: Upload exactly on radius border (100m) is allowed', function ()
     $student = Student::where('nis', '10001')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
 
-    // Center is -6.200000, 106.816666. Delta latitude -0.000890 is within 100.0m away using polar/meridian radius.
+    // Center is -6.82683444714493, 107.1373220758853. Delta latitude -0.000890 is within 100.0m away using polar/meridian radius.
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200890,
-        'longitude' => 106.816666,
+        'latitude' => -6.82772444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -337,8 +337,8 @@ test('T2_GEO_02: Upload 1 meter outside radius (101m) is rejected with 403', fun
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200907,
-        'longitude' => 106.816666,
+        'latitude' => -6.82774144714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -415,8 +415,8 @@ test('T2_GEO_05: Geofence radius setting set to 0 rejects all uploads with 403',
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -439,8 +439,8 @@ test('T2_TIME_01: Upload exactly at start time (06:00:00) is allowed', function 
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -463,8 +463,8 @@ test('T2_TIME_02: Upload exactly at end time (08:00:00) is allowed', function ()
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -487,8 +487,8 @@ test('T2_TIME_03: Upload 1 second after end time (08:00:01) is rejected with 403
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -513,8 +513,8 @@ test('T2_TIME_05: Server-side validation blocks time zone clock spoofing', funct
         'Authorization' => "Bearer $token",
         'X-Client-Time' => '2026-06-29T07:00:00Z',
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -548,8 +548,8 @@ test('T2_HOLI_01: Uploads are blocked on a registered holiday date', function ()
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -573,8 +573,8 @@ test('T2_HOLI_02: Uploads are blocked on Sundays automatically', function () {
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -601,8 +601,8 @@ test('T2_HOLI_03: Upload 1 second before holiday starts is allowed', function ()
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -626,8 +626,8 @@ test('T3_COMB_01: Authentic student on duty uploads successfully, student not on
     $responseOff = $this->withHeaders([
         'Authorization' => 'Bearer ' . $studentOffDuty->user->createToken('t1')->plainTextToken,
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -648,8 +648,8 @@ test('T3_COMB_01: Authentic student on duty uploads successfully, student not on
     $responseOn = $this->withHeaders([
         'Authorization' => 'Bearer ' . $studentOnDuty->user->createToken('t2')->plainTextToken,
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -669,8 +669,8 @@ test('T3_COMB_02: Geofencing + Time Window combination rules', function () {
     $response1 = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -692,8 +692,8 @@ test('T3_COMB_02: Geofencing + Time Window combination rules', function () {
     $response2 = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200907,
-        'longitude' => 106.816666,
+        'latitude' => -6.82774144714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),
@@ -738,8 +738,8 @@ test('photo upload saves attendance checklist successfully', function () {
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('p1.png'),
             UploadedFile::fake()->image('p2.png'),

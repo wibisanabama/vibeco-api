@@ -13,8 +13,8 @@ test('T1_GEO_01: Admin can update geofence coordinates settings', function () {
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/settings/geofence', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'radius' => 50,
     ]);
 
@@ -24,8 +24,8 @@ test('T1_GEO_01: Admin can update geofence coordinates settings', function () {
 
     $response->assertStatus(200);
 
-    expect(AppSetting::where('key', 'school_latitude')->value('value'))->toBe('-6.200000')
-        ->and(AppSetting::where('key', 'school_longitude')->value('value'))->toBe('106.816666')
+    expect(AppSetting::where('key', 'school_latitude')->value('value'))->toBe('-6.826834')
+        ->and(AppSetting::where('key', 'school_longitude')->value('value'))->toBe('107.137322')
         ->and(AppSetting::where('key', 'school_radius')->value('value'))->toBe('50');
 });
 
@@ -73,8 +73,8 @@ test('T1_HOLI_01: Admin can register holiday date', function () {
 });
 
 test('T1_GEO_05 & T1_TIME_04: Get school settings payload contains geofence and time values', function () {
-    AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.200000']);
-    AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '106.816666']);
+    AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.82683444714493']);
+    AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '107.1373220758853']);
     AppSetting::updateOrCreate(['key' => 'school_radius'], ['value' => '50']);
     AppSetting::updateOrCreate(['key' => 'upload_start_time'], ['value' => '06:00:00']);
     AppSetting::updateOrCreate(['key' => 'upload_end_time'], ['value' => '08:00:00']);
@@ -92,8 +92,8 @@ test('T1_GEO_05 & T1_TIME_04: Get school settings payload contains geofence and 
 
     $response->assertStatus(200)
         ->assertJsonFragment([
-            'school_latitude' => '-6.200000',
-            'school_longitude' => '106.816666',
+            'school_latitude' => '-6.82683444714493',
+            'school_longitude' => '107.1373220758853',
             'school_radius' => '50',
             'upload_start_time' => '06:00:00',
             'upload_end_time' => '08:00:00',
@@ -171,8 +171,8 @@ test('T3_COMB_08: Admin settings adjustments apply immediately to validations', 
     $responseUpload1 = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
@@ -202,8 +202,8 @@ test('T3_COMB_08: Admin settings adjustments apply immediately to validations', 
     $responseUpload2 = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),

@@ -229,12 +229,12 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 9. App settings: upload window 06:00-08:00, school coordinates -6.200000, 106.816666, radius 100m.
+        // 9. App settings: upload window 06:00-08:00, school coordinates -6.82683444714493, 107.1373220758853, radius 100m.
         AppSetting::query()->delete();
         AppSetting::create(['key' => 'upload_start_time', 'value' => '06:00']);
         AppSetting::create(['key' => 'upload_end_time', 'value' => '08:00']);
-        AppSetting::create(['key' => 'school_latitude', 'value' => '-6.200000']);
-        AppSetting::create(['key' => 'school_longitude', 'value' => '106.816666']);
+        AppSetting::create(['key' => 'school_latitude', 'value' => '-6.82683444714493']);
+        AppSetting::create(['key' => 'school_longitude', 'value' => '107.1373220758853']);
         AppSetting::create(['key' => 'school_radius', 'value' => '100']);
     }
 }

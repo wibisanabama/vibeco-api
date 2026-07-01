@@ -13,8 +13,8 @@ beforeEach(function () {
     $this->seed();
 
     // Default settings
-    \App\Models\AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.200000']);
-    \App\Models\AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '106.816666']);
+    \App\Models\AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.82683444714493']);
+    \App\Models\AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '107.1373220758853']);
     \App\Models\AppSetting::updateOrCreate(['key' => 'school_radius'], ['value' => '100']);
     \App\Models\AppSetting::updateOrCreate(['key' => 'upload_start_time'], ['value' => '06:00']);
     \App\Models\AppSetting::updateOrCreate(['key' => 'upload_end_time'], ['value' => '08:00']);
@@ -79,8 +79,8 @@ test('T1_AI_04: Return AI output to API submission response', function () {
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
@@ -113,8 +113,8 @@ test('T2_AI_01: Gemini API times out or is offline: falls back to pending_ai sta
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
@@ -171,8 +171,8 @@ test('T2_AI_02: Gemini returns score > 100 or < 0: backend caps score to 100 or 
     $response1 = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
@@ -198,8 +198,8 @@ test('T2_AI_02: Gemini returns score > 100 or < 0: backend caps score to 100 or 
     $response2 = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
@@ -237,8 +237,8 @@ test('T2_AI_03: Gemini returns invalid JSON: backend handles parser error, sets 
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
@@ -281,8 +281,8 @@ test('T2_AI_04: Gemini returns empty findings array: parsed and stored successfu
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
@@ -311,8 +311,8 @@ test('T2_AI_05: Missing API Key configuration triggers fallback pending_ai statu
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
@@ -353,8 +353,8 @@ test('T3_COMB_03: End-to-end score lifecycle: upload -> Gemini scores -> teacher
     $responseUpload = $this->withHeaders([
         'Authorization' => "Bearer $tokenStudent",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),
@@ -578,8 +578,8 @@ test('preliminary image validation rejects blurry or non-classroom photos on pik
         'Authorization' => 'Bearer ' . $token,
         'X-Validate-Images' => 'true'
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             \Illuminate\Http\UploadedFile::fake()->image('p1.png'),
             \Illuminate\Http\UploadedFile::fake()->image('p2.png'),

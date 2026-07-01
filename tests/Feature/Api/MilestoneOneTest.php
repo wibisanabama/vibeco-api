@@ -127,8 +127,8 @@ test('piket submission validation checks: schedule, time-window, geofencing, hol
                 UploadedFile::fake()->image('piket2.jpg'),
                 UploadedFile::fake()->image('piket3.jpg'),
             ],
-            'latitude' => -6.200000,
-            'longitude' => 106.816666,
+            'latitude' => -6.82683444714493,
+            'longitude' => 107.1373220758853,
         ]);
 
     $response->assertStatus(201)
@@ -146,8 +146,8 @@ test('piket submission validation checks: schedule, time-window, geofencing, hol
                 UploadedFile::fake()->image('piket2.jpg'),
                 UploadedFile::fake()->image('piket3.jpg'),
             ],
-            'latitude' => -6.200000,
-            'longitude' => 106.816666,
+            'latitude' => -6.82683444714493,
+            'longitude' => 107.1373220758853,
         ])
         ->assertStatus(400)
         ->assertJsonPath('message', 'Your class has already uploaded a piket report for today.');
@@ -166,8 +166,8 @@ test('piket submission validation checks: schedule, time-window, geofencing, hol
                 UploadedFile::fake()->image('piket2.jpg'),
                 UploadedFile::fake()->image('piket3.jpg'),
             ],
-            'latitude' => -6.200000,
-            'longitude' => 106.816666,
+            'latitude' => -6.82683444714493,
+            'longitude' => 107.1373220758853,
         ])
         ->assertStatus(403)
         ->assertJsonPath('message', 'Piket upload is only allowed between 06:00 and 08:00.');
@@ -183,10 +183,10 @@ test('piket submission validation checks: schedule, time-window, geofencing, hol
                 UploadedFile::fake()->image('piket3.jpg'),
             ],
             'latitude' => -6.300000, // Very far latitude
-            'longitude' => 106.816666,
+            'longitude' => 107.1373220758853,
         ])
         ->assertStatus(403)
-        ->assertJsonPath('message', 'You are too far from school (distance: 11119.49m, maximum: 100.00m).');
+        ->assertJsonPath('message', 'You are too far from school (distance: 58581.32m, maximum: 100.00m).');
 
     // 5. Submit when not on duty -> Fails
     app('auth')->forgetUser();
@@ -197,8 +197,8 @@ test('piket submission validation checks: schedule, time-window, geofencing, hol
                 UploadedFile::fake()->image('piket2.jpg'),
                 UploadedFile::fake()->image('piket3.jpg'),
             ],
-            'latitude' => -6.200000,
-            'longitude' => 106.816666,
+            'latitude' => -6.82683444714493,
+            'longitude' => 107.1373220758853,
         ])
         ->assertStatus(403)
         ->assertJsonPath('message', 'You are not scheduled for piket duty on Tuesday.');
@@ -213,8 +213,8 @@ test('piket submission validation checks: schedule, time-window, geofencing, hol
                 UploadedFile::fake()->image('piket2.jpg'),
                 UploadedFile::fake()->image('piket3.jpg'),
             ],
-            'latitude' => -6.200000,
-            'longitude' => 106.816666,
+            'latitude' => -6.82683444714493,
+            'longitude' => 107.1373220758853,
         ])
         ->assertStatus(403)
         ->assertJsonPath('message', 'Piket submissions are not allowed on Sundays.');
@@ -236,8 +236,8 @@ test('piket submission validation checks: schedule, time-window, geofencing, hol
                 UploadedFile::fake()->image('piket2.jpg'),
                 UploadedFile::fake()->image('piket3.jpg'),
             ],
-            'latitude' => -6.200000,
-            'longitude' => 106.816666,
+            'latitude' => -6.82683444714493,
+            'longitude' => 107.1373220758853,
         ])
         ->assertStatus(403)
         ->assertJsonPath('message', 'Piket submissions are not allowed on holidays.');
@@ -253,7 +253,7 @@ test('piket history endpoint returns correct filtered results', function () {
         'school_class_id' => $student->school_class_id,
         'submission_date' => '2026-06-22',
         'photos' => ['photo1.jpg'],
-        'latitude' => -6.2,
+        'latitude' => -6.82683444714493,
         'longitude' => 106.8,
         'ai_score' => 80,
         'status' => 'pending',
@@ -264,7 +264,7 @@ test('piket history endpoint returns correct filtered results', function () {
         'school_class_id' => $anotherClassStudent->school_class_id,
         'submission_date' => '2026-06-22',
         'photos' => ['photo2.jpg'],
-        'latitude' => -6.2,
+        'latitude' => -6.82683444714493,
         'longitude' => 106.8,
         'ai_score' => 90,
         'status' => 'approved',
@@ -325,7 +325,7 @@ test('plh teacher can access verification queue and verify submissions', functio
         'school_class_id' => $student->school_class_id,
         'submission_date' => '2026-06-22',
         'photos' => ['photo1.jpg'],
-        'latitude' => -6.2,
+        'latitude' => -6.82683444714493,
         'longitude' => 106.8,
         'ai_score' => 80,
         'status' => 'pending',

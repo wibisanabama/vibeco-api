@@ -16,8 +16,8 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     // Default school configurations
-    AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.200000']);
-    AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '106.816666']);
+    AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.82683444714493']);
+    AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '107.1373220758853']);
     AppSetting::updateOrCreate(['key' => 'school_radius'], ['value' => '50']);
     AppSetting::updateOrCreate(['key' => 'upload_start_time'], ['value' => '06:00:00']);
     AppSetting::updateOrCreate(['key' => 'upload_end_time'], ['value' => '08:00:00']);
@@ -76,8 +76,8 @@ test('T4_SCEN_01: Student Daily Cleaning & Upload Flow', function () {
     $responseUpload = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('c1.jpg'),
             UploadedFile::fake()->image('c2.jpg'),
@@ -239,8 +239,8 @@ test('T4_SCEN_03: Homeroom Teacher Mid-week Schedule Adjustment & Monitor', func
     $responseUpload = $this->withHeaders([
         'Authorization' => "Bearer $tokenStudentZ",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('d1.jpg'),
             UploadedFile::fake()->image('d2.jpg'),
@@ -290,7 +290,7 @@ test('T4_SCEN_04: Out-of-bounds Geofence & Recovery Flow', function () {
     $responseHome = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.210000,
+        'latitude' => -6.8268344471449310000,
         'longitude' => 106.820000,
         'photos' => [
             UploadedFile::fake()->image('x1.jpg'),
@@ -326,8 +326,8 @@ test('T4_SCEN_04: Out-of-bounds Geofence & Recovery Flow', function () {
     $responseSchool = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('x1.jpg'),
             UploadedFile::fake()->image('x2.jpg'),
@@ -372,8 +372,8 @@ test('T4_SCEN_05: Holiday Blocking & Next Business Day Resumption', function () 
     $responseMonday = $this->withHeaders([
         'Authorization' => "Bearer $tokenStudent",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('m1.jpg'),
             UploadedFile::fake()->image('m2.jpg'),
@@ -417,8 +417,8 @@ test('T4_SCEN_05: Holiday Blocking & Next Business Day Resumption', function () 
     $responseTuesday = $this->withHeaders([
         'Authorization' => "Bearer $tokenTuesday",
     ])->postJson('/api/piket/submissions', [
-        'latitude' => -6.200000,
-        'longitude' => 106.816666,
+        'latitude' => -6.82683444714493,
+        'longitude' => 107.1373220758853,
         'photos' => [
             UploadedFile::fake()->image('t1.jpg'),
             UploadedFile::fake()->image('t2.jpg'),

@@ -80,8 +80,8 @@ class SubmissionValidationService
         }
 
         // 5. Geofencing check (Haversine distance)
-        $schoolLat = (float) (AppSetting::where('key', 'school_latitude')->value('value') ?? -6.200000);
-        $schoolLng = (float) (AppSetting::where('key', 'school_longitude')->value('value') ?? 106.816666);
+        $schoolLat = (float) (AppSetting::where('key', 'school_latitude')->value('value') ?? -6.826834);
+        $schoolLng = (float) (AppSetting::where('key', 'school_longitude')->value('value') ?? 107.137322);
         $radius = (float) (AppSetting::where('key', 'school_radius')->value('value') ?? 100.0); // in meters
 
         $distance = $this->calculateDistance($latitude, $longitude, $schoolLat, $schoolLng);
