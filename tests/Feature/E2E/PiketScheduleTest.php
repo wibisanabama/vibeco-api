@@ -320,3 +320,54 @@ test('T4_CRUD_02: Delete schedule item by homeroom teacher', function () {
     $response->assertStatus(200);
     $this->assertDatabaseMissing('piket_teams', ['id' => $team->id]);
 });
+
+test('T4_CRUD_03: Set class schedule by homeroom teacher', function () {
+    $teacher = Teacher::where('nip', 'T1002')->first(); // Homeroom of 10-A
+    $user = $teacher->user;
+    $class = $teacher->homeroomClass;
+    $students = Student::where('school_class_id', $class->id)->take(3)->get();
+    $studentIds = $students->pluck('id')->toArray();
+
+    $token = $user->createToken('test-token')->plainTextToken;
+
+    // Successful set
+    $response = $this->withHeaders([
+        'Authorization' => "Bearer $token",
+    ])->postJson("/api/piket/class-schedule", [
+        'day_of_week' => 'Wednesday',
+        'student_ids' => $studentIds,
+    ]);
+
+    $response->assertStatus(200)
+        ->assertJson([
+            'message' => 'Schedule updated successfully.',
+            'class_name' => $class->name,
+            'day_of_week' => 'Wednesday',
+        ]);
+
+    // Check database has correct count of Wednesday entries
+    $count = PiketTeam::where('school_class_id', $class->id)
+        ->where('day_of_week', 'Wednesday')
+        ->count();
+    expect($count)->toBe(3);
+
+    // Fails on Sunday
+    $responseSunday = $this->withHeaders([
+        'Authorization' => "Bearer $token",
+    ])->postJson("/api/piket/class-schedule", [
+        'day_of_week' => 'Sunday',
+        'student_ids' => $studentIds,
+    ]);
+    $responseSunday->assertStatus(422);
+
+    // Fails when student is from different class
+    $otherStudent = Student::where('school_class_id', '!=', $class->id)->first();
+    $responseWrongClass = $this->withHeaders([
+        'Authorization' => "Bearer $token",
+    ])->postJson("/api/piket/class-schedule", [
+        'day_of_week' => 'Friday',
+        'student_ids' => [$otherStudent->id],
+    ]);
+    $responseWrongClass->assertStatus(422);
+});
+
