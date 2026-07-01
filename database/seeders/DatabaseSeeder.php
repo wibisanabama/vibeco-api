@@ -229,6 +229,72 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        // 8.1 Seed 15 Dummy students in Class 11-A (NIS: 9911001-9911015)
+        $dummyStudents11A = [];
+        for ($i = 1; $i <= 15; $i++) {
+            $nis = sprintf('9911%03d', $i); // '9911001' to '9911015'
+            $student = Student::create([
+                'nis' => $nis,
+                'name' => 'Siswa Dummy 11-' . $i,
+                'school_class_id' => $class11A->id,
+            ]);
+            $dummyStudents11A[] = $student;
+
+            User::create([
+                'userable_type' => Student::class,
+                'userable_id' => $student->id,
+                'login_identifier' => $nis,
+                'password' => Hash::make('password'),
+            ]);
+        }
+
+        // 8.2 Seed Dummy Piket Teams for Class 11-A (3 students per day, Mon-Fri)
+        foreach ($days as $dayIndex => $dayName) {
+            for ($i = 0; $i < 3; $i++) {
+                $studentIndex = ($dayIndex * 3) + $i;
+                if (isset($dummyStudents11A[$studentIndex])) {
+                    PiketTeam::create([
+                        'school_class_id' => $class11A->id,
+                        'day_of_week' => $dayName,
+                        'student_id' => $dummyStudents11A[$studentIndex]->id,
+                    ]);
+                }
+            }
+        }
+
+        // 8.3 Seed 15 Dummy students in Class 12-A (NIS: 9912001-9912015)
+        $dummyStudents12A = [];
+        for ($i = 1; $i <= 15; $i++) {
+            $nis = sprintf('9912%03d', $i); // '9912001' to '9912015'
+            $student = Student::create([
+                'nis' => $nis,
+                'name' => 'Siswa Dummy 12-' . $i,
+                'school_class_id' => $class12A->id,
+            ]);
+            $dummyStudents12A[] = $student;
+
+            User::create([
+                'userable_type' => Student::class,
+                'userable_id' => $student->id,
+                'login_identifier' => $nis,
+                'password' => Hash::make('password'),
+            ]);
+        }
+
+        // 8.4 Seed Dummy Piket Teams for Class 12-A (3 students per day, Mon-Fri)
+        foreach ($days as $dayIndex => $dayName) {
+            for ($i = 0; $i < 3; $i++) {
+                $studentIndex = ($dayIndex * 3) + $i;
+                if (isset($dummyStudents12A[$studentIndex])) {
+                    PiketTeam::create([
+                        'school_class_id' => $class12A->id,
+                        'day_of_week' => $dayName,
+                        'student_id' => $dummyStudents12A[$studentIndex]->id,
+                    ]);
+                }
+            }
+        }
+
         // 9. App settings: upload window 06:00-08:00, school coordinates -6.82683444714493, 107.1373220758853, radius 100m.
         AppSetting::query()->delete();
         AppSetting::create(['key' => 'upload_start_time', 'value' => '06:00']);
