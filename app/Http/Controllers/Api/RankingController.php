@@ -41,13 +41,13 @@ class RankingController extends Controller
             $endOfWeek = $date->copy()->endOfWeek()->toDateString();
 
             $rankings = $classes->map(function ($class) use ($startOfWeek, $endOfWeek) {
-                $avgScore = DailyClassScore::where('school_class_id', $class->id)
+                $sumScore = DailyClassScore::where('school_class_id', $class->id)
                     ->whereBetween('date', [$startOfWeek . ' 00:00:00', $endOfWeek . ' 23:59:59'])
-                    ->avg('score') ?? 0;
+                    ->sum('score') ?? 0;
                 return [
                     'class_id' => $class->id,
                     'class_name' => $class->name,
-                    'score' => (int) round($avgScore),
+                    'score' => (int) $sumScore,
                 ];
             });
         } elseif ($interval === 'monthly') {
