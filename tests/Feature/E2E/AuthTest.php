@@ -196,7 +196,7 @@ test('T2_AUTH_05: Student is forbidden from accessing PLH verification queue', f
 });
 
 test('student profile endpoint successfully returns profile data and personal piket history', function () {
-    $student = Student::where('nis', '242510040')->first(); // BAMA MAULANA WIBISANA
+    $student = Student::where('nis', '9900040')->first(); // BAMA MAULANA WIBISANA
     $user = $student->user;
     $token = $user->createToken('test-token')->plainTextToken;
 
@@ -215,7 +215,7 @@ test('student profile endpoint successfully returns profile data and personal pi
 
     $response->assertStatus(200)
         ->assertJson([
-             'nis' => '242510040',
+             'nis' => '9900040',
              'name' => 'Siswa Dummy 4',
              'school_class_name' => '10-A',
         ])

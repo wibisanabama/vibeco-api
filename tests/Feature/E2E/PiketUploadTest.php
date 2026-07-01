@@ -706,7 +706,7 @@ test('T3_COMB_02: Geofencing + Time Window combination rules', function () {
 
 test('today duty list endpoint successfully returns students scheduled for today', function () {
     Carbon::setTestNow('2026-06-29 07:00:00'); // 2026-06-29 is Monday
-    $student = Student::where('nis', '242510037')->first(); // Scheduled on Monday
+    $student = Student::where('nis', '9900037')->first(); // Scheduled on Monday
     $token = $student->user->createToken('test-token')->plainTextToken;
 
     $response = $this->withHeaders([
@@ -721,19 +721,19 @@ test('today duty list endpoint successfully returns students scheduled for today
             ]
         ])
         ->assertJsonPath('day_of_week', 'Monday')
-        ->assertJsonCount(4, 'students'); // Fake student 10001 + Real students 242510037, 242510038, 242510039
+        ->assertJsonCount(4, 'students'); // Fake student 10001 + Real students 9900037, 9900038, 9900039
 });
 
 test('photo upload saves attendance checklist successfully', function () {
     Carbon::setTestNow('2026-06-29 07:00:00'); // Monday
     // Real student scheduled on Monday
-    $student = Student::where('nis', '242510037')->first();
+    $student = Student::where('nis', '9900037')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
 
-    // We checkbox ADIFTYA (242510037) and ALYANDRA (242510038) as present, but NOT ANDHIKA (242510039)
-    $adiftya = Student::where('nis', '242510037')->firstOrFail();
-    $alyandra = Student::where('nis', '242510038')->firstOrFail();
-    $andhika = Student::where('nis', '242510039')->firstOrFail();
+    // We checkbox ADIFTYA (9900037) and ALYANDRA (9900038) as present, but NOT ANDHIKA (9900039)
+    $adiftya = Student::where('nis', '9900037')->firstOrFail();
+    $alyandra = Student::where('nis', '9900038')->firstOrFail();
+    $andhika = Student::where('nis', '9900039')->firstOrFail();
 
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
@@ -761,7 +761,7 @@ test('photo upload saves attendance checklist successfully', function () {
         $attendanceMap[$item['nis']] = $item['present'];
     }
 
-    expect($attendanceMap['242510037'])->toBeTrue();
-    expect($attendanceMap['242510038'])->toBeTrue();
-    expect($attendanceMap['242510039'])->toBeFalse();
+    expect($attendanceMap['9900037'])->toBeTrue();
+    expect($attendanceMap['9900038'])->toBeTrue();
+    expect($attendanceMap['9900039'])->toBeFalse();
 });

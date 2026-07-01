@@ -19,6 +19,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Delete all existing data to ensure a clean state
+        \App\Models\PiketSubmission::query()->delete();
+        PiketTeam::query()->delete();
+        \Illuminate\Support\Facades\DB::table('daily_class_scores')->delete();
+        \Illuminate\Support\Facades\DB::table('monthly_class_scores')->delete();
+        User::query()->delete();
+        Student::query()->delete();
+        Admin::query()->delete();
+        Teacher::query()->delete();
+        SchoolClass::query()->delete();
+
         // 1. Admin: admin@zieclean.sch.id (password: password)
         $admin = Admin::create([
             'name' => 'Admin ZieClean',
@@ -75,14 +86,6 @@ class DatabaseSeeder extends Seeder
             'name' => '12-A',
             'homeroom_teacher_id' => null,
         ]);
-
-        // 4. Delete existing student-related data to ensure a clean state
-        \App\Models\PiketSubmission::query()->delete();
-        PiketTeam::query()->delete();
-        \Illuminate\Support\Facades\DB::table('daily_class_scores')->delete();
-        \Illuminate\Support\Facades\DB::table('monthly_class_scores')->delete();
-        User::where('userable_type', Student::class)->delete();
-        Student::query()->delete();
 
         // 5. Seed fake students for tests: 5 per class (NIS: 10001-10005, 11001-11005, 12001-12005)
         $students10A = [];
@@ -168,22 +171,22 @@ class DatabaseSeeder extends Seeder
 
         // 7. Seed 16 Dummy students in Class 10-A with dummy names (3 students per day Mon-Fri, 1 on Sunday)
         $dummyStudents = [
-            ['nis' => '242510037', 'name' => 'Siswa Dummy 1'],
-            ['nis' => '242510038', 'name' => 'Siswa Dummy 2'],
-            ['nis' => '242510039', 'name' => 'Siswa Dummy 3'],
-            ['nis' => '242510040', 'name' => 'Siswa Dummy 4'],
-            ['nis' => '242510041', 'name' => 'Siswa Dummy 5'],
-            ['nis' => '242510042', 'name' => 'Siswa Dummy 6'],
-            ['nis' => '242510043', 'name' => 'Siswa Dummy 7'],
-            ['nis' => '242510044', 'name' => 'Siswa Dummy 8'],
-            ['nis' => '242510045', 'name' => 'Siswa Dummy 9'],
-            ['nis' => '242510046', 'name' => 'Siswa Dummy 10'],
-            ['nis' => '242510047', 'name' => 'Siswa Dummy 11'],
-            ['nis' => '242510048', 'name' => 'Siswa Dummy 12'],
-            ['nis' => '242510049', 'name' => 'Siswa Dummy 13'],
-            ['nis' => '242510050', 'name' => 'Siswa Dummy 14'],
-            ['nis' => '242510051', 'name' => 'Siswa Dummy 15'],
-            ['nis' => '242510065', 'name' => 'Siswa Dummy 16'],
+            ['nis' => '9900037', 'name' => 'Siswa Dummy 1'],
+            ['nis' => '9900038', 'name' => 'Siswa Dummy 2'],
+            ['nis' => '9900039', 'name' => 'Siswa Dummy 3'],
+            ['nis' => '9900040', 'name' => 'Siswa Dummy 4'],
+            ['nis' => '9900041', 'name' => 'Siswa Dummy 5'],
+            ['nis' => '9900042', 'name' => 'Siswa Dummy 6'],
+            ['nis' => '9900043', 'name' => 'Siswa Dummy 7'],
+            ['nis' => '9900044', 'name' => 'Siswa Dummy 8'],
+            ['nis' => '9900045', 'name' => 'Siswa Dummy 9'],
+            ['nis' => '9900046', 'name' => 'Siswa Dummy 10'],
+            ['nis' => '9900047', 'name' => 'Siswa Dummy 11'],
+            ['nis' => '9900048', 'name' => 'Siswa Dummy 12'],
+            ['nis' => '9900049', 'name' => 'Siswa Dummy 13'],
+            ['nis' => '9900050', 'name' => 'Siswa Dummy 14'],
+            ['nis' => '9900051', 'name' => 'Siswa Dummy 15'],
+            ['nis' => '9900065', 'name' => 'Siswa Dummy 16'],
         ];
 
         $dummyStudentModels = [];
