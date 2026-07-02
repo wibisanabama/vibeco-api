@@ -58,7 +58,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"nip\": \"T1003\",\n    \"password\": \"password\"\n}"
+							"raw": "{\n    \"nip\": \"T1002\",\n    \"password\": \"password\"\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/teacher/login",
@@ -347,6 +347,283 @@
 							]
 						},
 						"description": "Get list of students assigned to piket duty today in this class."
+					},
+					"response": []
+				},
+				{
+					"name": "Set Class Schedule (Max 5 Students)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"day_of_week\": \"Monday\",\n    \"student_ids\": [1, 2, 3]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/piket/class-schedule",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"class-schedule"
+							]
+						},
+						"description": "Set the complete piket schedule for a specific day. Teacher (wali kelas) selects up to 5 students to assign to a day. Replaces any existing assignments for that day. Requires teacher role (homeroom teacher)."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Piket Team",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"school_class_id\": 1,\n    \"day_of_week\": \"Monday\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/piket/teams",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"teams"
+							]
+						},
+						"description": "Create a new piket team. Requires teacher role (homeroom teacher of the specified class)."
+					},
+					"response": []
+				},
+				{
+					"name": "Assign Students to Team",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"student_ids\": [1, 2, 3]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/piket/teams/1/students",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"teams",
+								"1",
+								"students"
+							]
+						},
+						"description": "Assign students to an existing piket team. Requires teacher role (homeroom teacher of the team's class)."
+					},
+					"response": []
+				},
+				{
+					"name": "Store Schedule (Single Student)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"student_id\": 1,\n    \"day_of_week\": \"Monday\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/piket/schedule",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"schedule"
+							]
+						},
+						"description": "Schedule a single student to a day of the week. Validates that the student is not already scheduled on another day. Requires teacher role."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Schedule Detail",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/piket/schedule/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"schedule",
+								"1"
+							]
+						},
+						"description": "Get details of a specific piket schedule entry."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Schedule Day",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"day_of_week\": \"Tuesday\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/piket/schedule/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"schedule",
+								"1"
+							]
+						},
+						"description": "Update the day of week for an existing piket schedule entry. Requires teacher role (homeroom teacher)."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Schedule",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/piket/schedule/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"piket",
+								"schedule",
+								"1"
+							]
+						},
+						"description": "Delete a piket schedule entry. Requires teacher role (homeroom teacher)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Class Monitor",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/class/monitor",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"class",
+								"monitor"
+							]
+						},
+						"description": "Get class monitor data including list of students in the homeroom teacher's class. Used by the piket management screen to populate student list."
 					},
 					"response": []
 				}

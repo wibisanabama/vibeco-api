@@ -351,7 +351,7 @@ class ScheduleController extends Controller
     {
         $request->validate([
             'day_of_week' => 'required|string',
-            'student_ids' => 'present|array',
+            'student_ids' => 'present|array|max:5',
             'student_ids.*' => 'integer|exists:students,id',
         ]);
 
