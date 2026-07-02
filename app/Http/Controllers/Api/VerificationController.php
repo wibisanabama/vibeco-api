@@ -114,13 +114,23 @@ class VerificationController extends Controller
         $total = $submissions->count();
         $avg = $submissions->whereIn('status', ['approved', 'adjusted'])->avg('final_score') ?? 0;
 
+        $students = $class->students()->get()->map(function ($student) {
+            return [
+                'id' => $student->id,
+                'name' => $student->name,
+                'nis' => $student->nis,
+            ];
+        });
+
         return response()->json([
+            'class_id' => $class->id,
             'class_name' => $class->name,
             'performance_summary' => [
                 'total_submissions' => $total,
                 'average_score' => (int) round($avg),
             ],
             'submissions' => $submissions,
+            'students' => $students,
         ]);
     }
 }
