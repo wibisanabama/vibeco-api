@@ -107,7 +107,8 @@ class VerificationController extends Controller
             ], 404);
         }
 
-        $submissions = PiketSubmission::where('school_class_id', $class->id)
+        $submissions = PiketSubmission::with(['student'])
+            ->where('school_class_id', $class->id)
             ->orderBy('submission_date', 'desc')
             ->get();
 

@@ -29,11 +29,15 @@ class PiketSubmission extends Model
         'attendance',
     ];
 
+    protected $appends = [
+        'submitted_by',
+    ];
+
     protected $casts = [
         'photos' => 'array',
         'ai_findings' => 'array',
         'verified_at' => 'datetime',
-        'submission_date' => 'date',
+        'submission_date' => 'date:Y-m-d',
         'latitude' => 'float',
         'longitude' => 'float',
         'ai_score' => 'integer',
@@ -59,6 +63,11 @@ class PiketSubmission extends Model
     public function dailyClassScore(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(DailyClassScore::class, 'piket_submission_id');
+    }
+
+    public function getSubmittedByAttribute()
+    {
+        return $this->student?->name;
     }
 
     protected static function booted()

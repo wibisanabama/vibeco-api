@@ -24,7 +24,7 @@ class StudentProfileController extends Controller
         }
 
         // Get personal submissions uploaded by this student
-        $piketHistory = PiketSubmission::with(['verifier', 'dailyClassScore'])
+        $piketHistory = PiketSubmission::with(['student', 'verifier', 'dailyClassScore'])
             ->where('student_id', $student->id)
             ->orderBy('submission_date', 'desc')
             ->get();
