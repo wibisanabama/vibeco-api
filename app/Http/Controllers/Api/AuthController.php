@@ -31,10 +31,24 @@ class AuthController extends Controller
             $user = User::where('login_identifier', $request->nis)
                 ->where('userable_type', Student::class)
                 ->first();
+            
+            // Fallback: If not found as student, check if it exists as teacher
+            if (!$user) {
+                $user = User::where('login_identifier', $request->nis)
+                    ->where('userable_type', Teacher::class)
+                    ->first();
+            }
         } elseif ($request->has('nip')) {
             $user = User::where('login_identifier', $request->nip)
                 ->where('userable_type', Teacher::class)
                 ->first();
+
+            // Fallback: If not found as teacher, check if it exists as student
+            if (!$user) {
+                $user = User::where('login_identifier', $request->nip)
+                    ->where('userable_type', Student::class)
+                    ->first();
+            }
         } elseif ($request->has('email')) {
             $user = User::where('login_identifier', $request->email)
                 ->where('userable_type', Admin::class)
