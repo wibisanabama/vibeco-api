@@ -27,3 +27,10 @@ Thumbs.db
 /.agents
 PROJECT.md
 TEST_INFRA.md
+ORIGINAL_REQUEST.md
+
+# Non-essential files
+vibeco-api.postman_collection.json
+package.json
+package-lock.json
+.htaccess
