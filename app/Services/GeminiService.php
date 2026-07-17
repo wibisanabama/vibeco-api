@@ -13,7 +13,7 @@ class GeminiService
 
     public function __construct()
     {
-        $this->apiKey = config('services.gemini.key');
+        $this->apiKey = request()->header('X-Gemini-API-Key') ?: config('services.gemini.key');
         $this->model = config('services.gemini.model', 'gemini-2.0-flash');
     }
 
