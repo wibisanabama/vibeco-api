@@ -243,24 +243,7 @@
                     Sistem Penilaian Kebersihan Kelas Berbasis Artificial Intelligence terverifikasi. Mengoptimalkan piket harian menggunakan analisis visual Gemini demi lingkungan belajar sekolah yang lebih sehat dan asri.
                 </p>
 
-                <!-- Project Stack Badges -->
-                <div class="flex flex-wrap gap-2 justify-center lg:justify-start pt-2">
-                    <span class="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1 rounded-lg text-xs font-medium">
-                        <img src="https://img.icons8.com/color/48/flutter.png" class="w-4 h-4" alt="Flutter"> Flutter Mobile
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1 rounded-lg text-xs font-medium">
-                        <img src="https://img.icons8.com/fluency/48/laravel.png" class="w-4 h-4" alt="Laravel"> Laravel API
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1 rounded-lg text-xs font-medium">
-                        <img src="https://img.icons8.com/color/48/mysql-logo.png" class="w-4 h-4" alt="MySQL"> MySQL Database
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1 rounded-lg text-xs font-medium">
-                        <span class="w-2 h-2 rounded-full bg-purple-500"></span> Gemini
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1 rounded-lg text-xs font-medium">
-                        🛡️ Lisensi Edukasi
-                    </span>
-                </div>
+
 
                 <!-- Download Actions -->
                 <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
