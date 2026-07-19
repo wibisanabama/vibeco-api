@@ -343,7 +343,7 @@
             <!-- Steps Progress List -->
             <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 relative">
                 <!-- Step 1 -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
+                <div class="glass-card px-6 pb-6 pt-12 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">01</div>
                     <h4 class="text-sm font-bold text-white mb-2">Ambil Foto Kelas</h4>
                     <p class="text-[11px] text-slate-400 leading-relaxed font-light">
@@ -352,7 +352,7 @@
                 </div>
 
                 <!-- Step 2 -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
+                <div class="glass-card px-6 pb-6 pt-12 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">02</div>
                     <h4 class="text-sm font-bold text-white mb-2">Kirim & Teruskan</h4>
                     <p class="text-[11px] text-slate-400 leading-relaxed font-light">
@@ -361,7 +361,7 @@
                 </div>
 
                 <!-- Step 3 -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
+                <div class="glass-card px-6 pb-6 pt-12 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">03</div>
                     <h4 class="text-sm font-bold text-white mb-2">Analisis Visual & Skor</h4>
                     <p class="text-[11px] text-slate-400 leading-relaxed font-light">
@@ -370,7 +370,7 @@
                 </div>
 
                 <!-- Step 4 -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
+                <div class="glass-card px-6 pb-6 pt-12 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">04</div>
                     <h4 class="text-sm font-bold text-white mb-2">Validasi & Leaderboard</h4>
                     <p class="text-[11px] text-slate-400 leading-relaxed font-light">
