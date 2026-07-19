@@ -229,122 +229,38 @@
     <main class="relative z-10 w-full max-w-7xl mx-auto px-6 space-y-36 pb-24">
 
         <!-- 1. Hero Section -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-8 lg:pt-16 min-h-[calc(100vh-80px)]">
-            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <section class="flex flex-col items-center justify-center text-center pt-8 lg:pt-16 min-h-[calc(100vh-80px)] max-w-4xl mx-auto space-y-6">
+            <!-- Headline -->
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight font-outfit">
+                Budayakan Kelas Bersih Bersama <span class="bg-clip-text text-transparent bg-gradient-to-r from-ecoGreen-400 via-emerald-300 to-lime-300">VibEco AI</span>
+            </h1>
 
+            <!-- Tagline -->
+            <p class="text-slate-300 text-lg leading-relaxed font-light">
+                Sistem Penilaian Kebersihan Kelas Berbasis Artificial Intelligence terverifikasi. Mengoptimalkan piket harian menggunakan analisis visual Gemini demi lingkungan belajar sekolah yang lebih sehat dan asri.
+            </p>
 
-                <!-- Headline -->
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight font-outfit">
-                    Budayakan Kelas Bersih Bersama <span class="bg-clip-text text-transparent bg-gradient-to-r from-ecoGreen-400 via-emerald-300 to-lime-300">VibEco AI</span>
-                </h1>
-
-                <!-- Tagline -->
-                <p class="text-slate-300 text-lg leading-relaxed font-light">
-                    Sistem Penilaian Kebersihan Kelas Berbasis Artificial Intelligence terverifikasi. Mengoptimalkan piket harian menggunakan analisis visual Gemini demi lingkungan belajar sekolah yang lebih sehat dan asri.
-                </p>
-
-
-
-                <!-- Download Actions -->
-                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-                    <a href="/apk/students.apk" class="bg-ecoGreen-500 hover:bg-ecoGreen-600 text-slate-950 font-bold px-8 py-4 rounded-2xl transition-colors duration-300 inline-flex items-center justify-center gap-3">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M17.523 15.3l1.816 3.146a.5.5 0 0 1-.183.682.498.498 0 0 1-.682-.183L16.63 15.75c-1.488.675-3.183 1.05-4.995 1.05-1.812 0-3.508-.375-4.996-1.05l-1.83 3.146a.498.498 0 0 1-.682.183.5.5 0 0 1-.183-.682L6.76 15.3C3.937 13.688 2.03 10.74 2 7.3H22c-.03 3.44-1.937 6.388-4.76 8zm-8.23-7.05a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm5.42 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/>
-                        </svg>
-                        <div class="text-left leading-tight">
-                            <span class="block text-[9px] uppercase font-semibold text-slate-950/70">Aplikasi Siswa</span>
-                            <span class="text-sm font-bold">Unduh APK</span>
-                        </div>
-                    </a>
-
-                    <a href="/apk/teachers.apk" class="bg-slate-900 hover:bg-slate-800 text-ecoGreen-400 hover:text-white font-medium px-8 py-4 rounded-2xl transition-colors duration-300 inline-flex items-center justify-center gap-3">
-                        <svg class="w-6 h-6 text-ecoGreen-400" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M17.523 15.3l1.816 3.146a.5.5 0 0 1-.183.682.498.498 0 0 1-.682-.183L16.63 15.75c-1.488.675-3.183 1.05-4.995 1.05-1.812 0-3.508-.375-4.996-1.05l-1.83 3.146a.498.498 0 0 1-.682.183.5.5 0 0 1-.183-.682L6.76 15.3C3.937 13.688 2.03 10.74 2 7.3H22c-.03 3.44-1.937 6.388-4.76 8zm-8.23-7.05a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm5.42 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/>
-                        </svg>
-                        <div class="text-left leading-tight">
-                            <span class="block text-[9px] uppercase font-semibold text-emerald-400/70">Aplikasi Guru</span>
-                            <span class="text-sm font-bold">Unduh APK</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Interactive Mockup & Description Card Area -->
-            <div class="lg:col-span-5 flex flex-col justify-center items-center gap-6 relative">
-                <!-- Outer green glow -->
-                <div class="absolute w-72 h-72 rounded-full bg-ecoGreen-500/10 blur-[80px] z-0 animate-pulse-slow"></div>
-
-                <!-- 1 Mockup Container (Responsive Frame) -->
-                <div class="relative mx-auto border-slate-800 bg-slate-900 border-[10px] sm:border-[12px] rounded-[2.5rem] sm:rounded-[3rem] h-[500px] sm:h-[580px] w-[240px] sm:w-[270px] shadow-[0_0_40px_rgba(34,197,94,0.15)] border-t-[12px] border-b-[12px] z-10 transition-transform duration-300 hover:scale-[1.01] hover:border-slate-800/80">
-                    <!-- Punch Hole / Notch -->
-                    <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-black rounded-full z-30"></div>
-                    
-                    <!-- Screen Area -->
-                    <div class="rounded-[1.8rem] sm:rounded-[2.4rem] overflow-hidden w-full h-full bg-[#030804] flex flex-col relative border border-slate-850">
-                        
-                        <!-- AI Scan Sweeping Laser Line -->
-                        <div class="scanner-line z-20" id="scanner-bar"></div>
-
-                        <!-- Slides Container -->
-                        <div class="relative flex-1 w-full h-full overflow-hidden">
-                            <!-- Slide 1: Pelajar -->
-                            <div class="mockup-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10" data-index="0">
-                                <img src="{{ asset('images/pelajar.jpeg') }}" class="w-full h-full object-cover object-top" alt="Aplikasi Siswa Pelajar">
-                                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-ecoGreen-950/90 backdrop-blur border border-ecoGreen-500/30 text-ecoGreen-400 font-mono text-[9px] font-bold px-2.5 py-1 rounded-full shadow-lg whitespace-nowrap">
-                                    👤 APLIKASI PELAJAR
-                                </div>
-                            </div>
-                            <!-- Slide 2: Guru Biasa -->
-                            <div class="mockup-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0" data-index="1">
-                                <img src="{{ asset('images/guru_biasa.jpeg') }}" class="w-full h-full object-cover object-top" alt="Aplikasi Guru Umum">
-                                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-ecoGreen-950/90 backdrop-blur border border-ecoGreen-500/30 text-ecoGreen-400 font-mono text-[9px] font-bold px-2.5 py-1 rounded-full shadow-lg whitespace-nowrap">
-                                    👨‍🏫 APLIKASI GURU UMUM
-                                </div>
-                            </div>
-                            <!-- Slide 3: Guru Wali Kelas -->
-                            <div class="mockup-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0" data-index="2">
-                                <img src="{{ asset('images/guru_walikelas.jpeg') }}" class="w-full h-full object-cover object-top" alt="Aplikasi Guru Wali Kelas">
-                                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-ecoGreen-950/90 backdrop-blur border border-ecoGreen-500/30 text-ecoGreen-400 font-mono text-[9px] font-bold px-2.5 py-1 rounded-full shadow-lg whitespace-nowrap">
-                                    🏫 TAMPILAN WALI KELAS
-                                </div>
-                            </div>
-                            <!-- Slide 4: Guru PLH -->
-                            <div class="mockup-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0" data-index="3">
-                                <img src="{{ asset('images/guru_plh.jpeg') }}" class="w-full h-full object-cover object-top" alt="Aplikasi Guru PLH">
-                                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-emerald-950/95 backdrop-blur border border-emerald-500/30 text-ecoGreen-400 font-mono text-[9px] font-bold px-2.5 py-1 rounded-full shadow-lg whitespace-nowrap">
-                                    🔬 VALIDATOR GURU PLH
-                                </div>
-                            </div>
-                        </div>
+            <!-- Download Actions -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <a href="/apk/students.apk" class="bg-ecoGreen-500 hover:bg-ecoGreen-600 text-slate-950 font-bold px-8 py-4 rounded-2xl transition-colors duration-300 inline-flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.523 15.3l1.816 3.146a.5.5 0 0 1-.183.682.498.498 0 0 1-.682-.183L16.63 15.75c-1.488.675-3.183 1.05-4.995 1.05-1.812 0-3.508-.375-4.996-1.05l-1.83 3.146a.498.498 0 0 1-.682.183.5.5 0 0 1-.183-.682L6.76 15.3C3.937 13.688 2.03 10.74 2 7.3H22c-.03 3.44-1.937 6.388-4.76 8zm-8.23-7.05a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm5.42 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/>
+                    </svg>
+                    <div class="text-left leading-tight">
+                        <span class="block text-[9px] uppercase font-semibold text-slate-950/70">Aplikasi Siswa</span>
+                        <span class="text-sm font-bold">Unduh APK</span>
                     </div>
-                </div>
+                </a>
 
-                <!-- Tabs Selectors -->
-                <div class="flex flex-wrap justify-center gap-1.5 max-w-md mx-auto z-10">
-                    <button onclick="setSlide(0)" class="role-tab px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition-all duration-300 flex items-center gap-1 bg-ecoGreen-500/20 text-ecoGreen-400 border-ecoGreen-500/40" id="btn-slide-0">
-                        Siswa
-                    </button>
-                    <button onclick="setSlide(1)" class="role-tab px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition-all duration-300 flex items-center gap-1 bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white" id="btn-slide-1">
-                        Guru Umum
-                    </button>
-                    <button onclick="setSlide(2)" class="role-tab px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition-all duration-300 flex items-center gap-1 bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white" id="btn-slide-2">
-                        Wali Kelas
-                    </button>
-                    <button onclick="setSlide(3)" class="role-tab px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition-all duration-300 flex items-center gap-1 bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white" id="btn-slide-3">
-                        Guru PLH
-                    </button>
-                </div>
-
-                <!-- Dynamic Description Box -->
-                <div class="glass-card p-5 rounded-2xl border border-ecoGreen-500/20 w-full max-w-[340px] z-10 transition-all duration-300 transform scale-100" id="role-description-box">
-                    <h4 class="text-xs font-bold text-white mb-2 flex items-center gap-2 uppercase tracking-wider" id="role-title">
-                        <span class="w-2.5 h-2.5 rounded-full bg-ecoGreen-400"></span>
-                        👤 Siswa (Pelajar)
-                    </h4>
-                    <p class="text-[11px] text-slate-300 leading-relaxed font-light" id="role-desc">
-                        Mengambil foto kondisi kelas secara real-time melalui aplikasi mobile. Foto akan dikirim ke backend untuk dianalisis kebersihan sampahnya oleh Gemini AI. Siswa juga menerima panduan rekomendasi tindakan perbaikan serta memantau poin & leaderboard.
-                    </p>
-                </div>
+                <a href="/apk/teachers.apk" class="bg-slate-900 hover:bg-slate-800 text-ecoGreen-400 hover:text-white font-medium px-8 py-4 rounded-2xl transition-colors duration-300 inline-flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6 text-ecoGreen-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.523 15.3l1.816 3.146a.5.5 0 0 1-.183.682.498.498 0 0 1-.682-.183L16.63 15.75c-1.488.675-3.183 1.05-4.995 1.05-1.812 0-3.508-.375-4.996-1.05l-1.83 3.146a.498.498 0 0 1-.682.183.5.5 0 0 1-.183-.682L6.76 15.3C3.937 13.688 2.03 10.74 2 7.3H22c-.03 3.44-1.937 6.388-4.76 8zm-8.23-7.05a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm5.42 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/>
+                    </svg>
+                    <div class="text-left leading-tight">
+                        <span class="block text-[9px] uppercase font-semibold text-emerald-400/70">Aplikasi Guru</span>
+                        <span class="text-sm font-bold">Unduh APK</span>
+                    </div>
+                </a>
             </div>
         </section>
 
@@ -829,78 +745,6 @@
 
     <!-- JavaScript Carousel & Animations -->
     <script>
-        // Mockup Slideshow Logic
-        const slides = document.querySelectorAll('.mockup-slide');
-        const tabs = document.querySelectorAll('.role-tab');
-        const roleTitle = document.getElementById('role-title');
-        const roleDesc = document.getElementById('role-desc');
-        const descBox = document.getElementById('role-description-box');
-
-        const roleData = [
-            {
-                title: "👤 Siswa (Pelajar)",
-                desc: "Mengambil foto kondisi kelas secara real-time melalui aplikasi mobile. Foto akan dikirim ke backend untuk dianalisis kebersihan sampahnya oleh Gemini AI. Siswa juga menerima panduan rekomendasi tindakan perbaikan serta memantau poin & leaderboard."
-            },
-            {
-                title: "👨&zwj;🏫 Guru Umum",
-                desc: "Guru dapat memantau riwayat kebersihan, grafik statistik kebersihan kelas yang diajarnya atau kelas umum lainnya, serta menerima notifikasi kebersihan secara real-time demi mewujudkan lingkungan sekolah yang sehat."
-            },
-            {
-                title: "🏫 Wali Kelas",
-                desc: "Wali Kelas memiliki wewenang khusus untuk memantau performa piket siswa di kelas perwaliannya sendiri. Membantu memberikan motivasi tambahan kepada siswa yang bertugas dan mengevaluasi kedisiplinan piket harian."
-            },
-            {
-                title: "🔬 Guru PLH (Human in the Loop)",
-                desc: "Sebagai validator utama sistem. Hasil analisis otomatis dari Gemini AI tidak langsung dipublikasikan. Guru PLH memverifikasi kesesuaian skor dan visual kelas secara digital sebelum data tersebut disetujui, masuk ke database, dan memperbarui poin leaderboard."
-            }
-        ];
-
-        let currentSlide = 0;
-        let slideInterval;
-
-        function showSlide(index) {
-            slides.forEach((slide, i) => {
-                if (i === index) {
-                    slide.classList.remove('opacity-0', 'z-0');
-                    slide.classList.add('opacity-100', 'z-10');
-                } else {
-                    slide.classList.remove('opacity-100', 'z-10');
-                    slide.classList.add('opacity-0', 'z-0');
-                }
-            });
-
-            tabs.forEach((tab, i) => {
-                if (i === index) {
-                    tab.className = "role-tab px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition-all duration-300 flex items-center gap-1 bg-ecoGreen-500/20 text-ecoGreen-400 border-ecoGreen-500/40 shadow-lg shadow-ecoGreen-500/10";
-                } else {
-                    tab.className = "role-tab px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition-all duration-300 flex items-center gap-1 bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white";
-                }
-            });
-
-            // Transition description text
-            descBox.classList.add('opacity-0', 'translate-y-2');
-            setTimeout(() => {
-                roleTitle.innerHTML = roleData[index].title;
-                roleDesc.innerHTML = roleData[index].desc;
-                descBox.classList.remove('opacity-0', 'translate-y-2');
-            }, 200);
-
-            currentSlide = index;
-        }
-
-        function setSlide(index) {
-            clearInterval(slideInterval);
-            showSlide(index);
-            startAutoSlide();
-        }
-
-        function startAutoSlide() {
-            slideInterval = setInterval(() => {
-                let next = (currentSlide + 1) % slides.length;
-                showSlide(next);
-            }, 3000);
-        }
-
         // Generate Floating Leaf Particles
         function generateLeaves() {
             const container = document.getElementById('leaf-container');
@@ -939,7 +783,6 @@
         }, observerOptions);
 
         document.addEventListener('DOMContentLoaded', () => {
-            startAutoSlide();
             generateLeaves();
             
             // Observe elements for animations
