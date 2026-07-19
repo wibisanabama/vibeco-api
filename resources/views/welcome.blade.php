@@ -232,7 +232,6 @@
                 <!-- Info Tentang Project -->
                 <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-between border border-ecoGreen-950">
                     <div class="space-y-4">
-                        <div class="w-12 h-12 rounded-2xl bg-ecoGreen-500/10 border border-ecoGreen-500/20 flex items-center justify-center text-ecoGreen-400 text-2xl">🌱</div>
                         <h3 class="text-2xl font-bold text-white font-outfit">Mengenal VibEco</h3>
                         <p class="text-slate-300 text-sm leading-relaxed font-light">
                             <strong>VibEco</strong> (Vibe & Ecology) adalah platform penilaian kebersihan kelas berbasis <strong>Kecerdasan Buatan</strong> yang dirancang untuk mendukung budaya hidup sehat di lingkungan sekolah.
