@@ -230,7 +230,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <!-- Info Tentang Project -->
-                <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-center">
+                <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-center" style="box-shadow: none;">
                     <div class="space-y-4">
                         <h3 class="text-2xl font-bold text-white font-outfit">Mengenal VibEco</h3>
                         <p class="text-slate-300 text-sm leading-relaxed font-light">
