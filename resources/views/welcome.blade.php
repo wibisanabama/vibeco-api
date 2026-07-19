@@ -458,61 +458,61 @@
             <!-- Team Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
                 <!-- Member 1 -->
-                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                <a href="https://github.com/Mayoranz" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/andhika.jpg') }}" alt="Andhika Noor H." class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">Andhika Noor H.</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Ketua Tim</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Member 2 -->
-                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                <a href="https://github.com/resnarhmwati" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/resna.jpg') }}" alt="Resna Rahmawati" class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">Resna Rahmawati</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Anggota</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Member 3 -->
-                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                <a href="https://github.com/wibisanabama" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/bama.png') }}" alt="Bama Maulana W." class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">Bama Maulana W.</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Anggota</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Member 4 -->
-                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                <a href="https://github.com/putrimaulidiayusuf" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/putri.png') }}" alt="Putri Maulidia Y." class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">Putri Maulidia Y.</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Anggota</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Member 5 -->
-                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                <a href="https://github.com/arsa-sans" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/arsa.jpg') }}" alt="M. Arsa Prayata" class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">M. Arsa Prayata</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Anggota</span>
                     </div>
-                </div>
+                </a>
             </div>
 
             <!-- Mentor & Competition Info Box -->
             <div class="glass-card p-8 rounded-3xl max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                <a href="https://github.com/fajarms8" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left no-underline">
                     <img src="{{ asset('images/fajar.png') }}" alt="Fajar Muhammad Sukmawijaya" class="w-16 h-16 rounded-full object-cover">
                     <div class="space-y-1">
                         <span class="text-[10px] text-ecoGreen-400 font-bold uppercase tracking-wider block">Pembimbing</span>
                         <h4 class="text-lg font-bold text-white font-outfit">Fajar Muhammad Sukmawijaya</h4>
                         <span class="text-xs text-slate-400 block">SMKN 1 Cianjur</span>
                     </div>
-                </div>
+                </a>
 
                 <div class="border-t md:border-t-0 md:border-l border-ecoGreen-950/60 pt-4 md:pt-0 md:pl-8 flex flex-col items-center md:items-start gap-1">
                     <span class="text-[9px] text-ecoGreen-400 font-bold uppercase tracking-wider">Kompetisi LKSN 2026</span>
