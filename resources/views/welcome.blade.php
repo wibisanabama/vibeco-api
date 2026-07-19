@@ -83,22 +83,6 @@
         }
 
         /* Keyframe animations */
-        @keyframes float-leaf {
-            0% {
-                transform: translateY(0px) rotate(0deg) translateX(0px);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.6;
-            }
-            90% {
-                opacity: 0.6;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(360deg) translateX(50px);
-                opacity: 0;
-            }
-        }
 
         @keyframes scan-line-movement {
             0%, 100% {
@@ -118,17 +102,6 @@
                 opacity: 0.2;
                 transform: scale(1.15);
             }
-        }
-
-        /* Floating Leaves */
-        .leaf-particle {
-            position: absolute;
-            width: 14px;
-            height: 14px;
-            pointer-events: none;
-            background: linear-gradient(135deg, #4ade80, #10b981);
-            border-radius: 0 100% 0 100%;
-            animation: float-leaf 15s linear infinite;
         }
 
         .scanner-line {
@@ -177,10 +150,7 @@
 </head>
 <body class="text-slate-100 min-h-screen relative antialiased selection:bg-ecoGreen-500 selection:text-slate-950 font-sans">
 
-    <!-- Leaf Floating Background -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0 opacity-50" id="leaf-container">
-        <!-- Leaves will be generated dynamically by JS -->
-    </div>
+
 
     <!-- Background Ambient Lights -->
     <div class="absolute top-0 left-0 w-full h-[1200px] overflow-hidden pointer-events-none z-0">
@@ -732,29 +702,6 @@
 
     <!-- JavaScript Carousel & Animations -->
     <script>
-        // Generate Floating Leaf Particles
-        function generateLeaves() {
-            const container = document.getElementById('leaf-container');
-            const leafCount = 12;
-            for (let i = 0; i < leafCount; i++) {
-                const leaf = document.createElement('div');
-                leaf.classList.add('leaf-particle');
-                
-                // Random position & speed
-                leaf.style.left = `${Math.random() * 100}vw`;
-                leaf.style.top = `${100 + Math.random() * 50}vh`; // Start below screen
-                leaf.style.animationDelay = `${Math.random() * 10}s`;
-                leaf.style.animationDuration = `${10 + Math.random() * 10}s`;
-                
-                // Random size
-                const size = 8 + Math.random() * 12;
-                leaf.style.width = `${size}px`;
-                leaf.style.height = `${size}px`;
-                
-                container.appendChild(leaf);
-            }
-        }
-
         // Scroll Animations (Intersection Observer)
         const observerOptions = {
             threshold: 0.1,
@@ -770,8 +717,6 @@
         }, observerOptions);
 
         document.addEventListener('DOMContentLoaded', () => {
-            generateLeaves();
-            
             // Observe elements for animations
             document.querySelectorAll('.fade-in-element').forEach(el => {
                 observer.observe(el);
