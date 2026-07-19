@@ -224,7 +224,7 @@
 
             <!-- Tagline -->
             <p class="text-slate-300 text-lg leading-relaxed font-light">
-                Sistem Penilaian Kebersihan Kelas Berbasis Artificial Intelligence terverifikasi. Mengoptimalkan piket harian menggunakan analisis visual Gemini demi lingkungan belajar sekolah yang lebih sehat dan asri.
+                Sistem Penilaian Kebersihan Kelas Berbasis Kecerdasan Buatan terverifikasi. Mengoptimalkan piket harian menggunakan analisis visual Gemini demi lingkungan belajar sekolah yang lebih sehat dan asri.
             </p>
 
             <!-- Download Actions -->
