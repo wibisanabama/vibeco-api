@@ -576,7 +576,6 @@
             <!-- Branding -->
             <div class="md:col-span-5 space-y-3 text-center md:text-left">
                 <div class="flex items-center justify-center md:justify-start gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-ecoGreen-500 to-emerald-300 flex items-center justify-center text-slate-950 font-bold text-sm font-outfit">🌱</div>
                     <span class="text-md font-bold text-white tracking-tight font-outfit">VibEco SMKN 1 Cianjur</span>
                 </div>
                 <p class="text-slate-400 text-xs leading-relaxed max-w-sm mx-auto md:mx-0 font-light">
@@ -601,7 +600,7 @@
 
             <!-- Login Portal Button -->
             <div class="md:col-span-4 flex justify-center md:justify-end">
-                <a href="{{ Route::has('admin.login') ? route('admin.login') : '/admin/login' }}" class="glass-card hover:bg-ecoGreen-500/10 border border-ecoGreen-500/30 hover:border-ecoGreen-500/60 text-ecoGreen-400 hover:text-white px-5 py-2.5 rounded-xl transition-all duration-300 font-semibold text-xs flex items-center gap-2 group">
+                <a href="{{ Route::has('admin.login') ? route('admin.login') : '/admin/login' }}" class="glass-card hover:bg-ecoGreen-500/10 text-ecoGreen-400 hover:text-white px-5 py-2.5 rounded-xl transition-all duration-300 font-semibold text-xs flex items-center gap-2 group">
                     <svg class="w-4 h-4 text-ecoGreen-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                     </svg>
