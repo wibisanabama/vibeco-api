@@ -240,7 +240,7 @@
 
                 <!-- Tagline -->
                 <p class="text-slate-300 text-lg leading-relaxed font-light">
-                    Sistem Penilaian Kebersihan Kelas Berbasis **Artificial Intelligence (AI)** terverifikasi. Mengoptimalkan piket harian menggunakan analisis visual **Gemini Vision API** demi lingkungan belajar sekolah yang lebih sehat dan asri.
+                    Sistem Penilaian Kebersihan Kelas Berbasis Artificial Intelligence terverifikasi. Mengoptimalkan piket harian menggunakan analisis visual Gemini demi lingkungan belajar sekolah yang lebih sehat dan asri.
                 </p>
 
                 <!-- Project Stack Badges -->
@@ -255,7 +255,7 @@
                         <img src="https://img.icons8.com/color/48/mysql-logo.png" class="w-4 h-4" alt="MySQL"> MySQL Database
                     </span>
                     <span class="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1 rounded-lg text-xs font-medium">
-                        <span class="w-2 h-2 rounded-full bg-purple-500"></span> Gemini Vision API
+                        <span class="w-2 h-2 rounded-full bg-purple-500"></span> Gemini
                     </span>
                     <span class="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1 rounded-lg text-xs font-medium">
                         🛡️ Lisensi Edukasi
@@ -380,10 +380,10 @@
                         <div class="w-12 h-12 rounded-2xl bg-ecoGreen-500/10 border border-ecoGreen-500/20 flex items-center justify-center text-ecoGreen-400 text-2xl">🌱</div>
                         <h3 class="text-2xl font-bold text-white font-outfit">Mengenal VibEco</h3>
                         <p class="text-slate-300 text-sm leading-relaxed font-light">
-                            **VibEco** (Vibe & Ecology) adalah platform penilaian kebersihan kelas berbasis **Kecerdasan Buatan (AI)** yang dirancang untuk mendukung budaya hidup sehat di lingkungan sekolah.
+                            <strong>VibEco</strong> (Vibe & Ecology) adalah platform penilaian kebersihan kelas berbasis <strong>Kecerdasan Buatan</strong> yang dirancang untuk mendukung budaya hidup sehat di lingkungan sekolah.
                         </p>
                         <p class="text-slate-300 text-sm leading-relaxed font-light">
-                            Aplikasi ini memanfaatkan kecanggihan **Gemini Vision API** untuk menganalisis kiriman foto kelas siswa, mendeteksi sampah, menilai kebersihan secara objektif, serta mengeluarkan rekomendasi tindakan perbaikan yang jelas.
+                            Aplikasi ini memanfaatkan kecanggihan <strong>Gemini</strong> untuk menganalisis kiriman foto kelas siswa, mendeteksi sampah, menilai kebersihan secara objektif, serta mengeluarkan rekomendasi tindakan perbaikan yang jelas.
                         </p>
                     </div>
 
@@ -402,19 +402,19 @@
                         <ul class="space-y-2 text-xs text-slate-300 font-light">
                             <li class="flex items-start gap-2">
                                 <span class="text-red-500 font-bold">•</span>
-                                <span>**Penilaian Subjektif**: Penilaian kebersihan antar guru/kader sering tidak seragam.</span>
+                                <span><strong>Penilaian Subjektif</strong>: Penilaian kebersihan antar guru/kader sering tidak seragam.</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="text-red-500 font-bold">•</span>
-                                <span>**Lambat & Manual**: Memerlukan waktu lama untuk berkeliling dan mencatat manual.</span>
+                                <span><strong>Lambat & Manual</strong>: Memerlukan waktu lama untuk berkeliling dan mencatat manual.</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="text-red-500 font-bold">•</span>
-                                <span>**Minim Feedback**: Siswa tidak tahu detail apa saja yang harus diperbaiki di kelasnya.</span>
+                                <span><strong>Minim Feedback</strong>: Siswa tidak tahu detail apa saja yang harus diperbaiki di kelasnya.</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="text-red-500 font-bold">•</span>
-                                <span>**Budaya Tidak Konsisten**: Motivasi piket harian menurun karena tidak ada sistem apresiasi.</span>
+                                <span><strong>Budaya Tidak Konsisten</strong>: Motivasi piket harian menurun karena tidak ada sistem apresiasi.</span>
                             </li>
                         </ul>
                     </div>
@@ -426,19 +426,19 @@
                         <ul class="space-y-2 text-xs text-slate-300 font-light">
                             <li class="flex items-start gap-2">
                                 <span class="text-ecoGreen-400 font-bold">✔</span>
-                                <span>**Penilaian Objektif**: Didukung analisis visual AI yang konsisten.</span>
+                                <span><strong>Penilaian Objektif</strong>: Didukung analisis visual AI yang konsisten.</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="text-ecoGreen-400 font-bold">✔</span>
-                                <span>**Cepat & Terukur**: Foto dikirim dan dianalisis dalam hitungan detik.</span>
+                                <span><strong>Cepat & Terukur</strong>: Foto dikirim dan dianalisis dalam hitungan detik.</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="text-ecoGreen-400 font-bold">✔</span>
-                                <span>**Rekomendasi Nyata**: Memberikan saran tindakan pembersihan langsung ke kelas.</span>
+                                <span><strong>Rekomendasi Nyata</strong>: Memberikan saran tindakan pembersihan langsung ke kelas.</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="text-ecoGreen-400 font-bold">✔</span>
-                                <span>**Leaderboard & Poin**: Mengubah piket menjadi kompetisi positif yang seru.</span>
+                                <span><strong>Leaderboard & Poin</strong>: Mengubah piket menjadi kompetisi positif yang seru.</span>
                             </li>
                         </ul>
                     </div>
@@ -461,7 +461,7 @@
                         <div class="w-12 h-12 rounded-xl bg-ecoGreen-500/10 border border-ecoGreen-500/20 flex items-center justify-center text-ecoGreen-400 text-xl">🤖</div>
                         <h3 class="text-lg font-bold text-white font-outfit">Analisis Kebersihan AI</h3>
                         <p class="text-slate-400 text-xs leading-relaxed font-light">
-                            Menggunakan **Gemini Vision API** untuk menganalisis objek sampah, tumpukan debu, tata letak meja kursi, hingga area papan tulis secara otomatis dan cepat.
+                            Menggunakan <strong>Gemini</strong> untuk menganalisis objek sampah, tumpukan debu, tata letak meja kursi, hingga area papan tulis secara otomatis dan cepat.
                         </p>
                     </div>
                     <span class="text-[10px] text-ecoGreen-400 font-mono tracking-widest block mt-4">GEMINI VISION</span>
@@ -565,7 +565,7 @@
                     <span class="text-xs text-ecoGreen-400 font-semibold tracking-wider block mb-2">GEMINI AI</span>
                     <h4 class="text-sm font-bold text-white mb-2">Analisis Visual & Skor</h4>
                     <p class="text-[11px] text-slate-400 leading-relaxed font-light">
-                        Gemini Vision API memindai foto, mengenali keberadaan sampah, debu, ketidakrapian, lalu menghitung estimasi skor kebersihan.
+                        Gemini memindai foto, mengenali keberadaan sampah, debu, ketidakrapian, lalu menghitung estimasi skor kebersihan.
                     </p>
                 </div>
 
@@ -682,15 +682,15 @@
                     <ul class="space-y-2.5 text-xs text-slate-400 font-light">
                         <li class="flex gap-2">
                             <span class="text-ecoGreen-400">✔</span>
-                            <span>**Human in the Loop**: Guru PLH memiliki keputusan akhir untuk validasi skor kebersihan.</span>
+                            <span><strong>Human in the Loop</strong>: Guru PLH memiliki keputusan akhir untuk validasi skor kebersihan.</span>
                         </li>
                         <li class="flex gap-2">
                             <span class="text-ecoGreen-400">✔</span>
-                            <span>**Privasi Data**: Sistem dirancang untuk tidak menyimpan wajah siswa maupun identitas sensitif lainnya.</span>
+                            <span><strong>Privasi Data</strong>: Sistem dirancang untuk tidak menyimpan wajah siswa maupun identitas sensitif lainnya.</span>
                         </li>
                         <li class="flex gap-2">
                             <span class="text-ecoGreen-400">✔</span>
-                            <span>**AI Sebagai Rekomendasi**: Penilaian AI murni sebagai usulan optimasi pembersihan, bukan penentu hukuman.</span>
+                            <span><strong>AI Sebagai Rekomendasi</strong>: Penilaian AI murni sebagai usulan optimasi pembersihan, bukan penentu hukuman.</span>
                         </li>
                     </ul>
                 </div>
@@ -707,15 +707,15 @@
                     <ul class="space-y-2.5 text-xs text-slate-400 font-light">
                         <li class="flex gap-2">
                             <span class="text-ecoGreen-400">🌿</span>
-                            <span>**Aksi Iklim Lokal**: Mengurangi produksi sampah kelas tidak terkelola lewat perubahan perilaku harian.</span>
+                            <span><strong>Aksi Iklim Lokal</strong>: Mengurangi produksi sampah kelas tidak terkelola lewat perubahan perilaku harian.</span>
                         </li>
                         <li class="flex gap-2">
                             <span class="text-ecoGreen-400">🌿</span>
-                            <span>**Budaya Bersih Berkelanjutan**: Mendorong kesadaran piket harian lewat sistem kompetisi leaderboard gamifikasi.</span>
+                            <span><strong>Budaya Bersih Berkelanjutan</strong>: Mendorong kesadaran piket harian lewat sistem kompetisi leaderboard gamifikasi.</span>
                         </li>
                         <li class="flex gap-2">
                             <span class="text-ecoGreen-400">🌿</span>
-                            <span>**Efisiensi Guru**: Membantu guru mengevaluasi ruang kelas tanpa memakan banyak waktu berkeliling sekolah.</span>
+                            <span><strong>Efisiensi Guru</strong>: Membantu guru mengevaluasi ruang kelas tanpa memakan banyak waktu berkeliling sekolah.</span>
                         </li>
                     </ul>
                 </div>
