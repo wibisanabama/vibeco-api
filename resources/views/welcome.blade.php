@@ -241,8 +241,7 @@
                         </p>
                     </div>
 
-                    <div class="border-t border-ecoGreen-950/60 pt-4 mt-6 flex items-center gap-3">
-                        <span class="text-[11px] text-ecoGreen-400 bg-ecoGreen-500/10 border border-ecoGreen-500/20 px-2.5 py-1 rounded-full font-bold">Human in the Loop</span>
+                    <div class="border-t border-ecoGreen-950/60 pt-4 mt-6">
                         <span class="text-xs text-slate-400 font-light">Hasil analisis diverifikasi oleh Guru PLH sebelum dipublikasikan.</span>
                     </div>
                 </div>
