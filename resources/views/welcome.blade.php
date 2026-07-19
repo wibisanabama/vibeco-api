@@ -206,7 +206,7 @@
     <header class="sticky top-0 z-50 w-full bg-darkBg border-b border-ecoGreen-950/40">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <a href="/" class="flex items-center gap-3 group no-underline">
-                <img src="{{ asset('images/logo.png') }}" class="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-300" alt="VibEco Logo">
+                <img src="{{ asset('images/logo.png') }}" class="w-10 h-10 object-contain" alt="VibEco Logo">
                 <div>
                     <div class="flex items-center gap-1.5">
                         <span class="text-xl font-extrabold tracking-tight text-white font-outfit">VibEco</span>
