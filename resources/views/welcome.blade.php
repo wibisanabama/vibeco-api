@@ -247,7 +247,7 @@
                 </div>
 
                 <!-- Latar Belakang (Grid Banding) -->
-                <div class="lg:col-span-6 space-y-4 flex flex-col justify-between">
+                <div class="lg:col-span-6 space-y-8 flex flex-col">
                     <div class="bg-red-500/5 p-6 rounded-3xl space-y-4">
                         <h4 class="text-red-400 text-sm font-bold uppercase tracking-wider">
                             Masalah Penilaian Manual
