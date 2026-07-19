@@ -189,7 +189,7 @@
         <section class="flex flex-col items-center justify-center text-center pt-8 lg:pt-16 min-h-[calc(100vh-80px)] max-w-4xl mx-auto space-y-6">
             <!-- Headline -->
             <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight font-outfit">
-                Budayakan Kelas Bersih Bersama <span class="bg-clip-text text-transparent bg-gradient-to-r from-ecoGreen-400 via-emerald-300 to-lime-300">VibEco AI</span>
+                Budayakan Kelas Bersih Bersama VibEco
             </h1>
 
             <!-- Tagline -->
