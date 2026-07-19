@@ -144,20 +144,7 @@
             animation: pulse-slow 8s ease-in-out infinite;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #020904;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #14532d;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #22c55e;
-        }
+
 
         /* Timeline and flow animations */
         .flow-line {
