@@ -279,7 +279,7 @@
 
                 <!-- Download Actions -->
                 <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-                    <a href="https://github.com/putrimaulidiayusuf/vibeco-app-students/releases/download/v1.0.0/vibeco-siswa.apk" class="bg-gradient-to-r from-ecoGreen-500 to-emerald-500 hover:from-ecoGreen-400 hover:to-emerald-400 text-slate-950 font-bold px-8 py-4 rounded-2xl shadow-lg shadow-ecoGreen-500/25 hover:shadow-ecoGreen-500/40 transition-all duration-300 transform hover:-translate-y-1 inline-flex items-center justify-center gap-3">
+                    <a href="/apk/students.apk" class="bg-gradient-to-r from-ecoGreen-500 to-emerald-500 hover:from-ecoGreen-400 hover:to-emerald-400 text-slate-950 font-bold px-8 py-4 rounded-2xl shadow-lg shadow-ecoGreen-500/25 hover:shadow-ecoGreen-500/40 transition-all duration-300 transform hover:-translate-y-1 inline-flex items-center justify-center gap-3">
                         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M17.523 15.3l1.816 3.146a.5.5 0 0 1-.183.682.498.498 0 0 1-.682-.183L16.63 15.75c-1.488.675-3.183 1.05-4.995 1.05-1.812 0-3.508-.375-4.996-1.05l-1.83 3.146a.498.498 0 0 1-.682.183.5.5 0 0 1-.183-.682L6.76 15.3C3.937 13.688 2.03 10.74 2 7.3H22c-.03 3.44-1.937 6.388-4.76 8zm-8.23-7.05a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm5.42 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/>
                         </svg>
@@ -289,7 +289,7 @@
                         </div>
                     </a>
 
-                    <a href="https://github.com/putrimaulidiayusuf/vibeco-app-teachers/releases/download/v1.0.0/vibeco-guru.apk" class="glass-card hover:bg-ecoGreen-500/10 border border-ecoGreen-500/20 hover:border-ecoGreen-500/40 text-ecoGreen-400 hover:text-white font-medium px-8 py-4 rounded-2xl transition-all duration-300 transform hover:-translate-y-1 inline-flex items-center justify-center gap-3">
+                    <a href="/apk/teachers.apk" class="glass-card hover:bg-ecoGreen-500/10 border border-ecoGreen-500/20 hover:border-ecoGreen-500/40 text-ecoGreen-400 hover:text-white font-medium px-8 py-4 rounded-2xl transition-all duration-300 transform hover:-translate-y-1 inline-flex items-center justify-center gap-3">
                         <svg class="w-6 h-6 text-ecoGreen-400" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M17.523 15.3l1.816 3.146a.5.5 0 0 1-.183.682.498.498 0 0 1-.682-.183L16.63 15.75c-1.488.675-3.183 1.05-4.995 1.05-1.812 0-3.508-.375-4.996-1.05l-1.83 3.146a.498.498 0 0 1-.682.183.5.5 0 0 1-.183-.682L6.76 15.3C3.937 13.688 2.03 10.74 2 7.3H22c-.03 3.44-1.937 6.388-4.76 8zm-8.23-7.05a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm5.42 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/>
                         </svg>
