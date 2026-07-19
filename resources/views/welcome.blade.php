@@ -118,20 +118,8 @@
 
 
 
-        /* Timeline and flow animations */
         .flow-line {
-            background: linear-gradient(90deg, rgba(34,197,94,0.1) 0%, rgba(34,197,94,0.8) 50%, rgba(34,197,94,0.1) 100%);
-            background-size: 200% auto;
-            animation: flowGlow 3s linear infinite;
-        }
-
-        @keyframes flowGlow {
-            0% {
-                background-position: 0% 50%;
-            }
-            100% {
-                background-position: -200% 50%;
-            }
+            background: rgba(34, 197, 94, 0.2);
         }
 
         /* Scroll Animate Classes */
@@ -387,12 +375,11 @@
             </div>
 
             <!-- Interactive Diagram Box -->
-            <div class="glass-card p-8 rounded-3xl border border-ecoGreen-950 max-w-5xl mx-auto space-y-8">
+            <div class="glass-card p-8 rounded-3xl max-w-5xl mx-auto space-y-8">
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center text-center">
                     
                     <!-- Node 1 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl border border-ecoGreen-950 hover:border-ecoGreen-500/30 transition-all duration-300">
-                        <div class="text-2xl mb-1">👤</div>
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Siswa Piket</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Mengambil foto kondisi ruang kelas.</p>
                     </div>
@@ -404,8 +391,7 @@
                     </div>
 
                     <!-- Node 2 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl border border-ecoGreen-950 hover:border-ecoGreen-500/30 transition-all duration-300">
-                        <div class="text-2xl mb-1">📱</div>
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Flutter Mobile</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Mengirim data multipart form data.</p>
                     </div>
@@ -417,8 +403,7 @@
                     </div>
 
                     <!-- Node 3 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl border border-ecoGreen-950 hover:border-ecoGreen-500/30 transition-all duration-300">
-                        <div class="text-2xl mb-1">⚙️</div>
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Laravel API</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Gateway validasi auth & API router.</p>
                     </div>
@@ -431,8 +416,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center text-center">
                     <!-- Node 4 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl border border-ecoGreen-950 hover:border-ecoGreen-500/30 transition-all duration-300">
-                        <div class="text-2xl mb-1">🤖</div>
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Gemini Vision AI</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Analisis visual & hasilkan rekomendasi.</p>
                     </div>
@@ -444,8 +428,7 @@
                     </div>
 
                     <!-- Node 5 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl border border-ecoGreen-950 hover:border-ecoGreen-500/30 transition-all duration-300">
-                        <div class="text-2xl mb-1">👨‍🏫</div>
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Guru PLH (HITL)</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Validasi akhir kebenaran laporan.</p>
                     </div>
@@ -457,8 +440,7 @@
                     </div>
 
                     <!-- Node 6 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl border border-ecoGreen-950 hover:border-ecoGreen-500/30 transition-all duration-300">
-                        <div class="text-2xl mb-1">🏆</div>
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Leaderboard</h5>
                         <p class="text-[9px] text-slate-400 mt-1">MySQL diperbarui, poin & peringkat tampil.</p>
                     </div>
