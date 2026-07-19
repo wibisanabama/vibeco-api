@@ -112,9 +112,7 @@
             animation: scan-line-movement 3.5s ease-in-out infinite;
         }
 
-        .pulse-light {
-            animation: pulse-slow 8s ease-in-out infinite;
-        }
+
 
 
 
@@ -139,12 +137,7 @@
 
 
 
-    <!-- Background Ambient Lights -->
-    <div class="absolute top-0 left-0 w-full h-[1200px] overflow-hidden pointer-events-none z-0">
-        <div class="glow-orb top-[-10%] left-[-10%] w-[60%] h-[50%] bg-emerald-500/10 pulse-light"></div>
-        <div class="glow-orb top-[30%] right-[-15%] w-[60%] h-[60%] bg-lime-500/10 pulse-light" style="animation-delay: 3s;"></div>
-        <div class="glow-orb top-[70%] left-[10%] w-[50%] h-[50%] bg-teal-500/10 pulse-light" style="animation-delay: 5s;"></div>
-    </div>
+
 
     <!-- Navigation Header -->
     <header class="sticky top-0 z-50 w-full bg-darkBg border-b border-ecoGreen-950/40">
