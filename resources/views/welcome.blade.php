@@ -226,7 +226,6 @@
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Tentang Project</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Solusi AI Penjaga Kebersihan Kelas</h2>
-                <div class="w-16 h-1 bg-gradient-to-r from-ecoGreen-500 to-lime-400 mx-auto rounded-full"></div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -307,7 +306,6 @@
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Fitur Unggulan</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Sistem Cerdas Penuh Inovasi</h2>
-                <div class="w-16 h-1 bg-gradient-to-r from-ecoGreen-500 to-lime-400 mx-auto rounded-full"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -390,7 +388,6 @@
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Alur Sistem</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Bagaimana VibEco Bekerja?</h2>
-                <div class="w-16 h-1 bg-gradient-to-r from-ecoGreen-500 to-lime-400 mx-auto rounded-full"></div>
             </div>
 
             <!-- Steps Progress List -->
@@ -442,7 +439,6 @@
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Sistem Infrastruktur</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Arsitektur Data Alir VibEco</h2>
-                <div class="w-16 h-1 bg-gradient-to-r from-ecoGreen-500 to-lime-400 mx-auto rounded-full"></div>
             </div>
 
             <!-- Interactive Diagram Box -->
@@ -583,7 +579,6 @@
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Tim Pengembang</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Di Balik VibEco</h2>
-                <div class="w-16 h-1 bg-gradient-to-r from-ecoGreen-500 to-lime-400 mx-auto rounded-full"></div>
             </div>
 
             <!-- Team Grid -->
