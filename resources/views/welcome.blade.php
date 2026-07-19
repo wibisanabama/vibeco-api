@@ -173,7 +173,7 @@
     <main class="relative z-10 w-full max-w-7xl mx-auto px-6 space-y-36 pb-24">
 
         <!-- 1. Hero Section -->
-        <section class="flex flex-col items-center justify-center text-center pt-8 lg:pt-16 min-h-[calc(100vh-80px)] max-w-4xl mx-auto space-y-6">
+        <section id="hero" class="flex flex-col items-center justify-center text-center pt-8 lg:pt-16 min-h-[calc(100vh-80px)] max-w-4xl mx-auto space-y-6">
             <!-- Headline -->
             <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight font-outfit">
                 Budayakan Kelas Bersih Bersama VibEco
@@ -546,6 +546,36 @@
             // Observe elements for animations
             document.querySelectorAll('.fade-in-element').forEach(el => {
                 observer.observe(el);
+            });
+
+            // Scroll Spy to highlight active nav link
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a');
+
+            const scrollSpyOptions = {
+                threshold: 0.2,
+                rootMargin: '-80px 0px -40% 0px'
+            };
+
+            const scrollSpyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const activeId = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            if (link.getAttribute('href') === `#${activeId}`) {
+                                link.classList.remove('text-slate-300');
+                                link.classList.add('text-ecoGreen-400');
+                            } else {
+                                link.classList.remove('text-ecoGreen-400');
+                                link.classList.add('text-slate-300');
+                            }
+                        });
+                    }
+                });
+            }, scrollSpyOptions);
+
+            sections.forEach(section => {
+                scrollSpyObserver.observe(section);
             });
         });
     </script>
