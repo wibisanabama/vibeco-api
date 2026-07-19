@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>VibEco - Sistem Penilaian Kebersihan Kelas Berbasis AI</title>
+    <title>VibEco - Sistem Penilaian Kebersihan Kelas Berbasis Kecerdasan Buatan</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
 
     <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
