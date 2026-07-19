@@ -511,8 +511,8 @@
             <!-- Team Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
                 <!-- Member 1 -->
-                <div class="glass-card p-6 rounded-2xl border border-ecoGreen-950 text-center space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-ecoGreen-500/10 border border-ecoGreen-500/30 flex items-center justify-center text-2xl mx-auto font-outfit text-white">A</div>
+                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                    <img src="{{ asset('images/andhika.jpg') }}" alt="Andhika Noor H." class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">Andhika Noor H.</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Ketua Tim</span>
@@ -520,8 +520,8 @@
                 </div>
 
                 <!-- Member 2 -->
-                <div class="glass-card p-6 rounded-2xl border border-ecoGreen-950 text-center space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-ecoGreen-500/10 border border-ecoGreen-500/30 flex items-center justify-center text-2xl mx-auto font-outfit text-white">R</div>
+                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                    <img src="{{ asset('images/resna.jpg') }}" alt="Resna Rahmawati" class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">Resna Rahmawati</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Anggota</span>
@@ -529,8 +529,8 @@
                 </div>
 
                 <!-- Member 3 -->
-                <div class="glass-card p-6 rounded-2xl border border-ecoGreen-950 text-center space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-ecoGreen-500/10 border border-ecoGreen-500/30 flex items-center justify-center text-2xl mx-auto font-outfit text-white">B</div>
+                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                    <img src="{{ asset('images/bama.png') }}" alt="Bama Maulana W." class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">Bama Maulana W.</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Anggota</span>
@@ -538,8 +538,8 @@
                 </div>
 
                 <!-- Member 4 -->
-                <div class="glass-card p-6 rounded-2xl border border-ecoGreen-950 text-center space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-ecoGreen-500/10 border border-ecoGreen-500/30 flex items-center justify-center text-2xl mx-auto font-outfit text-white">P</div>
+                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                    <img src="{{ asset('images/putri.png') }}" alt="Putri Maulidia Y." class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">Putri Maulidia Y.</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Anggota</span>
@@ -547,8 +547,8 @@
                 </div>
 
                 <!-- Member 5 -->
-                <div class="glass-card p-6 rounded-2xl border border-ecoGreen-950 text-center space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-ecoGreen-500/10 border border-ecoGreen-500/30 flex items-center justify-center text-2xl mx-auto font-outfit text-white">M</div>
+                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
+                    <img src="{{ asset('images/arsa.jpg') }}" alt="M. Arsa Prayata" class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
                         <h4 class="text-sm font-bold text-white">M. Arsa Prayata</h4>
                         <span class="text-[10px] text-ecoGreen-400 font-semibold block uppercase">Anggota</span>
@@ -557,11 +557,14 @@
             </div>
 
             <!-- Mentor & Competition Info Box -->
-            <div class="glass-card p-8 rounded-3xl border border-ecoGreen-950 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="space-y-2 text-center md:text-left">
-                    <span class="text-[10px] text-ecoGreen-400 font-bold uppercase tracking-wider block">Pembimbing</span>
-                    <h4 class="text-xl font-bold text-white font-outfit">Fajar Muhammad Sukmawijaya</h4>
-                    <span class="text-xs text-slate-400 block">SMKN 1 Cianjur</span>
+            <div class="glass-card p-8 rounded-3xl max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <img src="{{ asset('images/fajar.png') }}" alt="Fajar Muhammad Sukmawijaya" class="w-16 h-16 rounded-full object-cover">
+                    <div class="space-y-1">
+                        <span class="text-[10px] text-ecoGreen-400 font-bold uppercase tracking-wider block">Pembimbing</span>
+                        <h4 class="text-lg font-bold text-white font-outfit">Fajar Muhammad Sukmawijaya</h4>
+                        <span class="text-xs text-slate-400 block">SMKN 1 Cianjur</span>
+                    </div>
                 </div>
 
                 <div class="border-t md:border-t-0 md:border-l border-ecoGreen-950/60 pt-4 md:pt-0 md:pl-8 flex flex-col items-center md:items-start gap-1">
