@@ -264,23 +264,11 @@
                         <h4 class="text-ecoGreen-400 text-sm font-bold uppercase tracking-wider">
                             Solusi Pintar VibEco
                         </h4>
-                        <ul class="space-y-2 text-xs text-slate-300 font-light">
-                            <li class="flex items-start gap-2">
-                                <span class="text-ecoGreen-400 font-bold">✔</span>
-                                <span><strong>Penilaian Objektif</strong>: Didukung analisis visual AI yang konsisten.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-ecoGreen-400 font-bold">✔</span>
-                                <span><strong>Cepat & Terukur</strong>: Foto dikirim dan dianalisis dalam hitungan detik.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-ecoGreen-400 font-bold">✔</span>
-                                <span><strong>Rekomendasi Nyata</strong>: Memberikan saran tindakan pembersihan langsung ke kelas.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-ecoGreen-400 font-bold">✔</span>
-                                <span><strong>Leaderboard & Poin</strong>: Mengubah piket menjadi kompetisi positif yang seru.</span>
-                            </li>
+                        <ul class="space-y-2.5 text-xs text-slate-300 font-light list-none">
+                            <li><strong>Penilaian Objektif</strong>: Didukung analisis visual AI yang konsisten.</li>
+                            <li><strong>Cepat & Terukur</strong>: Foto dikirim dan dianalisis dalam hitungan detik.</li>
+                            <li><strong>Rekomendasi Nyata</strong>: Memberikan saran tindakan pembersihan langsung ke kelas.</li>
+                            <li><strong>Leaderboard & Poin</strong>: Mengubah piket menjadi kompetisi positif yang seru.</li>
                         </ul>
                     </div>
                 </div>
