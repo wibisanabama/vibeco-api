@@ -417,7 +417,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center text-center">
                     <!-- Node 4 -->
                     <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
-                        <h5 class="text-xs font-bold text-white uppercase tracking-wider">Gemini Vision AI</h5>
+                        <h5 class="text-xs font-bold text-white uppercase tracking-wider">Gemini</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Analisis visual & hasilkan rekomendasi.</p>
                     </div>
 
