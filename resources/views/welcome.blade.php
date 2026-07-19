@@ -231,11 +231,7 @@
         <!-- 1. Hero Section -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-8 lg:pt-16 min-h-[calc(100vh-80px)]">
             <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                <!-- Promo Badge -->
-                <div class="inline-flex items-center gap-2 bg-ecoGreen-500/10 border border-ecoGreen-500/20 text-ecoGreen-400 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
-                    <span class="w-2.5 h-2.5 rounded-full bg-ecoGreen-400 animate-ping"></span>
-                    Exhibition LKSN 2026 — SMKN 1 Cianjur
-                </div>
+
 
                 <!-- Headline -->
                 <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight font-outfit">
