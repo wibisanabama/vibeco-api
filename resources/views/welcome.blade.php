@@ -249,8 +249,8 @@
                 <!-- Latar Belakang (Grid Banding) -->
                 <div class="lg:col-span-6 space-y-4 flex flex-col justify-between">
                     <div class="bg-red-500/5 p-6 rounded-3xl space-y-4">
-                        <h4 class="text-red-400 text-sm font-bold uppercase tracking-wider flex items-center gap-2">
-                            ⚠️ Masalah Penilaian Manual
+                        <h4 class="text-red-400 text-sm font-bold uppercase tracking-wider">
+                            Masalah Penilaian Manual
                         </h4>
                         <ul class="space-y-2 text-xs text-slate-300 font-light">
                             <li class="flex items-start gap-2">
@@ -273,8 +273,8 @@
                     </div>
 
                     <div class="bg-ecoGreen-500/5 p-6 rounded-3xl space-y-4">
-                        <h4 class="text-ecoGreen-400 text-sm font-bold uppercase tracking-wider flex items-center gap-2">
-                            ✅ Solusi Pintar VibEco
+                        <h4 class="text-ecoGreen-400 text-sm font-bold uppercase tracking-wider">
+                            Solusi Pintar VibEco
                         </h4>
                         <ul class="space-y-2 text-xs text-slate-300 font-light">
                             <li class="flex items-start gap-2">
