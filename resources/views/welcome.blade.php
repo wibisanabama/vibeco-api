@@ -230,7 +230,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <!-- Info Tentang Project -->
-                <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-between border border-ecoGreen-950">
+                <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-between">
                     <div class="space-y-4">
                         <h3 class="text-2xl font-bold text-white font-outfit">Mengenal VibEco</h3>
                         <p class="text-slate-300 text-sm leading-relaxed font-light">
@@ -248,7 +248,7 @@
 
                 <!-- Latar Belakang (Grid Banding) -->
                 <div class="lg:col-span-6 space-y-4 flex flex-col justify-between">
-                    <div class="bg-red-500/5 border border-red-500/10 p-6 rounded-3xl space-y-4">
+                    <div class="bg-red-500/5 p-6 rounded-3xl space-y-4">
                         <h4 class="text-red-400 text-sm font-bold uppercase tracking-wider flex items-center gap-2">
                             ⚠️ Masalah Penilaian Manual
                         </h4>
@@ -272,7 +272,7 @@
                         </ul>
                     </div>
 
-                    <div class="bg-ecoGreen-500/5 border border-ecoGreen-500/10 p-6 rounded-3xl space-y-4">
+                    <div class="bg-ecoGreen-500/5 p-6 rounded-3xl space-y-4">
                         <h4 class="text-ecoGreen-400 text-sm font-bold uppercase tracking-wider flex items-center gap-2">
                             ✅ Solusi Pintar VibEco
                         </h4>
