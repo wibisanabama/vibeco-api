@@ -379,7 +379,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center text-center">
                     
                     <!-- Node 1 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Siswa Piket</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Mengambil foto kondisi ruang kelas.</p>
                     </div>
@@ -391,7 +391,7 @@
                     </div>
 
                     <!-- Node 2 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Flutter Mobile</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Mengirim data multipart form data.</p>
                     </div>
@@ -403,7 +403,7 @@
                     </div>
 
                     <!-- Node 3 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Laravel API</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Gateway validasi auth & API router.</p>
                     </div>
@@ -416,7 +416,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center text-center">
                     <!-- Node 4 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Gemini</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Analisis visual & hasilkan rekomendasi.</p>
                     </div>
@@ -428,7 +428,7 @@
                     </div>
 
                     <!-- Node 5 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Guru PLH (HITL)</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Validasi akhir kebenaran laporan.</p>
                     </div>
@@ -440,7 +440,7 @@
                     </div>
 
                     <!-- Node 6 -->
-                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300">
+                    <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Leaderboard</h5>
                         <p class="text-[9px] text-slate-400 mt-1">MySQL diperbarui, poin & peringkat tampil.</p>
                     </div>
