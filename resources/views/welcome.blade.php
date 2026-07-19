@@ -448,51 +448,6 @@
             </div>
         </section>
 
-        <!-- 6. Responsible AI & Impact Section -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch fade-in-element">
-            <!-- Responsible AI -->
-            <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-between">
-                <div class="space-y-4">
-                    <h3 class="text-2xl font-bold text-white font-outfit">Responsible AI</h3>
-                    <p class="text-slate-300 text-xs leading-relaxed font-light">
-                        VibEco menerapkan prinsip kecerdasan buatan yang bertanggung jawab untuk melindungi ekosistem sekolah secara etis:
-                    </p>
-                    <ul class="space-y-2.5 text-xs text-slate-400 font-light list-none">
-                        <li>
-                            - <strong>Human in the Loop</strong>: Guru PLH memiliki keputusan akhir untuk validasi skor kebersihan.
-                        </li>
-                        <li>
-                            - <strong>Privasi Data</strong>: Sistem dirancang untuk tidak menyimpan wajah siswa maupun identitas sensitif lainnya.
-                        </li>
-                        <li>
-                            - <strong>AI Sebagai Rekomendasi</strong>: Penilaian AI murni sebagai usulan optimasi pembersihan, bukan penentu hukuman.
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Dampak Nyata -->
-            <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-between">
-                <div class="space-y-4">
-                    <h3 class="text-2xl font-bold text-white font-outfit">Dampak Ekologi & Edukasi</h3>
-                    <p class="text-slate-300 text-xs leading-relaxed font-light">
-                        Implementasi terpadu VibEco di sekolah memberikan dampak nyata bagi pembentukan karakter peduli lingkungan:
-                    </p>
-                    <ul class="space-y-2.5 text-xs text-slate-400 font-light list-none">
-                        <li>
-                            - <strong>Aksi Iklim Lokal</strong>: Mengurangi produksi sampah kelas tidak terkelola lewat perubahan perilaku harian.
-                        </li>
-                        <li>
-                            - <strong>Budaya Bersih Berkelanjutan</strong>: Mendorong kesadaran piket harian lewat sistem kompetisi leaderboard gamifikasi.
-                        </li>
-                        <li>
-                            - <strong>Efisiensi Guru</strong>: Membantu guru mengevaluasi ruang kelas tanpa memakan banyak waktu berkeliling sekolah.
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
         <!-- 7. Tim Pengembang & Kompetisi Section -->
         <section id="tim" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16 fade-in-element">
             <div class="text-center space-y-3">
