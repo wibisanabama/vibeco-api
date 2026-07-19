@@ -222,7 +222,7 @@
         </section>
 
         <!-- 2. Tentang Project & Latar Belakang Section -->
-        <section id="tentang" class="space-y-16 fade-in-element">
+        <section id="tentang" class="scroll-mt-24 space-y-16 fade-in-element">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Tentang Project</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Solusi AI Penjaga Kebersihan Kelas</h2>
@@ -303,7 +303,7 @@
         </section>
 
         <!-- 3. Fitur Utama Section -->
-        <section id="fitur" class="space-y-16 fade-in-element">
+        <section id="fitur" class="scroll-mt-24 space-y-16 fade-in-element">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Fitur Unggulan</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Sistem Cerdas Penuh Inovasi</h2>
@@ -386,7 +386,7 @@
         </section>
 
         <!-- 4. Cara Kerja Section -->
-        <section id="cara" class="space-y-16 fade-in-element">
+        <section id="cara" class="scroll-mt-24 space-y-16 fade-in-element">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Alur Sistem</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Bagaimana VibEco Bekerja?</h2>
@@ -438,7 +438,7 @@
         </section>
 
         <!-- 5. Arsitektur Sistem Section -->
-        <section id="arsitektur" class="space-y-16 fade-in-element">
+        <section id="arsitektur" class="scroll-mt-24 space-y-16 fade-in-element">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Sistem Infrastruktur</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Arsitektur Data Alir VibEco</h2>
@@ -579,7 +579,7 @@
         </section>
 
         <!-- 7. Tim Pengembang & Kompetisi Section -->
-        <section id="tim" class="space-y-16 fade-in-element">
+        <section id="tim" class="scroll-mt-24 space-y-16 fade-in-element">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Tim Pengembang</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Di Balik VibEco</h2>
