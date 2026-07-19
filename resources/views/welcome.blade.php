@@ -199,7 +199,7 @@
 
             <!-- Download Actions -->
             <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <a href="/apk/students.apk" class="bg-ecoGreen-500 hover:bg-ecoGreen-600 text-slate-950 font-bold px-8 py-4 rounded-2xl transition-colors duration-300 inline-flex items-center justify-center gap-3">
+                <a href="/apk/students.apk" class="w-full sm:w-60 bg-ecoGreen-500 hover:bg-ecoGreen-600 text-slate-950 font-bold px-4 py-4 rounded-2xl transition-colors duration-300 inline-flex items-center justify-center gap-3">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M17.523 15.3l1.816 3.146a.5.5 0 0 1-.183.682.498.498 0 0 1-.682-.183L16.63 15.75c-1.488.675-3.183 1.05-4.995 1.05-1.812 0-3.508-.375-4.996-1.05l-1.83 3.146a.498.498 0 0 1-.682.183.5.5 0 0 1-.183-.682L6.76 15.3C3.937 13.688 2.03 10.74 2 7.3H22c-.03 3.44-1.937 6.388-4.76 8zm-8.23-7.05a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm5.42 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/>
                     </svg>
@@ -209,7 +209,7 @@
                     </div>
                 </a>
 
-                <a href="/apk/teachers.apk" class="bg-slate-900 hover:bg-slate-800 text-ecoGreen-400 hover:text-white font-medium px-8 py-4 rounded-2xl transition-colors duration-300 inline-flex items-center justify-center gap-3">
+                <a href="/apk/teachers.apk" class="w-full sm:w-60 bg-slate-900 hover:bg-slate-800 text-ecoGreen-400 hover:text-white font-bold px-4 py-4 rounded-2xl transition-colors duration-300 inline-flex items-center justify-center gap-3">
                     <svg class="w-6 h-6 text-ecoGreen-400" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M17.523 15.3l1.816 3.146a.5.5 0 0 1-.183.682.498.498 0 0 1-.682-.183L16.63 15.75c-1.488.675-3.183 1.05-4.995 1.05-1.812 0-3.508-.375-4.996-1.05l-1.83 3.146a.498.498 0 0 1-.682.183.5.5 0 0 1-.183-.682L6.76 15.3C3.937 13.688 2.03 10.74 2 7.3H22c-.03 3.44-1.937 6.388-4.76 8zm-8.23-7.05a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm5.42 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/>
                     </svg>
