@@ -252,23 +252,11 @@
                         <h4 class="text-red-400 text-sm font-bold uppercase tracking-wider">
                             Masalah Penilaian Manual
                         </h4>
-                        <ul class="space-y-2 text-xs text-slate-300 font-light">
-                            <li class="flex items-start gap-2">
-                                <span class="text-red-500 font-bold">•</span>
-                                <span><strong>Penilaian Subjektif</strong>: Penilaian kebersihan antar guru/kader sering tidak seragam.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-red-500 font-bold">•</span>
-                                <span><strong>Lambat & Manual</strong>: Memerlukan waktu lama untuk berkeliling dan mencatat manual.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-red-500 font-bold">•</span>
-                                <span><strong>Minim Feedback</strong>: Siswa tidak tahu detail apa saja yang harus diperbaiki di kelasnya.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-red-500 font-bold">•</span>
-                                <span><strong>Budaya Tidak Konsisten</strong>: Motivasi piket harian menurun karena tidak ada sistem apresiasi.</span>
-                            </li>
+                        <ul class="space-y-2.5 text-xs text-slate-300 font-light list-none">
+                            <li><strong>Penilaian Subjektif</strong>: Penilaian kebersihan antar guru/kader sering tidak seragam.</li>
+                            <li><strong>Lambat & Manual</strong>: Memerlukan waktu lama untuk berkeliling dan mencatat manual.</li>
+                            <li><strong>Minim Feedback</strong>: Siswa tidak tahu detail apa saja yang harus diperbaiki di kelasnya.</li>
+                            <li><strong>Budaya Tidak Konsisten</strong>: Motivasi piket harian menurun karena tidak ada sistem apresiasi.</li>
                         </ul>
                     </div>
 
