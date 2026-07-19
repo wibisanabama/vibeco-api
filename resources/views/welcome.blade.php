@@ -343,36 +343,36 @@
             <!-- Steps Progress List -->
             <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 relative">
                 <!-- Step 1 -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-start">
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">01</div>
-                    <h4 class="text-sm font-bold text-white mb-2 mt-4">Ambil Foto Kelas</h4>
+                    <h4 class="text-sm font-bold text-white mb-2">Ambil Foto Kelas</h4>
                     <p class="text-[11px] text-slate-400 leading-relaxed font-light">
                         Siswa piket mengambil foto kondisi kelas secara menyeluruh setelah membersihkan kelas menggunakan aplikasi mobile Flutter.
                     </p>
                 </div>
 
                 <!-- Step 2 -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-start">
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">02</div>
-                    <h4 class="text-sm font-bold text-white mb-2 mt-4">Kirim & Teruskan</h4>
+                    <h4 class="text-sm font-bold text-white mb-2">Kirim & Teruskan</h4>
                     <p class="text-[11px] text-slate-400 leading-relaxed font-light">
                         Laravel backend API menerima berkas foto kelas secara aman dan meneruskannya ke integrasi model kecerdasan buatan.
                     </p>
                 </div>
 
                 <!-- Step 3 -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-start">
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">03</div>
-                    <h4 class="text-sm font-bold text-white mb-2 mt-4">Analisis Visual & Skor</h4>
+                    <h4 class="text-sm font-bold text-white mb-2">Analisis Visual & Skor</h4>
                     <p class="text-[11px] text-slate-400 leading-relaxed font-light">
                         Gemini memindai foto, mengenali keberadaan sampah, debu, ketidakrapian, lalu menghitung estimasi skor kebersihan.
                     </p>
                 </div>
 
                 <!-- Step 4 -->
-                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-start">
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">04</div>
-                    <h4 class="text-sm font-bold text-white mb-2 mt-4">Validasi & Leaderboard</h4>
+                    <h4 class="text-sm font-bold text-white mb-2">Validasi & Leaderboard</h4>
                     <p class="text-[11px] text-slate-400 leading-relaxed font-light">
                         Guru PLH memberikan verifikasi akhir. Jika disetujui, poin kelas bertambah dan leaderboard diperbarui secara otomatis.
                     </p>
