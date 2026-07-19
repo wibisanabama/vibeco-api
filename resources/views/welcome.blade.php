@@ -284,75 +284,51 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Fitur 1 -->
-                <div class="glass-card glass-card-hover p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-ecoGreen-950">
-                    <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-ecoGreen-500/10 border border-ecoGreen-500/20 flex items-center justify-center text-ecoGreen-400 text-xl">🤖</div>
-                        <h3 class="text-lg font-bold text-white font-outfit">Analisis Kebersihan AI</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed font-light">
-                            Menggunakan <strong>Gemini</strong> untuk menganalisis objek sampah, tumpukan debu, tata letak meja kursi, hingga area papan tulis secara otomatis dan cepat.
-                        </p>
-                    </div>
-                    <span class="text-[10px] text-ecoGreen-400 font-mono tracking-widest block mt-4">GEMINI VISION</span>
+                <div class="glass-card p-6 rounded-2xl space-y-3">
+                    <h3 class="text-lg font-bold text-white font-outfit">Analisis Kebersihan AI</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-light">
+                        Menggunakan <strong>Gemini</strong> untuk menganalisis objek sampah, tumpukan debu, tata letak meja kursi, hingga area papan tulis secara otomatis dan cepat.
+                    </p>
                 </div>
 
                 <!-- Fitur 2 -->
-                <div class="glass-card glass-card-hover p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-ecoGreen-950">
-                    <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-ecoGreen-500/10 border border-ecoGreen-500/20 flex items-center justify-center text-ecoGreen-400 text-xl">📋</div>
-                        <h3 class="text-lg font-bold text-white font-outfit">Rekomendasi Tindakan</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed font-light">
-                            AI memberikan umpan balik rinci berupa saran tindakan seperti "Buang sampah plastik di pojok belakang", "Rapikan kursi baris tiga", atau "Sapu lantai depan papan tulis".
-                        </p>
-                    </div>
-                    <span class="text-[10px] text-ecoGreen-400 font-mono tracking-widest block mt-4">ACTIONABLE INSIGHT</span>
+                <div class="glass-card p-6 rounded-2xl space-y-3">
+                    <h3 class="text-lg font-bold text-white font-outfit">Rekomendasi Tindakan</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-light">
+                        AI memberikan umpan balik rinci berupa saran tindakan seperti "Buang sampah plastik di pojok belakang", "Rapikan kursi baris tiga", atau "Sapu lantai depan papan tulis".
+                    </p>
                 </div>
 
                 <!-- Fitur 3 -->
-                <div class="glass-card glass-card-hover p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-ecoGreen-950">
-                    <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-ecoGreen-500/10 border border-ecoGreen-500/20 flex items-center justify-center text-ecoGreen-400 text-xl">👨‍🏫</div>
-                        <h3 class="text-lg font-bold text-white font-outfit">Human in the Loop</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed font-light">
-                            Validator Guru PLH melakukan pengecekan visual akhir terhadap skor AI untuk memastikan penilaian tetap rasional dan adil sebelum data resmi diterbitkan ke leaderboard.
-                        </p>
-                    </div>
-                    <span class="text-[10px] text-ecoGreen-400 font-mono tracking-widest block mt-4">HUMAN VALIDATION</span>
+                <div class="glass-card p-6 rounded-2xl space-y-3">
+                    <h3 class="text-lg font-bold text-white font-outfit">Human in the Loop</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-light">
+                        Validator Guru PLH melakukan pengecekan visual akhir terhadap skor AI untuk memastikan penilaian tetap rasional dan adil sebelum data resmi diterbitkan ke leaderboard.
+                    </p>
                 </div>
 
                 <!-- Fitur 4 -->
-                <div class="glass-card glass-card-hover p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-ecoGreen-950">
-                    <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-ecoGreen-500/10 border border-ecoGreen-500/20 flex items-center justify-center text-ecoGreen-400 text-xl">🏆</div>
-                        <h3 class="text-lg font-bold text-white font-outfit">Leaderboard Dinamis</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed font-light">
-                            Setiap kelas yang mengumpulkan skor kebersihan yang tervalidasi akan memperoleh poin kebersihan sekolah, memicu kompetisi hijau yang sehat antarkelas.
-                        </p>
-                    </div>
-                    <span class="text-[10px] text-ecoGreen-400 font-mono tracking-widest block mt-4">GAMIFICATION</span>
+                <div class="glass-card p-6 rounded-2xl space-y-3">
+                    <h3 class="text-lg font-bold text-white font-outfit">Leaderboard Dinamis</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-light">
+                        Setiap kelas yang mengumpulkan skor kebersihan yang tervalidasi akan memperoleh poin kebersihan sekolah, memicu kompetisi hijau yang sehat antarkelas.
+                    </p>
                 </div>
 
                 <!-- Fitur 5 -->
-                <div class="glass-card glass-card-hover p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-ecoGreen-950">
-                    <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-ecoGreen-500/10 border border-ecoGreen-500/20 flex items-center justify-center text-ecoGreen-400 text-xl">📊</div>
-                        <h3 class="text-lg font-bold text-white font-outfit">Monitoring Dashboard</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed font-light">
-                            Sekolah dan pihak manajemen dapat memantau riwayat penilaian harian, perkembangan kebersihan, grafik kepatuhan piket harian secara real-time.
-                        </p>
-                    </div>
-                    <span class="text-[10px] text-ecoGreen-400 font-mono tracking-widest block mt-4">ANALYTICS</span>
+                <div class="glass-card p-6 rounded-2xl space-y-3">
+                    <h3 class="text-lg font-bold text-white font-outfit">Monitoring Dashboard</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-light">
+                        Sekolah dan pihak manajemen dapat memantau riwayat penilaian harian, perkembangan kebersihan, grafik kepatuhan piket harian secara real-time.
+                    </p>
                 </div>
 
                 <!-- Fitur 6 -->
-                <div class="glass-card glass-card-hover p-6 rounded-2xl space-y-4 flex flex-col justify-between border border-ecoGreen-950">
-                    <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-ecoGreen-500/10 border border-ecoGreen-500/20 flex items-center justify-center text-ecoGreen-400 text-xl">🔒</div>
-                        <h3 class="text-lg font-bold text-white font-outfit">Responsible & Privacy AI</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed font-light">
-                            Menghindari pengambilan foto wajah siswa, tidak menyimpan data pribadi, serta memprioritaskan privasi sesuai prinsip AI yang etis dan bertanggung jawab.
-                        </p>
-                    </div>
-                    <span class="text-[10px] text-ecoGreen-400 font-mono tracking-widest block mt-4">RESPONSIBLE AI</span>
+                <div class="glass-card p-6 rounded-2xl space-y-3">
+                    <h3 class="text-lg font-bold text-white font-outfit">Responsible & Privacy AI</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-light">
+                        Menghindari pengambilan foto wajah siswa, tidak menyimpan data pribadi, serta memprioritaskan privasi sesuai prinsip AI yang etis dan bertanggung jawab.
+                    </p>
                 </div>
             </div>
         </section>
