@@ -203,37 +203,25 @@
     </div>
 
     <!-- Navigation Header -->
-    <header class="sticky top-0 z-50 w-full bg-darkBg/75 backdrop-blur-md border-b border-ecoGreen-950/40">
+    <header class="sticky top-0 z-50 w-full bg-darkBg border-b border-ecoGreen-950/40">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-ecoGreen-500 to-emerald-300 flex items-center justify-center shadow-lg shadow-ecoGreen-500/20 group-hover:scale-110 transition-transform duration-300">
-                    <span class="text-xl font-bold text-slate-950 font-outfit">🌱</span>
-                </div>
+            <a href="/" class="flex items-center gap-3 group no-underline">
+                <img src="{{ asset('images/logo.png') }}" class="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-300" alt="VibEco Logo">
                 <div>
                     <div class="flex items-center gap-1.5">
-                        <span class="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-ecoGreen-400 font-outfit">VibEco</span>
-                        <span class="bg-ecoGreen-500/10 border border-ecoGreen-500/20 text-ecoGreen-400 text-[9px] font-bold px-1.5 py-0.5 rounded">AI</span>
+                        <span class="text-xl font-extrabold tracking-tight text-white font-outfit">VibEco</span>
                     </div>
                     <span class="block text-[9px] text-slate-400 font-semibold tracking-wider uppercase leading-none">SMKN 1 Cianjur</span>
                 </div>
-            </div>
+            </a>
 
             <nav class="hidden md:flex items-center gap-8">
                 <a href="#tentang" class="text-sm text-slate-300 hover:text-ecoGreen-400 transition font-medium">Tentang</a>
                 <a href="#fitur" class="text-sm text-slate-300 hover:text-ecoGreen-400 transition font-medium">Fitur Utama</a>
-                <a href="#cara-kerja" class="text-sm text-slate-300 hover:text-ecoGreen-400 transition font-medium">Cara Kerja</a>
+                <a href="#cara" class="text-sm text-slate-300 hover:text-ecoGreen-400 transition font-medium">Cara Kerja</a>
                 <a href="#arsitektur" class="text-sm text-slate-300 hover:text-ecoGreen-400 transition font-medium">Arsitektur</a>
                 <a href="#tim" class="text-sm text-slate-300 hover:text-ecoGreen-400 transition font-medium">Tim</a>
             </nav>
-
-            <div class="flex items-center gap-3">
-                <a href="{{ Route::has('admin.login') ? route('admin.login') : '/admin/login' }}" class="glass-card hover:bg-ecoGreen-500/10 border border-ecoGreen-500/30 hover:border-ecoGreen-500/50 text-ecoGreen-400 hover:text-white px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
-                    </svg>
-                    Portal Admin
-                </a>
-            </div>
         </div>
     </header>
 
@@ -546,7 +534,7 @@
         </section>
 
         <!-- 4. Cara Kerja Section -->
-        <section id="cara-kerja" class="space-y-16 fade-in-element">
+        <section id="cara" class="space-y-16 fade-in-element">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Alur Sistem</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Bagaimana VibEco Bekerja?</h2>
