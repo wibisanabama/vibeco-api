@@ -230,7 +230,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <!-- Info Tentang Project -->
-                <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-between">
+                <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-start">
                     <div class="space-y-4">
                         <h3 class="text-2xl font-bold text-white font-outfit">Mengenal VibEco</h3>
                         <p class="text-slate-300 text-sm leading-relaxed font-light">
@@ -241,7 +241,7 @@
                         </p>
                     </div>
 
-                    <div class="border-t border-ecoGreen-950/60 pt-4 mt-6">
+                    <div class="border-t border-ecoGreen-950/60 pt-4 mt-8">
                         <span class="text-xs text-slate-400 font-light">Hasil analisis diverifikasi oleh Guru PLH sebelum dipublikasikan.</span>
                     </div>
                 </div>
