@@ -61,7 +61,7 @@
     input, select {
         width: 100%;
         padding: 10px 14px;
-        background-color: rgba(31, 41, 55, 0.5);
+        background-color: var(--bg-input);
         border: 1px solid var(--border-color);
         border-radius: 8px;
         color: #ffffff;

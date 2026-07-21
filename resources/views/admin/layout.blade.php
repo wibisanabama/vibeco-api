@@ -3,20 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') - ZieClean Admin</title>
+        <title>@yield('title') - VibEco Admin</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0b0f19;
-            --bg-secondary: #111827;
-            --bg-card: rgba(31, 41, 55, 0.4);
-            --border-color: rgba(75, 85, 99, 0.2);
+            --bg-primary: #020904;
+            --bg-secondary: #051207;
+            --bg-card: rgba(9, 24, 15, 0.45);
+            --border-color: rgba(5, 46, 22, 0.4);
             --text-primary: #f3f4f6;
             --text-secondary: #9ca3af;
-            --primary-accent: #3b82f6;
-            --primary-glow: rgba(59, 130, 246, 0.15);
-            --success: #10b981;
+            --primary-accent: #22c55e;
+            --primary-glow: rgba(34, 197, 94, 0.15);
+            --bg-input: rgba(9, 24, 15, 0.5);
+            --success: #22c55e;
             --danger: #ef4444;
             --sidebar-width: 260px;
         }
@@ -25,7 +28,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         body {
@@ -34,6 +37,10 @@
             min-height: 100vh;
             display: flex;
             overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .logo {
+            font-family: 'Outfit', sans-serif;
         }
 
         /* Sidebar */
@@ -54,11 +61,8 @@
         .logo {
             padding: 24px;
             font-size: 20px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.5px;
-            background: linear-gradient(135deg, #60a5fa, #3b82f6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -90,7 +94,6 @@
         .menu-item.active {
             color: #ffffff;
             background-color: var(--primary-accent);
-            box-shadow: 0 4px 12px var(--primary-glow);
         }
 
         .sidebar-footer {
@@ -152,7 +155,7 @@
         .profile-role {
             font-size: 11px;
             color: var(--text-secondary);
-            background-color: rgba(59, 130, 246, 0.1);
+            background-color: var(--primary-glow);
             color: var(--primary-accent);
             padding: 2px 8px;
             border-radius: 9999px;
@@ -166,6 +169,7 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 24px;
+            box-shadow: none; /* No shadow */
         }
 
         .btn {
@@ -179,6 +183,7 @@
             align-items: center;
             justify-content: center;
             border: none;
+            box-shadow: none;
         }
 
         .btn-primary {
@@ -188,7 +193,6 @@
 
         .btn-primary:hover {
             opacity: 0.9;
-            box-shadow: 0 4px 12px var(--primary-glow);
         }
 
         .btn-danger {
@@ -209,7 +213,7 @@
         }
 
         .alert-success {
-            background-color: rgba(16, 185, 129, 0.1);
+            background-color: rgba(34, 197, 94, 0.1);
             border: 1px solid var(--success);
             color: var(--success);
         }
@@ -237,7 +241,7 @@
 <body>
     <!-- Sidebar -->
     <aside>
-        <div class="logo">ZieClean Admin</div>
+        <div class="logo"><span style="color: var(--primary-accent);">VibEco</span> Admin</div>
         <nav class="menu">
             <a href="{{ route('admin.dashboard') }}" class="menu-item {{ Request::routeIs('admin.dashboard') ? 'active' : '' }}">Dashboard</a>
             <a href="{{ route('admin.classes') }}" class="menu-item {{ Request::routeIs('admin.classes') ? 'active' : '' }}">Manajemen Kelas</a>

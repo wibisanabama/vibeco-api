@@ -98,9 +98,9 @@
     }
 
     .badge-adjusted {
-        background-color: rgba(59, 130, 246, 0.1);
-        color: #3b82f6;
-        border: 1px solid #3b82f6;
+        background-color: var(--primary-glow);
+        color: var(--primary-accent);
+        border: 1px solid var(--primary-accent);
     }
 </style>
 @endsection
