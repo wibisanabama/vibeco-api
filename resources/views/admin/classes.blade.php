@@ -161,7 +161,7 @@
             
             <div class="form-group">
                 <label for="class-name">Nama Kelas</label>
-                <input type="text" id="class-name" name="name" placeholder="Contoh: 10-A" required>
+                <input type="text" id="class-name" name="name" placeholder="Contoh: X PPLG 1" required>
             </div>
 
             <div class="form-group">
