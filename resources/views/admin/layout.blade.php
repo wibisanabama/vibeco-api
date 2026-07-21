@@ -224,6 +224,12 @@
             color: var(--danger);
         }
 
+        /* Date picker calendar icon styling */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(53%) sepia(66%) saturate(601%) hue-rotate(92deg) brightness(96%) contrast(94%);
+            cursor: pointer;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             aside {
