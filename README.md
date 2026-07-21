@@ -1,6 +1,7 @@
-# VibEco API (vibeco-api)
+# VibEco API
 
 VibEco is an AI-powered cleanliness monitoring and management system designed for SMKN 1 Cianjur. This repository contains the Laravel backend REST API that supports the student mobile app, teacher mobile app, and the web administration panel.
+
 
 ## Features
 
