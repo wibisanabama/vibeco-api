@@ -166,7 +166,7 @@
         .glass-card {
             background: var(--bg-card);
             backdrop-filter: blur(12px);
-            border: 1px solid var(--border-color);
+            border: none;
             border-radius: 12px;
             padding: 24px;
             box-shadow: none; /* No shadow */
