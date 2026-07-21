@@ -30,16 +30,16 @@ class DatabaseSeeder extends Seeder
         Teacher::query()->delete();
         SchoolClass::query()->delete();
 
-        // 1. Seed Admin: admin@zieclean.sch.id (password: password)
+        // 1. Seed Admin: admin@smkn1cianjur.sch.id (password: password)
         $admin = Admin::create([
-            'name' => 'Admin ZieClean',
-            'email' => 'admin@zieclean.sch.id',
+            'name' => 'Admin VibEco',
+            'email' => 'admin@smkn1cianjur.sch.id',
         ]);
 
         User::create([
             'userable_type' => Admin::class,
             'userable_id' => $admin->id,
-            'login_identifier' => 'admin@zieclean.sch.id',
+            'login_identifier' => 'admin@smkn1cianjur.sch.id',
             'password' => Hash::make('password'),
         ]);
 

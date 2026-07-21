@@ -41,7 +41,7 @@ test('login endpoints authenticate students, teachers, and admins polymorphicall
 
     // 3. Test Admin login (email + password)
     $response = $this->postJson('/api/login', [
-        'email' => 'admin@zieclean.sch.id',
+        'email' => 'admin@smkn1cianjur.sch.id',
         'password' => 'password',
     ]);
     $response->assertStatus(200)

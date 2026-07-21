@@ -19,13 +19,13 @@ test('guest is redirected to admin login when accessing dashboard', function () 
 test('admin login page renders successfully', function () {
     $response = $this->get('/admin/login');
     $response->assertStatus(200)
-        ->assertSee('ZieClean')
+        ->assertSee('VibEco')
         ->assertSee('Masuk ke Dashboard');
 });
 
 test('admin can login with correct credentials', function () {
     $response = $this->post('/admin/login', [
-        'email' => 'admin@zieclean.sch.id',
+        'email' => 'admin@smkn1cianjur.sch.id',
         'password' => 'password'
     ]);
 
@@ -35,7 +35,7 @@ test('admin can login with correct credentials', function () {
 
 test('admin login fails with incorrect credentials', function () {
     $response = $this->post('/admin/login', [
-        'email' => 'admin@zieclean.sch.id',
+        'email' => 'admin@smkn1cianjur.sch.id',
         'password' => 'wrong-password'
     ]);
 

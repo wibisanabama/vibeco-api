@@ -8,6 +8,17 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/temp-update-admin-email', function() {
+    \DB::table('admins')->where('email', 'admin@zieclean.sch.id')->update([
+        'name' => 'Admin VibEco',
+        'email' => 'admin@smkn1cianjur.sch.id'
+    ]);
+    \DB::table('users')->where('login_identifier', 'admin@zieclean.sch.id')->update([
+        'login_identifier' => 'admin@smkn1cianjur.sch.id'
+    ]);
+    return 'Database updated successfully!';
+});
+
 // Admin Panel Routes
 Route::prefix('admin')->group(function () {
     // Guest Routes
