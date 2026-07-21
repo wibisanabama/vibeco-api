@@ -1,6 +1,6 @@
-# SmartClean API (vibeco-api)
+# VibEco API (vibeco-api)
 
-SmartClean is an AI-powered cleanliness monitoring and management system designed for SMKN 1 Cianjur. This repository contains the Laravel backend REST API that supports the student mobile app, teacher mobile app, and the web administration panel.
+VibEco is an AI-powered cleanliness monitoring and management system designed for SMKN 1 Cianjur. This repository contains the Laravel backend REST API that supports the student mobile app, teacher mobile app, and the web administration panel.
 
 ## Features
 
@@ -118,7 +118,3 @@ Deployments are executed to the production FTP server by packaging the cleaned r
    ```bash
    python scratch/deploy_ftp.py
    ```
-
-## License
-
-This project is open-sourced software licensed under the [MIT license](LICENSE).
