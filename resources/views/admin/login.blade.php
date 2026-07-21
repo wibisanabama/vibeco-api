@@ -143,7 +143,7 @@
             @csrf
             <div class="form-group">
                 <label for="email">Alamat Email</label>
-                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="admin@vibeco.sch.id" required autofocus>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="admin@example.com" required autofocus>
             </div>
             <div class="form-group">
                 <label for="password">Kata Sandi</label>
