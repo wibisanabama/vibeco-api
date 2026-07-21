@@ -263,12 +263,6 @@
             <div>
                 <h1>@yield('title')</h1>
             </div>
-            <div class="admin-profile">
-                <div style="text-align: right;">
-                    <div class="profile-name">{{ Auth::user()->userable->name }}</div>
-                    <div class="profile-role">ADMINISTRATOR</div>
-                </div>
-            </div>
         </header>
 
         @if(session('success'))
