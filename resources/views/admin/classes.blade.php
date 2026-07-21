@@ -175,7 +175,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px;">Simpan Kelas</button>
-            <button type="button" id="cancel-btn" class="btn" style="width: 100%; margin-top: 8px; background-color: transparent; border: 1px solid var(--border-color); display: none;" onclick="resetForm()">Batal</button>
+            <button type="button" id="cancel-btn" class="btn" style="width: 100%; margin-top: 8px; background-color: transparent; border: 1px solid var(--border-color); display: none;" onclick="resetForm()">Batal / Tambah Kelas Baru</button>
         </form>
     </div>
 </div>
