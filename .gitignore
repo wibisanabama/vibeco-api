@@ -35,3 +35,10 @@ package.json
 package-lock.json
 .htaccess
 apk/
+
+# Security and Credentials
+.env.*
+!.env.example
+*.sqlite
+*credentials*.json
+*secret*.json
