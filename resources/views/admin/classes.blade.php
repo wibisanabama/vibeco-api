@@ -167,7 +167,7 @@
             <div class="form-group">
                 <label for="homeroom-teacher">Wali Kelas</label>
                 <select id="homeroom-teacher" name="homeroom_teacher_id">
-                    <option value="">-- Tanpa Wali Kelas --</option>
+                    <option value="">Tanpa Wali Kelas</option>
                     @foreach($teachers as $teacher)
                         <option value="{{ $teacher->id }}">{{ $teacher->name }} ({{ $teacher->nip }})</option>
                     @endforeach
