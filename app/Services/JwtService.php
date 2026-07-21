@@ -4,14 +4,7 @@ namespace App\Services;
 
 class JwtService
 {
-    /**
-     * Generate a JWT token for a user.
-     *
-     * @param int $userId
-     * @param array $extraClaims
-     * @param int $expirySeconds (default 1 day)
-     * @return string
-     */
+    
     public static function generateToken(int $userId, array $extraClaims = [], int $expirySeconds = 86400): string
     {
         $header = json_encode([
@@ -35,12 +28,7 @@ class JwtService
         return $base64UrlHeader . "." . $base64UrlPayload . "." . $base64UrlSignature;
     }
 
-    /**
-     * Validate and decode a JWT token.
-     *
-     * @param string $token
-     * @return array|null Payload array if valid, null otherwise
-     */
+    
     public static function validateToken(string $token): ?array
     {
         $parts = explode('.', $token);
@@ -50,7 +38,7 @@ class JwtService
 
         list($base64UrlHeader, $base64UrlPayload, $base64UrlSignature) = $parts;
 
-        // Verify signature
+        
         $signature = hash_hmac('sha256', $base64UrlHeader . "." . $base64UrlPayload, config('app.key'));
         $expectedSignature = self::base64UrlEncode($signature);
 
@@ -60,7 +48,7 @@ class JwtService
 
         $payload = json_decode(self::base64UrlDecode($base64UrlPayload), true);
 
-        // Check expiration
+        
         if (isset($payload['exp']) && $payload['exp'] < time()) {
             return null;
         }

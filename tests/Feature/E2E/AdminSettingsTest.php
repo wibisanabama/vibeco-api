@@ -139,8 +139,8 @@ test('T2_HOLI_04: Registering a duplicate holiday date returns validation error'
 });
 
 test('T3_COMB_08: Admin settings adjustments apply immediately to validations', function () {
-    // Admin first registers a holiday for today
-    \Illuminate\Support\Carbon::setTestNow('2026-06-29 07:00:00'); // Monday
+    
+    \Illuminate\Support\Carbon::setTestNow('2026-06-29 07:00:00'); 
     $studentUser = createStudentUser();
     \App\Models\PiketTeam::create([
         'school_class_id' => $studentUser->userable->school_class_id,
@@ -152,7 +152,7 @@ test('T3_COMB_08: Admin settings adjustments apply immediately to validations', 
     $adminUser = createAdminUser();
     $tokenAdmin = $adminUser->createToken('admin-token')->plainTextToken;
 
-    // 1. Admin sets holiday to today
+    
     $responseHoli = $this->withHeaders([
         'Authorization' => "Bearer $tokenAdmin",
     ])->postJson('/api/settings/holidays', [
@@ -164,10 +164,10 @@ test('T3_COMB_08: Admin settings adjustments apply immediately to validations', 
         $this->markTestIncomplete('Endpoint /api/settings/holidays not yet implemented.');
     }
 
-    // Forget auth cache before switching to student
+    
     app('auth')->forgetUser();
 
-    // Attempt student upload -> Should be Rejected (403)
+    
     $responseUpload1 = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
@@ -182,10 +182,10 @@ test('T3_COMB_08: Admin settings adjustments apply immediately to validations', 
 
     $responseUpload1->assertStatus(403);
 
-    // Forget auth cache before switching to admin
+    
     app('auth')->forgetUser();
 
-    // 2. Admin deletes holiday
+    
     $holiday = Holiday::where('date', '2026-06-29')->first();
     $responseDelete = $this->withHeaders([
         'Authorization' => "Bearer $tokenAdmin",
@@ -195,10 +195,10 @@ test('T3_COMB_08: Admin settings adjustments apply immediately to validations', 
         $this->markTestIncomplete('Endpoint /api/settings/holidays/{id} not yet implemented.');
     }
 
-    // Forget auth cache before switching to student
+    
     app('auth')->forgetUser();
 
-    // Attempt student upload -> Should be allowed (201)
+    
     $responseUpload2 = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [

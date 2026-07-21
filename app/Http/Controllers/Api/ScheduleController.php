@@ -11,9 +11,7 @@ use Illuminate\Http\Request;
 
 class ScheduleController extends Controller
 {
-    /**
-     * Display all piket teams grouped by class.
-     */
+    
     public function index(Request $request)
     {
         $query = SchoolClass::with('piketTeams.student');
@@ -43,9 +41,7 @@ class ScheduleController extends Controller
         return response()->json($schedule);
     }
 
-    /**
-     * Display logged-in student's class piket teams.
-     */
+    
     public function myTeam(Request $request)
     {
         $user = $request->user();
@@ -80,9 +76,7 @@ class ScheduleController extends Controller
         ]);
     }
 
-    /**
-     * Create a new piket team.
-     */
+    
     public function storeTeam(Request $request)
     {
         $request->validate([
@@ -114,9 +108,7 @@ class ScheduleController extends Controller
         ], 201);
     }
 
-    /**
-     * Assign students to a piket team.
-     */
+    
     public function assignStudents(Request $request, $id)
     {
         $request->validate([
@@ -160,9 +152,7 @@ class ScheduleController extends Controller
         return response()->json(['message' => 'Students assigned successfully.']);
     }
 
-    /**
-     * Schedule a piket team or student to a day of the week.
-     */
+    
     public function storeSchedule(Request $request)
     {
         $request->validate([
@@ -181,7 +171,7 @@ class ScheduleController extends Controller
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 
-        // Resolve class
+        
         $classId = null;
         if ($request->has('school_class_id')) {
             $classId = $request->school_class_id;
@@ -243,9 +233,7 @@ class ScheduleController extends Controller
         ], 200);
     }
 
-    /**
-     * Update piket schedule day.
-     */
+    
     public function updateSchedule(Request $request, $id)
     {
         $request->validate([
@@ -272,9 +260,7 @@ class ScheduleController extends Controller
         return response()->json(['message' => 'Schedule updated successfully.']);
     }
 
-    /**
-     * Get the list of students scheduled for piket duty today.
-     */
+    
     public function todayDuty(Request $request)
     {
         $user = $request->user();
@@ -286,7 +272,7 @@ class ScheduleController extends Controller
             ], 403);
         }
 
-        $todayDayOfWeek = Carbon::now()->format('l'); // e.g. Monday
+        $todayDayOfWeek = Carbon::now()->format('l'); 
         
         $teams = PiketTeam::with('student')
             ->where('school_class_id', $student->school_class_id)
@@ -305,9 +291,7 @@ class ScheduleController extends Controller
         ]);
     }
 
-    /**
-     * Display a single piket schedule item.
-     */
+    
     public function showSchedule(Request $request, $id)
     {
         $team = \App\Models\PiketTeam::with('student', 'schoolClass')->findOrFail($id);
@@ -323,9 +307,7 @@ class ScheduleController extends Controller
         ]);
     }
 
-    /**
-     * Delete a piket schedule item.
-     */
+    
     public function destroySchedule(Request $request, $id)
     {
         $team = \App\Models\PiketTeam::findOrFail($id);
@@ -344,9 +326,7 @@ class ScheduleController extends Controller
         return response()->json(['message' => 'Schedule deleted successfully.']);
     }
 
-    /**
-     * Set the complete piket schedule for a specific day of the week (wali kelas / homeroom teacher).
-     */
+    
     public function setClassSchedule(Request $request)
     {
         $request->validate([
@@ -369,7 +349,7 @@ class ScheduleController extends Controller
             return response()->json(['message' => 'Forbidden. You are not a homeroom teacher of any class.'], 403);
         }
 
-        // Validate that all students belong to this homeroom class
+        
         foreach ($request->student_ids as $studentId) {
             $student = Student::find($studentId);
             if ($student->school_class_id !== $class->id) {
@@ -379,12 +359,12 @@ class ScheduleController extends Controller
             }
         }
 
-        // Clear existing piket schedule for this day and class
+        
         \App\Models\PiketTeam::where('school_class_id', $class->id)
             ->where('day_of_week', $request->day_of_week)
             ->delete();
 
-        // Create new schedule records
+        
         foreach ($request->student_ids as $studentId) {
             \App\Models\PiketTeam::create([
                 'school_class_id' => $class->id,
@@ -393,7 +373,7 @@ class ScheduleController extends Controller
             ]);
         }
 
-        // Fetch updated list
+        
         $updatedTeams = \App\Models\PiketTeam::with('student')
             ->where('school_class_id', $class->id)
             ->where('day_of_week', $request->day_of_week)

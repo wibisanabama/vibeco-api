@@ -13,9 +13,7 @@ use Carbon\Carbon;
 
 class RankingController extends Controller
 {
-    /**
-     * Get class rankings by daily, weekly, or monthly intervals.
-     */
+    
     public function index(Request $request)
     {
         $interval = $request->input('interval', 'daily');
@@ -74,15 +72,13 @@ class RankingController extends Controller
         return response()->json($sortedRankings);
     }
 
-    /**
-     * Get the cleanest day of the week in a classroom scope.
-     */
+    
     public function cleanestDay(Request $request)
     {
         $user = $request->user();
         $schoolClassId = $request->input('school_class_id');
 
-        // Fallbacks based on user role if school_class_id is not provided
+        
         if (!$schoolClassId && $user) {
             $userable = $user->userable;
             if ($userable instanceof Student) {
@@ -104,7 +100,7 @@ class RankingController extends Controller
             return response()->json(['message' => 'Class not found.'], 404);
         }
 
-        // Get all daily class scores for the specified class
+        
         $dailyScores = DailyClassScore::where('school_class_id', $schoolClassId)->get();
 
         $dayTranslations = [
@@ -117,7 +113,7 @@ class RankingController extends Controller
             'Sunday' => 'Minggu',
         ];
 
-        // Standard order of days
+        
         $dayOrder = [
             'Monday' => 1,
             'Tuesday' => 2,
@@ -128,7 +124,7 @@ class RankingController extends Controller
             'Sunday' => 7,
         ];
 
-        // Group scores by English day name
+        
         $grouped = $dailyScores->groupBy(function ($score) {
             return Carbon::parse($score->date)->format('l');
         });
@@ -142,7 +138,7 @@ class RankingController extends Controller
             $averageScore = $piketCount > 0 ? (float) $scoresForDay->avg('score') : 0.0;
             $maxScore = $piketCount > 0 ? (int) $scoresForDay->max('score') : 0;
 
-            // Round the average score to 2 decimal places
+            
             $averageScore = round($averageScore, 2);
 
             $breakdown->push([
@@ -155,7 +151,7 @@ class RankingController extends Controller
             ]);
         }
 
-        // Sort breakdown by average score desc, then by max score desc, then by day order asc
+        
         $sortedBreakdown = $breakdown->sort(function ($a, $b) {
             if ($a['average_score'] !== $b['average_score']) {
                 return $b['average_score'] <=> $a['average_score'];
@@ -166,7 +162,7 @@ class RankingController extends Controller
             return $a['order'] <=> $b['order'];
         })->values();
 
-        // The cleanest day is the first element of sorted breakdown if there's any piket scores recorded
+        
         $cleanestDay = null;
         $hasScores = $dailyScores->count() > 0;
         
@@ -180,7 +176,7 @@ class RankingController extends Controller
             ];
         }
 
-        // Remove order field from final breakdown response to keep it clean
+        
         $finalBreakdown = $sortedBreakdown->map(function ($day) {
             unset($day['order']);
             return $day;

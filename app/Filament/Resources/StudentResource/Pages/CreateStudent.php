@@ -14,7 +14,7 @@ class CreateStudent extends CreateRecord
 
     protected function afterCreate(): void
     {
-        /** @var Student $student */
+        
         $student = $this->record;
         $password = $this->data['password'] ?? 'password';
 

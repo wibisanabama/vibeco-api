@@ -22,8 +22,8 @@ test('T1_AUTH_01: Student login via NIS returns Sanctum token and profile', func
         'password' => 'password',
     ]);
 
-    // Note: Since backend endpoints are not implemented, a 404 is expected for now.
-    // However, when implemented, it will be HTTP 200 with token and user details.
+    
+    
     if ($response->status() === 404) {
         $this->markTestIncomplete('Endpoint /api/login not yet implemented.');
     }
@@ -196,11 +196,11 @@ test('T2_AUTH_05: Student is forbidden from accessing PLH verification queue', f
 });
 
 test('student profile endpoint successfully returns profile data and personal piket history', function () {
-    $student = Student::where('nis', '9900040')->first(); // BAMA MAULANA WIBISANA
+    $student = Student::where('nis', '9900040')->first(); 
     $user = $student->user;
     $token = $user->createToken('test-token')->plainTextToken;
 
-    // Create a submission uploaded by this student
+    
     $submission = PiketSubmission::factory()->create([
         'student_id' => $student->id,
         'school_class_id' => $student->school_class_id,

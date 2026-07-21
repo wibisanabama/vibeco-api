@@ -89,9 +89,7 @@ class PiketSubmission extends Model
         });
     }
 
-    /**
-     * Centralized method to calculate class scores for a specific date.
-     */
+    
     public static function calculateClassScores(int $schoolClassId, string $date): void
     {
         $submission = self::where('school_class_id', $schoolClassId)

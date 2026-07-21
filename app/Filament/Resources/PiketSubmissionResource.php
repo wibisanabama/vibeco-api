@@ -147,14 +147,14 @@ class PiketSubmissionResource extends Resource
                 Tables\Actions\ViewAction::make(),
             ])
             ->bulkActions([
-                // Read-only, no bulk delete
+                
             ]);
     }
 
     public static function getRelations(): array
     {
         return [
-            //
+            
         ];
     }
 

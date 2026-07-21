@@ -10,9 +10,7 @@ use Carbon\Carbon;
 
 class VerificationController extends Controller
 {
-    /**
-     * Display the PLH teacher verification queue (pending submissions).
-     */
+    
     public function queue(Request $request)
     {
         $teacher = $request->user()->userable;
@@ -31,9 +29,7 @@ class VerificationController extends Controller
         return response()->json($submissions);
     }
 
-    /**
-     * Verify a submission (approve, reject, or adjust).
-     */
+    
     public function verify(Request $request)
     {
         $request->validate([
@@ -78,7 +74,7 @@ class VerificationController extends Controller
             'notes' => $request->notes,
         ]);
 
-        // Recalculate scores for that class and date
+        
         PiketSubmission::calculateClassScores($submission->school_class_id, $submission->submission_date->toDateString());
 
         return response()->json([
@@ -87,9 +83,7 @@ class VerificationController extends Controller
         ]);
     }
 
-    /**
-     * Display homeroom teacher's class performance monitor.
-     */
+    
     public function monitor(Request $request)
     {
         $teacher = $request->user()->userable;

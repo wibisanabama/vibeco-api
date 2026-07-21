@@ -9,9 +9,7 @@ use Illuminate\Http\Request;
 
 class StudentProfileController extends Controller
 {
-    /**
-     * Get the authenticated student's profile and personal piket history.
-     */
+    
     public function show(Request $request)
     {
         $user = $request->user();
@@ -23,7 +21,7 @@ class StudentProfileController extends Controller
             ], 403);
         }
 
-        // Get personal submissions uploaded by this student
+        
         $piketHistory = PiketSubmission::with(['student', 'verifier', 'dailyClassScore'])
             ->where('student_id', $student->id)
             ->orderBy('submission_date', 'desc')

@@ -245,7 +245,7 @@
     @yield('styles')
 </head>
 <body>
-    <!-- Sidebar -->
+    
     <aside>
         <div class="logo"><span style="color: var(--primary-accent);">VibEco</span> Admin</div>
         <nav class="menu">
@@ -263,7 +263,7 @@
         </div>
     </aside>
 
-    <!-- Content -->
+    
     <main>
         <header>
             <div>

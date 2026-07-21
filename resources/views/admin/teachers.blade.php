@@ -126,7 +126,7 @@
 
 @section('content')
 <div class="split-layout">
-    <!-- Teachers List -->
+    
     <div class="glass-card">
         <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 24px;">Daftar Guru</h2>
         <div class="table-container">
@@ -183,7 +183,7 @@
         </div>
     </div>
 
-    <!-- Registration Form -->
+    
     <div class="glass-card">
         <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 24px;">Tambah Guru</h2>
         <form action="{{ route('admin.teachers.store') }}" method="POST">

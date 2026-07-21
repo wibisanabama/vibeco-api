@@ -107,7 +107,7 @@
 
 @section('content')
 <div class="split-layout">
-    <!-- Class Table -->
+    
     <div class="glass-card">
         <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 24px;">Daftar Kelas</h2>
         <div class="table-container">
@@ -152,7 +152,7 @@
         </div>
     </div>
 
-    <!-- Add/Edit Form -->
+    
     <div class="glass-card">
         <h2 id="form-title" style="font-size: 18px; font-weight: 600; margin-bottom: 24px;">Tambah Kelas</h2>
         <form action="{{ route('admin.classes.store') }}" method="POST">

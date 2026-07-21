@@ -12,7 +12,7 @@ uses(RefreshDatabase::class);
 beforeEach(function () {
     $this->seed();
 
-    // Default settings
+    
     \App\Models\AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.82683444714493']);
     \App\Models\AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '107.1373220758853']);
     \App\Models\AppSetting::updateOrCreate(['key' => 'school_radius'], ['value' => '100']);
@@ -100,7 +100,7 @@ test('T1_AI_04: Return AI output to API submission response', function () {
 });
 
 test('T2_AI_01: Gemini API times out or is offline: falls back to pending_ai status', function () {
-    // Force a mock HTTP error/timeout
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::response([], 500)
     ]);
@@ -131,7 +131,7 @@ test('T2_AI_01: Gemini API times out or is offline: falls back to pending_ai sta
 });
 
 test('T2_AI_02: Gemini returns score > 100 or < 0: backend caps score to 100 or 0', function () {
-    // 1. Setup sequence for both calls
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::sequence()
             ->push([
@@ -167,7 +167,7 @@ test('T2_AI_02: Gemini returns score > 100 or < 0: backend caps score to 100 or 
 
     \Illuminate\Support\Carbon::setTestNow('2026-06-29 07:00:00');
 
-    // 1. Score > 100 capping test
+    
     $response1 = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
@@ -189,10 +189,10 @@ test('T2_AI_02: Gemini returns score > 100 or < 0: backend caps score to 100 or 
     $submission1 = PiketSubmission::latest()->first();
     expect($submission1->ai_score)->toBe(100);
 
-    // Forget auth cache
+    
     app('auth')->forgetUser();
 
-    // 2. Score < 0 capping test
+    
     PiketSubmission::query()->delete();
 
     $response2 = $this->withHeaders([
@@ -301,7 +301,7 @@ test('T2_AI_04: Gemini returns empty findings array: parsed and stored successfu
 });
 
 test('T2_AI_05: Missing API Key configuration triggers fallback pending_ai status', function () {
-    config(['services.gemini.key' => '']); // Clear API key
+    config(['services.gemini.key' => '']); 
 
     $student = Student::where('nis', '10001')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
@@ -369,10 +369,10 @@ test('T3_COMB_03: End-to-end score lifecycle: upload -> Gemini scores -> teacher
     $responseUpload->assertStatus(201);
     $submissionId = $responseUpload->json('submission_id');
 
-    // Forget auth cache
+    
     app('auth')->forgetUser();
 
-    $teacher = Teacher::where('nip', 'T1003')->first(); // PLH teacher
+    $teacher = Teacher::where('nip', 'T1003')->first(); 
     $tokenTeacher = $teacher->user->createToken('teacher-token')->plainTextToken;
 
     $responseVerify = $this->withHeaders([
@@ -394,7 +394,7 @@ test('T3_COMB_03: End-to-end score lifecycle: upload -> Gemini scores -> teacher
 });
 
 test('detailed AI classroom analysis API endpoint works and returns correct JSON structure', function () {
-    // 1. Fake Gemini API response with new detailed schema
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::response([
             'candidates' => [
@@ -422,11 +422,11 @@ test('detailed AI classroom analysis API endpoint works and returns correct JSON
         ], 200)
     ]);
 
-    // 2. Login a student
+    
     $student = Student::where('nis', '10001')->first();
     $token = $student->user->createToken('test_token')->plainTextToken;
 
-    // 3. Post to the analysis endpoint
+    
     $response = $this->withHeader('Authorization', 'Bearer ' . $token)
         ->postJson('/api/ai/analyze-class', [
             'photos' => [
@@ -435,7 +435,7 @@ test('detailed AI classroom analysis API endpoint works and returns correct JSON
             ]
         ]);
 
-    // 4. Assert success and structure
+    
     $response->assertStatus(200)
         ->assertJson([
             'skor_total' => 85,
@@ -459,7 +459,7 @@ test('detailed AI classroom analysis API endpoint works and returns correct JSON
 });
 
 test('monthly class scores API lists and filters records correctly', function () {
-    // 1. Create dummy monthly scores
+    
     $student = Student::where('nis', '10001')->first();
     
     \App\Models\MonthlyClassScore::create([
@@ -476,10 +476,10 @@ test('monthly class scores API lists and filters records correctly', function ()
         'score' => 92
     ]);
 
-    // 2. Login student
+    
     $token = $student->user->createToken('test_token')->plainTextToken;
 
-    // 3. Request monthly scores
+    
     $response = $this->withHeader('Authorization', 'Bearer ' . $token)
         ->getJson('/api/monthly-class-scores');
 
@@ -500,7 +500,7 @@ test('monthly class scores API lists and filters records correctly', function ()
         ->assertJsonPath('0.score', 88)
         ->assertJsonPath('1.score', 92);
 
-    // 4. Request with filters (month=5)
+    
     $responseFiltered = $this->withHeader('Authorization', 'Bearer ' . $token)
         ->getJson('/api/monthly-class-scores?month=5');
 
@@ -510,7 +510,7 @@ test('monthly class scores API lists and filters records correctly', function ()
 });
 
 test('preliminary image validation rejects blurry or non-classroom photos on analyze-class endpoint', function () {
-    // 1. Fake Gemini validation check to return invalid
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::response([
             'candidates' => [
@@ -550,7 +550,7 @@ test('preliminary image validation rejects blurry or non-classroom photos on ana
 });
 
 test('preliminary image validation rejects blurry or non-classroom photos on piket submissions endpoint', function () {
-    // 1. Fake Gemini validation check to return invalid
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::response([
             'candidates' => [

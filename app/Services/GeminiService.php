@@ -17,13 +17,7 @@ class GeminiService
         $this->model = config('services.gemini.model', 'gemini-2.0-flash');
     }
 
-    /**
-     * Analyze school cleanliness images.
-     *
-     * @param array<string> $imagePaths Absolute file paths of the uploaded images
-     * @return array{score: int, findings: array<string>}
-     * @throws Exception
-     */
+    
     public function analyzeCleanliness(array $imagePaths): array
     {
         if (empty($this->apiKey)) {
@@ -122,12 +116,7 @@ class GeminiService
         ];
     }
 
-    /**
-     * Detailed classroom cleanliness analysis with custom categories and object findings.
-     *
-     * @param array $imagePaths
-     * @return array
-     */
+    
     public function analyzeClassroomCleanlinessDetail(array $imagePaths): array
     {
         if (empty($this->apiKey)) {
@@ -269,7 +258,7 @@ class GeminiService
             throw new Exception("Gemini API did not return the expected JSON structure.");
         }
 
-        // Support both old and new formats for maximum backward compatibility and testing
+        
         $skorTotal = (int) ($parsed['skor_total'] ?? $parsed['score'] ?? 0);
         $kategori = (string) ($parsed['kategori'] ?? 'Bersih');
         
@@ -292,12 +281,7 @@ class GeminiService
         ];
     }
 
-    /**
-     * Validate if images are sharp (not blurry) and represent a classroom.
-     *
-     * @param array $imagePaths
-     * @return array ['valid' => bool, 'reason' => string|null]
-     */
+    
     public function validateImages(array $imagePaths): array
     {
         if (empty($this->apiKey)) {

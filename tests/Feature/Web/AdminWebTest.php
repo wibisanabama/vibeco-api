@@ -39,7 +39,7 @@ test('admin login fails with incorrect credentials', function () {
         'password' => 'wrong-password'
     ]);
 
-    $response->assertStatus(302); // Redirect back with validation error
+    $response->assertStatus(302); 
     $this->assertGuest();
 });
 
@@ -47,11 +47,11 @@ test('non-admin user is rejected by admin middleware', function () {
     $student = Student::where('nis', '10001')->first();
     $user = $student->user;
 
-    // Login as student via web session
+    
     $response = $this->actingAs($user)
         ->get('/admin/dashboard');
 
-    // Middleware should redirect to login with errors since user is not admin
+    
     $response->assertRedirect('/admin/login');
 });
 

@@ -11,14 +11,7 @@ use App\Models\Admin;
 
 class EnsureUserRole
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @param  string  ...$roles
-     * @return \Symfony\Component\HttpFoundation\Response
-     */
+    
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
         $user = $request->user();
@@ -32,7 +25,7 @@ class EnsureUserRole
             return response()->json(['message' => 'Unauthorized role.'], 403);
         }
 
-        $actualRole = strtolower(class_basename($user->userable_type)); // 'student', 'teacher', 'admin'
+        $actualRole = strtolower(class_basename($user->userable_type)); 
 
         foreach ($roles as $role) {
             $parts = explode(':', $role);

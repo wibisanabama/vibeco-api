@@ -6,12 +6,12 @@
     <title>VibEco - Sistem Penilaian Kebersihan Kelas Berbasis Kecerdasan Buatan</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
 
-    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS Play CDN -->
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -44,7 +44,7 @@
         }
     </script>
 
-    <!-- Custom CSS for Premium Design & Micro-animations -->
+    
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -110,7 +110,7 @@
 
 
 
-    <!-- Navigation Header -->
+    
     <header class="sticky top-0 z-50 w-full bg-darkBg border-b border-ecoGreen-950/40">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 group no-underline">
@@ -133,22 +133,22 @@
         </div>
     </header>
 
-    <!-- Main Container -->
+    
     <main class="relative z-10 w-full max-w-7xl mx-auto px-6 space-y-36 pb-24">
 
-        <!-- 1. Hero Section -->
+        
         <section id="hero" class="flex flex-col items-center justify-center text-center pt-8 lg:pt-16 min-h-[calc(100vh-80px)] max-w-4xl mx-auto space-y-6">
-            <!-- Headline -->
+            
             <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight font-outfit">
                 Budayakan Kelas Bersih Bersama VibEco
             </h1>
 
-            <!-- Tagline -->
+            
             <p class="text-slate-300 text-lg leading-relaxed font-light">
                 Sistem Penilaian Kebersihan Kelas Berbasis Kecerdasan Buatan terverifikasi. Mengoptimalkan piket harian menggunakan analisis visual Gemini demi lingkungan belajar sekolah yang lebih sehat dan asri.
             </p>
 
-            <!-- Download Actions -->
+            
             <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
                 <a href="/apk/students.apk" class="w-full sm:w-48 bg-ecoGreen-500 hover:bg-ecoGreen-600 text-slate-950 font-bold px-4 py-4 rounded-2xl transition-colors duration-300 inline-flex items-center justify-center gap-3 shadow-none">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -172,7 +172,7 @@
             </div>
         </section>
 
-        <!-- 2. Tentang Project & Latar Belakang Section -->
+        
         <section id="tentang" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Tentang Project</span>
@@ -180,7 +180,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                <!-- Info Tentang Project -->
+                
                 <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-center">
                     <div class="space-y-4">
                         <h3 class="text-2xl font-bold text-white font-outfit">Mengenal VibEco</h3>
@@ -197,7 +197,7 @@
                     </div>
                 </div>
 
-                <!-- Latar Belakang (Grid Banding) -->
+                
                 <div class="lg:col-span-6 space-y-8 flex flex-col">
                     <div class="bg-red-500/5 p-6 rounded-3xl space-y-4">
                         <h4 class="text-red-400 text-sm font-bold uppercase tracking-wider">
@@ -226,7 +226,7 @@
             </div>
         </section>
 
-        <!-- 3. Fitur Utama Section -->
+        
         <section id="fitur" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Fitur Unggulan</span>
@@ -234,7 +234,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Fitur 1 -->
+                
                 <div class="glass-card p-6 rounded-2xl space-y-3">
                     <h3 class="text-lg font-bold text-white font-outfit">Analisis Kebersihan AI</h3>
                     <p class="text-slate-400 text-xs leading-relaxed font-light">
@@ -242,7 +242,7 @@
                     </p>
                 </div>
 
-                <!-- Fitur 2 -->
+                
                 <div class="glass-card p-6 rounded-2xl space-y-3">
                     <h3 class="text-lg font-bold text-white font-outfit">Rekomendasi Tindakan</h3>
                     <p class="text-slate-400 text-xs leading-relaxed font-light">
@@ -250,7 +250,7 @@
                     </p>
                 </div>
 
-                <!-- Fitur 3 -->
+                
                 <div class="glass-card p-6 rounded-2xl space-y-3">
                     <h3 class="text-lg font-bold text-white font-outfit">Human in the Loop</h3>
                     <p class="text-slate-400 text-xs leading-relaxed font-light">
@@ -258,7 +258,7 @@
                     </p>
                 </div>
 
-                <!-- Fitur 4 -->
+                
                 <div class="glass-card p-6 rounded-2xl space-y-3">
                     <h3 class="text-lg font-bold text-white font-outfit">Leaderboard Dinamis</h3>
                     <p class="text-slate-400 text-xs leading-relaxed font-light">
@@ -266,7 +266,7 @@
                     </p>
                 </div>
 
-                <!-- Fitur 5 -->
+                
                 <div class="glass-card p-6 rounded-2xl space-y-3">
                     <h3 class="text-lg font-bold text-white font-outfit">Monitoring Dashboard</h3>
                     <p class="text-slate-400 text-xs leading-relaxed font-light">
@@ -274,7 +274,7 @@
                     </p>
                 </div>
 
-                <!-- Fitur 6 -->
+                
                 <div class="glass-card p-6 rounded-2xl space-y-3">
                     <h3 class="text-lg font-bold text-white font-outfit">Responsible & Privacy AI</h3>
                     <p class="text-slate-400 text-xs leading-relaxed font-light">
@@ -284,16 +284,16 @@
             </div>
         </section>
 
-        <!-- 4. Cara Kerja Section -->
+        
         <section id="cara" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Alur Sistem</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Bagaimana VibEco Bekerja?</h2>
             </div>
 
-            <!-- Steps Progress List -->
+            
             <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 relative">
-                <!-- Step 1 -->
+                
                 <div class="glass-card px-6 pb-6 pt-12 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">01</div>
                     <h4 class="text-sm font-bold text-white mb-2">Ambil Foto Kelas</h4>
@@ -302,7 +302,7 @@
                     </p>
                 </div>
 
-                <!-- Step 2 -->
+                
                 <div class="glass-card px-6 pb-6 pt-12 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">02</div>
                     <h4 class="text-sm font-bold text-white mb-2">Kirim & Teruskan</h4>
@@ -311,7 +311,7 @@
                     </p>
                 </div>
 
-                <!-- Step 3 -->
+                
                 <div class="glass-card px-6 pb-6 pt-12 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">03</div>
                     <h4 class="text-sm font-bold text-white mb-2">Analisis Visual & Skor</h4>
@@ -320,7 +320,7 @@
                     </p>
                 </div>
 
-                <!-- Step 4 -->
+                
                 <div class="glass-card px-6 pb-6 pt-12 rounded-2xl relative overflow-hidden min-h-[180px] flex flex-col justify-center">
                     <div class="absolute right-3 top-3 text-4xl font-extrabold text-ecoGreen-500/10">04</div>
                     <h4 class="text-sm font-bold text-white mb-2">Validasi & Leaderboard</h4>
@@ -331,79 +331,79 @@
             </div>
         </section>
 
-        <!-- 5. Arsitektur Sistem Section -->
+        
         <section id="arsitektur" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Sistem Infrastruktur</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Arsitektur Data Alir VibEco</h2>
             </div>
 
-            <!-- Interactive Diagram Box -->
+            
             <div class="glass-card p-8 rounded-3xl max-w-5xl mx-auto space-y-8">
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center text-center">
                     
-                    <!-- Node 1 -->
+                    
                     <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Siswa Piket</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Mengambil foto kondisi ruang kelas.</p>
                     </div>
 
-                    <!-- Connect Line 1 -->
+                    
                     <div class="hidden md:flex flex-col items-center justify-center">
                         <div class="h-0.5 w-full flow-line rounded"></div>
                         <span class="text-[8px] text-ecoGreen-400 font-mono mt-1">UPLOAD FOTO</span>
                     </div>
 
-                    <!-- Node 2 -->
+                    
                     <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Flutter Mobile</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Mengirim data multipart form data.</p>
                     </div>
 
-                    <!-- Connect Line 2 -->
+                    
                     <div class="hidden md:flex flex-col items-center justify-center">
                         <div class="h-0.5 w-full flow-line rounded"></div>
                         <span class="text-[8px] text-ecoGreen-400 font-mono mt-1">REST API (POST)</span>
                     </div>
 
-                    <!-- Node 3 -->
+                    
                     <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Laravel API</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Gateway validasi auth & API router.</p>
                     </div>
                 </div>
 
-                <!-- Vertical connector for md screens -->
+                
                 <div class="hidden md:flex justify-center items-center h-8">
                     <div class="w-0.5 h-full bg-ecoGreen-500/30"></div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center text-center">
-                    <!-- Node 4 -->
+                    
                     <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Gemini</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Analisis visual & hasilkan rekomendasi.</p>
                     </div>
 
-                    <!-- Connect Line 3 -->
+                    
                     <div class="hidden md:flex flex-col items-center justify-center">
                         <div class="h-0.5 w-full flow-line rounded"></div>
                         <span class="text-[8px] text-ecoGreen-400 font-mono mt-1">FEEDBACK SKOR</span>
                     </div>
 
-                    <!-- Node 5 -->
+                    
                     <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Guru PLH (HITL)</h5>
                         <p class="text-[9px] text-slate-400 mt-1">Validasi akhir kebenaran laporan.</p>
                     </div>
 
-                    <!-- Connect Line 4 -->
+                    
                     <div class="hidden md:flex flex-col items-center justify-center">
                         <div class="h-0.5 w-full flow-line rounded"></div>
                         <span class="text-[8px] text-ecoGreen-400 font-mono mt-1">SQL SAVE & PUSH</span>
                     </div>
 
-                    <!-- Node 6 -->
+                    
                     <div class="bg-slate-950/80 p-4 rounded-xl transition-all duration-300 h-24 flex flex-col justify-center">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider">Leaderboard</h5>
                         <p class="text-[9px] text-slate-400 mt-1">MySQL diperbarui, poin & peringkat tampil.</p>
@@ -412,16 +412,16 @@
             </div>
         </section>
 
-        <!-- 7. Tim Pengembang & Kompetisi Section -->
+        
         <section id="tim" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Tim Pengembang</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Di Balik VibEco</h2>
             </div>
 
-            <!-- Team Grid -->
+            
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-                <!-- Member 1 -->
+                
                 <a href="https://github.com/Mayoranz" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/andhika.jpg') }}" alt="Andhika Noor H." class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
@@ -430,7 +430,7 @@
                     </div>
                 </a>
 
-                <!-- Member 2 -->
+                
                 <a href="https://github.com/resnarhmwati" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/resna.jpg') }}" alt="Resna Rahmawati" class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
@@ -439,7 +439,7 @@
                     </div>
                 </a>
 
-                <!-- Member 3 -->
+                
                 <a href="https://github.com/wibisanabama" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/bama.png') }}" alt="Bama Maulana W." class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
@@ -448,7 +448,7 @@
                     </div>
                 </a>
 
-                <!-- Member 4 -->
+                
                 <a href="https://github.com/putrimaulidiayusuf" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/putri.png') }}" alt="Putri Maulidia Y." class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
@@ -457,7 +457,7 @@
                     </div>
                 </a>
 
-                <!-- Member 5 -->
+                
                 <a href="https://github.com/arsa-sans" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl text-center space-y-3 block no-underline">
                     <img src="{{ asset('images/arsa.jpg') }}" alt="M. Arsa Prayata" class="w-16 h-16 rounded-full mx-auto object-cover">
                     <div>
@@ -467,7 +467,7 @@
                 </a>
             </div>
 
-            <!-- Mentor & Competition Info Box -->
+            
             <div class="glass-card p-8 rounded-3xl max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
                 <a href="https://github.com/fajarms8" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left no-underline">
                     <img src="{{ asset('images/fajar.png') }}" alt="Fajar Muhammad Sukmawijaya" class="w-16 h-16 rounded-full object-cover">
@@ -490,7 +490,7 @@
 
 
 
-    <!-- JavaScript Carousel & Animations -->
+    
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Scroll Spy to highlight active nav link

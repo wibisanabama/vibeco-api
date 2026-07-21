@@ -55,7 +55,7 @@ class AppSettingResource extends Resource
                     ->sortable(),
             ])
             ->filters([
-                //
+                
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
@@ -71,7 +71,7 @@ class AppSettingResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            
         ];
     }
 

@@ -16,14 +16,12 @@ class AiAnalysisController extends Controller
         $this->geminiService = $geminiService;
     }
 
-    /**
-     * Analyze class images for cleanliness and neatness using Gemini.
-     */
+    
     public function analyze(Request $request)
     {
         $request->validate([
             'photos' => 'required|array|min:1|max:5',
-            'photos.*' => 'required|image|mimes:jpeg,png,jpg|max:10240', // max 10MB per photo
+            'photos.*' => 'required|image|mimes:jpeg,png,jpg|max:10240', 
         ]);
 
         $student = $request->user()->userable;
@@ -41,7 +39,7 @@ class AiAnalysisController extends Controller
                 $imagePaths[] = $photo->getRealPath();
             }
 
-            // Preliminary Blur & Classroom validation check using cheap AI (skipped in unit tests unless requested)
+            
             if (!app()->runningUnitTests() || $request->hasHeader('X-Validate-Images')) {
                 $validation = $this->geminiService->validateImages($imagePaths);
                 if (!$validation['valid']) {
@@ -54,7 +52,7 @@ class AiAnalysisController extends Controller
 
             $result = $this->geminiService->analyzeClassroomCleanlinessDetail($imagePaths);
 
-            // Save to daily_class_scores table
+            
             \App\Models\DailyClassScore::updateOrCreate(
                 [
                     'school_class_id' => $student->school_class_id,
@@ -69,7 +67,7 @@ class AiAnalysisController extends Controller
                 ]
             );
 
-            // Recalculate monthly class score
+            
             $today = \Carbon\Carbon::today();
             $year = $today->year;
             $month = $today->month;

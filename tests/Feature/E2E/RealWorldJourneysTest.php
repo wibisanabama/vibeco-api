@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    // Default school configurations
+    
     AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.82683444714493']);
     AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '107.1373220758853']);
     AppSetting::updateOrCreate(['key' => 'school_radius'], ['value' => '50']);
@@ -24,9 +24,9 @@ beforeEach(function () {
 });
 
 test('T4_SCEN_01: Student Daily Cleaning & Upload Flow', function () {
-    Carbon::setTestNow('2026-06-29 07:00:00'); // Monday
+    Carbon::setTestNow('2026-06-29 07:00:00'); 
 
-    // 1. Student login via NIS
+    
     $studentUser = createStudentUser(
         ['nis' => '10987654', 'name' => 'Adit Student'],
         ['password' => 'piketpass']
@@ -44,14 +44,14 @@ test('T4_SCEN_01: Student Daily Cleaning & Upload Flow', function () {
     $responseLogin->assertStatus(200);
     $token = $responseLogin->json('token');
 
-    // 2. Schedule setup for Adit
+    
     PiketTeam::factory()->create([
         'school_class_id' => $studentUser->userable->school_class_id,
         'student_id' => $studentUser->userable->id,
         'day_of_week' => 'Monday',
     ]);
 
-    // Mock Gemini API
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::response([
             'candidates' => [
@@ -72,7 +72,7 @@ test('T4_SCEN_01: Student Daily Cleaning & Upload Flow', function () {
     ]);
     config(['services.gemini.key' => 'fake-api-key']);
 
-    // 3. Upload photos
+    
     $responseUpload = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
@@ -94,7 +94,7 @@ test('T4_SCEN_01: Student Daily Cleaning & Upload Flow', function () {
 
     $submissionId = $responseUpload->json('submission_id');
 
-    // 4. Verify history shows this submission
+    
     $responseHistory = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->getJson('/api/piket/submissions');
@@ -109,7 +109,7 @@ test('T4_SCEN_01: Student Daily Cleaning & Upload Flow', function () {
 test('T4_SCEN_02: PLH Teacher Verification & Leaderboard Update', function () {
     Carbon::setTestNow('2026-06-29 07:00:00');
 
-    // Setup class and submission
+    
     $class = SchoolClass::factory()->create(['name' => '10-A']);
     $student = Student::factory()->create(['school_class_id' => $class->id]);
     $submission = PiketSubmission::factory()->create([
@@ -121,7 +121,7 @@ test('T4_SCEN_02: PLH Teacher Verification & Leaderboard Update', function () {
         'status' => 'pending',
     ]);
 
-    // 1. PLH teacher logs in
+    
     $teacherUser = createTeacherUser(
         ['nip' => '19901212', 'name' => 'Guru PLH', 'is_plh' => true],
         ['password' => 'teacherpass']
@@ -139,7 +139,7 @@ test('T4_SCEN_02: PLH Teacher Verification & Leaderboard Update', function () {
     $responseLogin->assertStatus(200);
     $tokenTeacher = $responseLogin->json('token');
 
-    // 2. View queue and override score to 90
+    
     $responseVerify = $this->withHeaders([
         'Authorization' => "Bearer $tokenTeacher",
     ])->postJson('/api/piket/verify', [
@@ -151,7 +151,7 @@ test('T4_SCEN_02: PLH Teacher Verification & Leaderboard Update', function () {
 
     $responseVerify->assertStatus(200);
 
-    // 3. Student views history to see notes
+    
     $studentUser = createStudentUser(['school_class_id' => $class->id]);
     $tokenStudent = $studentUser->createToken('stud')->plainTextToken;
 
@@ -166,7 +166,7 @@ test('T4_SCEN_02: PLH Teacher Verification & Leaderboard Update', function () {
             'notes' => 'Sangat bersih, papan tulis hanya berdebu sedikit',
         ]);
 
-    // 4. Leaderboard contains this score
+    
     $responseRank = $this->withHeaders([
         'Authorization' => "Bearer $tokenStudent",
     ])->getJson('/api/rankings/daily?date=2026-06-29');
@@ -179,7 +179,7 @@ test('T4_SCEN_02: PLH Teacher Verification & Leaderboard Update', function () {
 });
 
 test('T4_SCEN_03: Homeroom Teacher Mid-week Schedule Adjustment & Monitor', function () {
-    // 1. Homeroom teacher logs in
+    
     $teacherUser = createTeacherUser();
     $teacher = $teacherUser->userable;
     $class = SchoolClass::factory()->create(['homeroom_teacher_id' => $teacher->id]);
@@ -187,7 +187,7 @@ test('T4_SCEN_03: Homeroom Teacher Mid-week Schedule Adjustment & Monitor', func
 
     $tokenTeacher = $teacherUser->createToken('teacher-token')->plainTextToken;
 
-    // 2. Adjust schedule: assign Student Z to Thursday (Team C)
+    
     $responseSched = $this->withHeaders([
         'Authorization' => "Bearer $tokenTeacher",
     ])->postJson('/api/piket/schedule', [
@@ -202,10 +202,10 @@ test('T4_SCEN_03: Homeroom Teacher Mid-week Schedule Adjustment & Monitor', func
 
     $responseSched->assertStatus(200);
 
-    // 3. On Thursday, Student Z uploads photos
-    Carbon::setTestNow('2026-07-02 07:00:00'); // Thursday
+    
+    Carbon::setTestNow('2026-07-02 07:00:00'); 
 
-    // Mock Gemini
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::response([
             'candidates' => [
@@ -251,7 +251,7 @@ test('T4_SCEN_03: Homeroom Teacher Mid-week Schedule Adjustment & Monitor', func
     $responseUpload->assertStatus(201);
     $submissionId = $responseUpload->json('submission_id');
 
-    // 4. PLH teacher approves
+    
     app('auth')->forgetUser();
     $plhTeacherUser = createTeacherUser(['is_plh' => true]);
     $tokenPLH = $plhTeacherUser->createToken('plh')->plainTextToken;
@@ -265,7 +265,7 @@ test('T4_SCEN_03: Homeroom Teacher Mid-week Schedule Adjustment & Monitor', func
 
     $responseVerify->assertStatus(200);
 
-    // 5. Homeroom teacher views Class Monitor breakdown
+    
     app('auth')->forgetUser();
     $responseMonitor = $this->withHeaders([
         'Authorization' => "Bearer $tokenTeacher",
@@ -276,7 +276,7 @@ test('T4_SCEN_03: Homeroom Teacher Mid-week Schedule Adjustment & Monitor', func
 });
 
 test('T4_SCEN_04: Out-of-bounds Geofence & Recovery Flow', function () {
-    Carbon::setTestNow('2026-06-29 07:00:00'); // Monday
+    Carbon::setTestNow('2026-06-29 07:00:00'); 
     $studentUser = createStudentUser();
     PiketTeam::factory()->create([
         'school_class_id' => $studentUser->userable->school_class_id,
@@ -286,7 +286,7 @@ test('T4_SCEN_04: Out-of-bounds Geofence & Recovery Flow', function () {
 
     $token = $studentUser->createToken('stud')->plainTextToken;
 
-    // 1. Upload from home coordinates (1.2 km away) -> Rejected (403)
+    
     $responseHome = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
@@ -305,7 +305,7 @@ test('T4_SCEN_04: Out-of-bounds Geofence & Recovery Flow', function () {
 
     $responseHome->assertStatus(403);
 
-    // 2. Student enters school geofence (coordinates at school center) -> Allowed (201)
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::response([
             'candidates' => [
@@ -339,7 +339,7 @@ test('T4_SCEN_04: Out-of-bounds Geofence & Recovery Flow', function () {
 });
 
 test('T4_SCEN_05: Holiday Blocking & Next Business Day Resumption', function () {
-    // 1. Admin registers holiday for Monday 2026-06-29
+    
     $adminUser = createAdminUser();
     $tokenAdmin = $adminUser->createToken('admin')->plainTextToken;
 
@@ -356,11 +356,11 @@ test('T4_SCEN_05: Holiday Blocking & Next Business Day Resumption', function () 
 
     $responseHoliday->assertStatus(201);
 
-    // Forget auth cache before switching to Monday student
+    
     app('auth')->forgetUser();
 
-    // 2. Monday: Student attempts upload -> Rejected (403)
-    Carbon::setTestNow('2026-06-29 07:00:00'); // Monday
+    
+    Carbon::setTestNow('2026-06-29 07:00:00'); 
     $studentUser = createStudentUser();
     PiketTeam::factory()->create([
         'school_class_id' => $studentUser->userable->school_class_id,
@@ -383,11 +383,11 @@ test('T4_SCEN_05: Holiday Blocking & Next Business Day Resumption', function () 
 
     $responseMonday->assertStatus(403);
 
-    // Forget auth cache before switching to Tuesday student
+    
     app('auth')->forgetUser();
 
-    // 3. Tuesday: Student on Tuesday duty uploads -> Allowed (201)
-    Carbon::setTestNow('2026-06-30 07:00:00'); // Tuesday
+    
+    Carbon::setTestNow('2026-06-30 07:00:00'); 
     $studentTuesday = createStudentUser();
     PiketTeam::factory()->create([
         'school_class_id' => $studentTuesday->userable->school_class_id,
@@ -396,7 +396,7 @@ test('T4_SCEN_05: Holiday Blocking & Next Business Day Resumption', function () 
     ]);
     $tokenTuesday = $studentTuesday->createToken('tuesday')->plainTextToken;
 
-    // Mock Gemini
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::response([
             'candidates' => [

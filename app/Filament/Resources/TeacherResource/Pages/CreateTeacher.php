@@ -14,7 +14,7 @@ class CreateTeacher extends CreateRecord
 
     protected function afterCreate(): void
     {
-        /** @var Teacher $teacher */
+        
         $teacher = $this->record;
         $password = $this->data['password'] ?? 'password';
 

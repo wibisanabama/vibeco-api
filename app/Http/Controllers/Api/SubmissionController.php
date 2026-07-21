@@ -22,14 +22,12 @@ class SubmissionController extends Controller
         $this->validationService = $validationService;
     }
 
-    /**
-     * Submit piket photos & check rules.
-     */
+    
     public function store(Request $request)
     {
         $request->validate([
             'photos' => 'required|array|min:3|max:5',
-            'photos.*' => 'image|max:10240', // Max 10MB per image
+            'photos.*' => 'image|max:10240', 
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
         ]);
@@ -44,7 +42,7 @@ class SubmissionController extends Controller
         $now = Carbon::now('Asia/Jakarta');
         $dateStr = $now->toDateString();
 
-        // Check if class already submitted for today
+        
         $existing = PiketSubmission::where('school_class_id', $student->school_class_id)
             ->whereDate('submission_date', $dateStr)
             ->exists();
@@ -55,7 +53,7 @@ class SubmissionController extends Controller
             ], 400);
         }
 
-        // Validate using service
+        
         $validationResult = $this->validationService->validate($student, (float) $request->latitude, (float) $request->longitude, $now);
         if (!$validationResult['valid']) {
             return response()->json([
@@ -63,14 +61,14 @@ class SubmissionController extends Controller
             ], 403);
         }
 
-        // Upload photos
+        
         $photoPaths = [];
         foreach ($request->file('photos') as $photo) {
             $path = $photo->store('piket_photos', 'public');
             $photoPaths[] = $path;
         }
 
-        // Preliminary validation check for blurry or non-classroom photos (skipped in unit tests unless requested)
+        
         if (!app()->runningUnitTests() || $request->hasHeader('X-Validate-Images')) {
             try {
                 $imagePaths = [];
@@ -89,7 +87,7 @@ class SubmissionController extends Controller
             }
         }
 
-        // Call Gemini AI
+        
         $aiScore = 0;
         $aiFindings = [];
         $status = 'pending';
@@ -104,14 +102,14 @@ class SubmissionController extends Controller
             $status = 'pending_ai';
         }
 
-        // Parse attendance parameter
+        
         $attendanceIds = $request->input('attendance', []);
         if (is_string($attendanceIds)) {
             $attendanceIds = json_decode($attendanceIds, true) ?? [];
         }
 
-        // Fetch all students scheduled for duty today in this class
-        $todayDayOfWeek = $now->format('l'); // e.g. Monday
+        
+        $todayDayOfWeek = $now->format('l'); 
         $scheduledStudentIds = \App\Models\PiketTeam::where('school_class_id', $student->school_class_id)
             ->where('day_of_week', $todayDayOfWeek)
             ->pluck('student_id')
@@ -131,7 +129,7 @@ class SubmissionController extends Controller
             }
         }
 
-        // Save submission
+        
         $submission = PiketSubmission::create([
             'student_id' => $student->id,
             'school_class_id' => $student->school_class_id,
@@ -146,7 +144,7 @@ class SubmissionController extends Controller
         ]);
 
         if ($detailedResult) {
-            // Save detailed scores directly to daily_class_scores using whereDate to avoid SQLite formatting conflicts
+            
             $dailyScore = \App\Models\DailyClassScore::where('school_class_id', $student->school_class_id)
                 ->whereDate('date', $dateStr)
                 ->first();
@@ -177,9 +175,7 @@ class SubmissionController extends Controller
         ], 201);
     }
 
-    /**
-     * Get submission log history.
-     */
+    
     public function history(Request $request)
     {
         $user = $request->user();
@@ -188,10 +184,10 @@ class SubmissionController extends Controller
         $query = PiketSubmission::with(['student', 'schoolClass', 'verifier', 'dailyClassScore']);
 
         if ($userable instanceof Student) {
-            // Students can only see their own class's history
+            
             $query->where('school_class_id', $userable->school_class_id);
         } elseif ($userable instanceof Teacher) {
-            // Teachers can filter
+            
             if ($request->has('school_class_id')) {
                 $query->where('school_class_id', $request->school_class_id);
             }
@@ -208,9 +204,7 @@ class SubmissionController extends Controller
         return response()->json($submissions);
     }
 
-    /**
-     * Get details of a specific submission.
-     */
+    
     public function show($id)
     {
         $submission = PiketSubmission::with(['student', 'schoolClass', 'verifier', 'dailyClassScore'])->findOrFail($id);

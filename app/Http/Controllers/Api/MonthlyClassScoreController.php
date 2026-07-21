@@ -9,15 +9,13 @@ use Illuminate\Http\Request;
 
 class MonthlyClassScoreController extends Controller
 {
-    /**
-     * Get monthly class scores history.
-     */
+    
     public function index(Request $request)
     {
         $user = $request->user();
         $schoolClassId = $request->input('school_class_id');
 
-        // If user is a student, enforce their own class
+        
         if ($user->userable instanceof Student) {
             $schoolClassId = $user->userable->school_class_id;
         }

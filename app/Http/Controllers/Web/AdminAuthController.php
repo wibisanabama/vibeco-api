@@ -11,9 +11,7 @@ use App\Models\Admin;
 
 class AdminAuthController extends Controller
 {
-    /**
-     * Show login form.
-     */
+    
     public function showLogin()
     {
         if (Auth::check() && Auth::user()->userable instanceof Admin) {
@@ -22,9 +20,7 @@ class AdminAuthController extends Controller
         return view('admin.login');
     }
 
-    /**
-     * Handle login request.
-     */
+    
     public function login(Request $request)
     {
         $request->validate([
@@ -49,9 +45,7 @@ class AdminAuthController extends Controller
         return redirect()->route('admin.dashboard');
     }
 
-    /**
-     * Handle logout.
-     */
+    
     public function logout(Request $request)
     {
         Auth::logout();

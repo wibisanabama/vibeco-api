@@ -16,14 +16,14 @@ uses(RefreshDatabase::class);
 beforeEach(function () {
     $this->seed();
 
-    // Default school configurations
+    
     AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '-6.82683444714493']);
     AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '107.1373220758853']);
     AppSetting::updateOrCreate(['key' => 'school_radius'], ['value' => '100']);
     AppSetting::updateOrCreate(['key' => 'upload_start_time'], ['value' => '06:00']);
     AppSetting::updateOrCreate(['key' => 'upload_end_time'], ['value' => '08:00']);
 
-    // Mock Gemini API by default
+    
     Http::fake([
         'https://generativelanguage.googleapis.com/*' => Http::response([
             'candidates' => [
@@ -44,9 +44,9 @@ beforeEach(function () {
 });
 
 test('T1_UPLOAD_01: Successful photo upload with 3 images and coordinates within geofence and time window', function () {
-    Carbon::setTestNow('2026-06-29 07:00:00'); // Monday (Workday), 07:00 (Within window)
+    Carbon::setTestNow('2026-06-29 07:00:00'); 
 
-    $student = Student::where('nis', '10001')->first(); // 10-A, Monday duty
+    $student = Student::where('nis', '10001')->first(); 
     $token = $student->user->createToken('test-token')->plainTextToken;
 
     $response = $this->withHeaders([
@@ -227,7 +227,7 @@ test('T2_UPLOAD_03: Duplicate upload on the same day is rejected with 400', func
     Carbon::setTestNow('2026-06-29 07:00:00');
     $student = Student::where('nis', '10001')->first();
 
-    // Already exists in DB for today
+    
     PiketSubmission::factory()->create([
         'school_class_id' => $student->school_class_id,
         'submission_date' => '2026-06-29',
@@ -256,8 +256,8 @@ test('T2_UPLOAD_03: Duplicate upload on the same day is rejected with 400', func
 });
 
 test('T2_UPLOAD_04: Student not scheduled today attempts upload is rejected with 403', function () {
-    Carbon::setTestNow('2026-06-29 07:00:00'); // Monday
-    $student = Student::where('nis', '10002')->first(); // Class 10-A, Tuesday duty
+    Carbon::setTestNow('2026-06-29 07:00:00'); 
+    $student = Student::where('nis', '10002')->first(); 
     $token = $student->user->createToken('test-token')->plainTextToken;
 
     $response = $this->withHeaders([
@@ -308,7 +308,7 @@ test('T2_GEO_01: Upload exactly on radius border (100m) is allowed', function ()
     $student = Student::where('nis', '10001')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
 
-    // Center is -6.82683444714493, 107.1373220758853. Delta latitude -0.000890 is within 100.0m away using polar/meridian radius.
+    
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
@@ -333,7 +333,7 @@ test('T2_GEO_02: Upload 1 meter outside radius (101m) is rejected with 403', fun
     $student = Student::where('nis', '10001')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
 
-    // Delta latitude -0.000907 is exactly 101.0m away.
+    
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
@@ -378,14 +378,14 @@ test('T2_GEO_03: Upload with missing coordinates is rejected with 422', function
 test('T2_GEO_04: Extreme coordinates (near anti-meridian) do not crash geodistance computations', function () {
     Carbon::setTestNow('2026-06-29 07:00:00');
     
-    // Set school settings near anti-meridian
+    
     AppSetting::updateOrCreate(['key' => 'school_latitude'], ['value' => '0.000000']);
     AppSetting::updateOrCreate(['key' => 'school_longitude'], ['value' => '179.999900']);
 
     $student = Student::where('nis', '10001')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
 
-    // Cross the meridian slightly
+    
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson('/api/piket/submissions', [
@@ -504,7 +504,7 @@ test('T2_TIME_03: Upload 1 second after end time (08:00:01) is rejected with 403
 });
 
 test('T2_TIME_05: Server-side validation blocks time zone clock spoofing', function () {
-    Carbon::setTestNow('2026-06-29 10:00:00'); // Server says 10:00 (Closed)
+    Carbon::setTestNow('2026-06-29 10:00:00'); 
     
     $student = Student::where('nis', '10001')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
@@ -530,12 +530,12 @@ test('T2_TIME_05: Server-side validation blocks time zone clock spoofing', funct
 });
 
 test('T2_HOLI_01: Uploads are blocked on a registered holiday date', function () {
-    Carbon::setTestNow('2026-07-04 07:00:00'); // Saturday, registered holiday below
+    Carbon::setTestNow('2026-07-04 07:00:00'); 
     Holiday::create(['date' => '2026-07-04', 'name' => 'Independent Day']);
 
-    $student = Student::where('school_class_id', 1)->skip(4)->first(); // Student 10005 (Saturday piket)
-    // Wait, the seeder Monday to Friday only, so Saturday has no student.
-    // Let's create saturday piket team for student 10001
+    $student = Student::where('school_class_id', 1)->skip(4)->first(); 
+    
+    
     $student = Student::where('nis', '10001')->first();
     PiketTeam::create([
         'school_class_id' => $student->school_class_id,
@@ -565,7 +565,7 @@ test('T2_HOLI_01: Uploads are blocked on a registered holiday date', function ()
 });
 
 test('T2_HOLI_02: Uploads are blocked on Sundays automatically', function () {
-    Carbon::setTestNow('2026-06-28 07:00:00'); // Sunday
+    Carbon::setTestNow('2026-06-28 07:00:00'); 
 
     $student = Student::where('nis', '10001')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
@@ -590,12 +590,12 @@ test('T2_HOLI_02: Uploads are blocked on Sundays automatically', function () {
 });
 
 test('T2_HOLI_03: Upload 1 second before holiday starts is allowed', function () {
-    Carbon::setTestNow('2026-07-03 23:59:59'); // Friday night (Holiday is Saturday July 4th)
+    Carbon::setTestNow('2026-07-03 23:59:59'); 
     Holiday::create(['date' => '2026-07-04', 'name' => 'Independent Day']);
 
     AppSetting::updateOrCreate(['key' => 'upload_end_time'], ['value' => '23:59:59']);
 
-    $student = Student::where('nis', '10005')->first(); // Friday piket student
+    $student = Student::where('nis', '10005')->first(); 
     $token = $student->user->createToken('test-token')->plainTextToken;
 
     $response = $this->withHeaders([
@@ -618,11 +618,11 @@ test('T2_HOLI_03: Upload 1 second before holiday starts is allowed', function ()
 });
 
 test('T3_COMB_01: Authentic student on duty uploads successfully, student not on duty gets 403', function () {
-    Carbon::setTestNow('2026-06-29 07:00:00'); // Monday
-    $studentOnDuty = Student::where('nis', '10001')->first(); // Monday duty
-    $studentOffDuty = Student::where('nis', '10002')->first(); // Tuesday duty
+    Carbon::setTestNow('2026-06-29 07:00:00'); 
+    $studentOnDuty = Student::where('nis', '10001')->first(); 
+    $studentOffDuty = Student::where('nis', '10002')->first(); 
 
-    // 1. Off-duty student attempts upload -> Rejected (403)
+    
     $responseOff = $this->withHeaders([
         'Authorization' => 'Bearer ' . $studentOffDuty->user->createToken('t1')->plainTextToken,
     ])->postJson('/api/piket/submissions', [
@@ -641,10 +641,10 @@ test('T3_COMB_01: Authentic student on duty uploads successfully, student not on
 
     $responseOff->assertStatus(403);
 
-    // Forget auth cache
+    
     app('auth')->forgetUser();
 
-    // 2. On-duty student attempts upload -> Created (201)
+    
     $responseOn = $this->withHeaders([
         'Authorization' => 'Bearer ' . $studentOnDuty->user->createToken('t2')->plainTextToken,
     ])->postJson('/api/piket/submissions', [
@@ -664,7 +664,7 @@ test('T3_COMB_02: Geofencing + Time Window combination rules', function () {
     $student = Student::where('nis', '10001')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
 
-    // 1. Inside geofence but outside time window (09:00:00) -> Rejected (403)
+    
     Carbon::setTestNow('2026-06-29 09:00:00');
     $response1 = $this->withHeaders([
         'Authorization' => "Bearer $token",
@@ -684,10 +684,10 @@ test('T3_COMB_02: Geofencing + Time Window combination rules', function () {
 
     $response1->assertStatus(403);
 
-    // Forget auth cache
+    
     app('auth')->forgetUser();
 
-    // 2. Outside geofence (101m away) but inside time window (07:00:00) -> Rejected (403)
+    
     Carbon::setTestNow('2026-06-29 07:00:00');
     $response2 = $this->withHeaders([
         'Authorization' => "Bearer $token",
@@ -705,8 +705,8 @@ test('T3_COMB_02: Geofencing + Time Window combination rules', function () {
 });
 
 test('today duty list endpoint successfully returns students scheduled for today', function () {
-    Carbon::setTestNow('2026-06-29 07:00:00'); // 2026-06-29 is Monday
-    $student = Student::where('nis', '9900037')->first(); // Scheduled on Monday
+    Carbon::setTestNow('2026-06-29 07:00:00'); 
+    $student = Student::where('nis', '9900037')->first(); 
     $token = $student->user->createToken('test-token')->plainTextToken;
 
     $response = $this->withHeaders([
@@ -721,16 +721,16 @@ test('today duty list endpoint successfully returns students scheduled for today
             ]
         ])
         ->assertJsonPath('day_of_week', 'Monday')
-        ->assertJsonCount(4, 'students'); // Fake student 10001 + Real students 9900037, 9900038, 9900039
+        ->assertJsonCount(4, 'students'); 
 });
 
 test('photo upload saves attendance checklist successfully', function () {
-    Carbon::setTestNow('2026-06-29 07:00:00'); // Monday
-    // Real student scheduled on Monday
+    Carbon::setTestNow('2026-06-29 07:00:00'); 
+    
     $student = Student::where('nis', '9900037')->first();
     $token = $student->user->createToken('test-token')->plainTextToken;
 
-    // We checkbox ADIFTYA (9900037) and ALYANDRA (9900038) as present, but NOT ANDHIKA (9900039)
+    
     $adiftya = Student::where('nis', '9900037')->firstOrFail();
     $alyandra = Student::where('nis', '9900038')->firstOrFail();
     $andhika = Student::where('nis', '9900039')->firstOrFail();
@@ -752,10 +752,10 @@ test('photo upload saves attendance checklist successfully', function () {
 
     $submission = PiketSubmission::latest()->first();
     
-    // Check that attendance data was parsed and saved
+    
     $attendance = $submission->attendance;
     
-    // Convert to lookup map
+    
     $attendanceMap = [];
     foreach ($attendance as $item) {
         $attendanceMap[$item['nis']] = $item['present'];

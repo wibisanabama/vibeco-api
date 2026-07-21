@@ -13,9 +13,7 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    /**
-     * Polymorphic Login.
-     */
+    
     public function login(Request $request)
     {
         $request->validate([
@@ -32,7 +30,7 @@ class AuthController extends Controller
                 ->where('userable_type', Student::class)
                 ->first();
             
-            // Fallback: If not found as student, check if it exists as teacher
+            
             if (!$user) {
                 $user = User::where('login_identifier', $request->nis)
                     ->where('userable_type', Teacher::class)
@@ -43,7 +41,7 @@ class AuthController extends Controller
                 ->where('userable_type', Teacher::class)
                 ->first();
 
-            // Fallback: If not found as teacher, check if it exists as student
+            
             if (!$user) {
                 $user = User::where('login_identifier', $request->nip)
                     ->where('userable_type', Student::class)
@@ -69,9 +67,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Logout.
-     */
+    
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
@@ -81,9 +77,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Current authenticated user info.
-     */
+    
     public function me(Request $request)
     {
         return response()->json([
@@ -91,9 +85,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Format the user and polymorphic relation data.
-     */
+    
     private function formatUserResponse(User $user)
     {
         $userable = $user->userable;
@@ -125,9 +117,7 @@ class AuthController extends Controller
         return $data;
     }
 
-    /**
-     * Student Login returning JWT.
-     */
+    
     public function studentLogin(Request $request)
     {
         $request->validate([
@@ -145,7 +135,7 @@ class AuthController extends Controller
             ], 401);
         }
 
-        // Generate JWT token
+        
         $jwtToken = \App\Services\JwtService::generateToken($user->id, [
             'role' => 'student',
             'nis' => $request->nis,
@@ -157,9 +147,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Teacher Login returning JWT.
-     */
+    
     public function teacherLogin(Request $request)
     {
         $request->validate([
@@ -177,7 +165,7 @@ class AuthController extends Controller
             ], 401);
         }
 
-        // Generate JWT token
+        
         $jwtToken = \App\Services\JwtService::generateToken($user->id, [
             'role' => 'teacher',
             'nip' => $request->nip,

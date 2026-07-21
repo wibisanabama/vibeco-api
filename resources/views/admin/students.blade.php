@@ -114,7 +114,7 @@
 
 @section('content')
 <div class="split-layout">
-    <!-- Students List -->
+    
     <div class="glass-card">
         <div class="filter-bar">
             <h2 style="font-size: 18px; font-weight: 600;">Daftar Siswa</h2>
@@ -167,7 +167,7 @@
         </div>
     </div>
 
-    <!-- Registration Form -->
+    
     <div class="glass-card">
         <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 24px;">Registrasi Siswa</h2>
         <form action="{{ route('admin.students.store') }}" method="POST">

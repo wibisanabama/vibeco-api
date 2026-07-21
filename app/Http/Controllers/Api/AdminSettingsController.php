@@ -9,27 +9,21 @@ use Illuminate\Http\Request;
 
 class AdminSettingsController extends Controller
 {
-    /**
-     * Get all app settings.
-     */
+    
     public function index()
     {
         $settings = AppSetting::all()->pluck('value', 'key');
         return response()->json($settings);
     }
 
-    /**
-     * List all holidays.
-     */
+    
     public function listHolidays()
     {
         $holidays = Holiday::orderBy('date', 'asc')->get();
         return response()->json($holidays);
     }
 
-    /**
-     * Create a holiday.
-     */
+    
     public function storeHoliday(Request $request)
     {
         $request->validate([
@@ -48,9 +42,7 @@ class AdminSettingsController extends Controller
         ], 201);
     }
 
-    /**
-     * Delete a holiday.
-     */
+    
     public function destroyHoliday($id)
     {
         $holiday = Holiday::findOrFail($id);
@@ -61,9 +53,7 @@ class AdminSettingsController extends Controller
         ]);
     }
 
-    /**
-     * Update geofence settings.
-     */
+    
     public function updateGeofence(Request $request)
     {
         $request->validate([
@@ -86,9 +76,7 @@ class AdminSettingsController extends Controller
         ]);
     }
 
-    /**
-     * Update upload time window.
-     */
+    
     public function updateTimeWindow(Request $request)
     {
         $request->validate([

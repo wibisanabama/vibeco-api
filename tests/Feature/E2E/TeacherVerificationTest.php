@@ -13,7 +13,7 @@ beforeEach(function () {
 });
 
 test('T1_VERIFY_01: List pending verification submissions queue', function () {
-    $teacher = Teacher::where('nip', 'T1003')->first(); // PLH
+    $teacher = Teacher::where('nip', 'T1003')->first(); 
     $user = $teacher->user;
 
     $student = Student::where('nis', '10001')->first();
@@ -131,7 +131,7 @@ test('T1_VERIFY_04: Adjust score with notes works', function () {
 });
 
 test('T1_VERIFY_05: Homeroom teacher can view class monitor performance breakdown', function () {
-    $teacher = Teacher::where('nip', 'T1002')->first(); // Homeroom of 10-A
+    $teacher = Teacher::where('nip', 'T1002')->first(); 
     $user = $teacher->user;
 
     $response = $this->withHeaders([
@@ -208,7 +208,7 @@ test('T2_VERIFY_02: Re-verifying an already verified submission is rejected with
 });
 
 test('T2_VERIFY_03: Regular teacher is forbidden from verifying submissions', function () {
-    $teacher = Teacher::where('nip', 'T1001')->first(); // Regular teacher
+    $teacher = Teacher::where('nip', 'T1001')->first(); 
     $user = $teacher->user;
 
     $student = Student::where('nis', '10001')->first();
@@ -274,12 +274,12 @@ test('T2_VERIFY_05: Verifying a non-existent submission ID returns 404', functio
         'status' => 'approved',
     ]);
 
-    // Note: since findOrFail is used on verify, it throws ModelNotFoundException which yields 404.
+    
     $response->assertStatus(404);
 });
 
 test('teacher login endpoint successfully authenticates and returns JWT token', function () {
-    // 1. Post to teacher login with valid credentials (from seed)
+    
     $response = $this->postJson('/api/teacher/login', [
         'nip' => 'T1001',
         'password' => 'password',
@@ -301,7 +301,7 @@ test('teacher login endpoint successfully authenticates and returns JWT token', 
         ->assertJsonPath('user.role', 'teacher')
         ->assertJsonPath('user.nip', 'T1001');
 
-    // 2. Try with invalid password
+    
     $responseInvalid = $this->postJson('/api/teacher/login', [
         'nip' => 'T1001',
         'password' => 'wrong-password',

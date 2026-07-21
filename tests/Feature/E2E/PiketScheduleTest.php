@@ -13,7 +13,7 @@ beforeEach(function () {
 });
 
 test('T1_SCHED_01: Create piket team by homeroom teacher', function () {
-    $teacher = Teacher::where('nip', 'T1002')->first(); // Homeroom of 10-A
+    $teacher = Teacher::where('nip', 'T1002')->first(); 
     $user = $teacher->user;
     $class = $teacher->homeroomClass;
 
@@ -39,7 +39,7 @@ test('T1_SCHED_01: Create piket team by homeroom teacher', function () {
 });
 
 test('T1_SCHED_02: Assign students to a piket team', function () {
-    $teacher = Teacher::where('nip', 'T1002')->first(); // Homeroom of 10-A
+    $teacher = Teacher::where('nip', 'T1002')->first(); 
     $user = $teacher->user;
     $class = $teacher->homeroomClass;
     $team = PiketTeam::where('school_class_id', $class->id)->first();
@@ -83,7 +83,7 @@ test('T1_SCHED_03: Schedule piket team to a day of week', function () {
 });
 
 test('T1_SCHED_04: View weekly schedule for student class', function () {
-    $student = Student::where('nis', '10001')->first(); // Class 10-A
+    $student = Student::where('nis', '10001')->first(); 
     $user = $student->user;
 
     $token = $user->createToken('test-token')->plainTextToken;
@@ -149,7 +149,7 @@ test('T2_SCHED_02: Assign student from class B to class A schedule returns 422',
     $classA = $teacher->homeroomClass;
     $teamA = PiketTeam::where('school_class_id', $classA->id)->first();
     
-    $studentB = Student::where('nis', '11001')->first(); // Class 11-A
+    $studentB = Student::where('nis', '11001')->first(); 
 
     $token = $user->createToken('test-token')->plainTextToken;
 
@@ -188,7 +188,7 @@ test('T2_SCHED_03: Cannot schedule piket team on Sunday', function () {
 });
 
 test('T2_SCHED_04: Retrieve schedule for class with no schedule config returns empty array gracefully', function () {
-    // Delete all teams from class 10-A
+    
     $student = Student::where('nis', '10001')->first();
     PiketTeam::where('school_class_id', $student->school_class_id)->delete();
 
@@ -230,13 +230,13 @@ test('T2_SCHED_05: Edit schedule for deleted student fails with 404/422', functi
 test('T3_COMB_06: Piket Schedule RBAC rules', function () {
     $classA = SchoolClass::where('name', '10-A')->first();
     $studentX = Student::where('nis', '10001')->first();
-    $teacherA = Teacher::where('nip', 'T1002')->first(); // Homeroom of Class A
+    $teacherA = Teacher::where('nip', 'T1002')->first(); 
 
-    $classB = SchoolClass::where('name', '11-A')->first(); // No homeroom assigned, let's assign T1001
+    $classB = SchoolClass::where('name', '11-A')->first(); 
     $teacherB = Teacher::where('nip', 'T1001')->first();
     $classB->update(['homeroom_teacher_id' => $teacherB->id]);
 
-    // 1. Student attempts to post schedule to Class A -> Forbidden (403)
+    
     $response = $this->withHeaders([
         'Authorization' => 'Bearer ' . $studentX->user->createToken('t1')->plainTextToken,
     ])->postJson('/api/piket/schedule', [
@@ -250,10 +250,10 @@ test('T3_COMB_06: Piket Schedule RBAC rules', function () {
 
     $response->assertStatus(403);
 
-    // Forget auth cache
+    
     app('auth')->forgetUser();
 
-    // 2. Homeroom teacher B attempts to post to Class A -> Forbidden (403)
+    
     $response = $this->withHeaders([
         'Authorization' => 'Bearer ' . $teacherB->user->createToken('t2')->plainTextToken,
     ])->postJson('/api/piket/schedule', [
@@ -263,10 +263,10 @@ test('T3_COMB_06: Piket Schedule RBAC rules', function () {
 
     $response->assertStatus(403);
 
-    // Forget auth cache
+    
     app('auth')->forgetUser();
 
-    // 3. Homeroom teacher A attempts to post to Class A -> Success (200/201)
+    
     $response = $this->withHeaders([
         'Authorization' => 'Bearer ' . $teacherA->user->createToken('t3')->plainTextToken,
     ])->postJson('/api/piket/schedule', [
@@ -301,7 +301,7 @@ test('T4_CRUD_01: Show schedule details', function () {
 });
 
 test('T4_CRUD_02: Delete schedule item by homeroom teacher', function () {
-    $teacher = Teacher::where('nip', 'T1002')->first(); // Homeroom of 10-A
+    $teacher = Teacher::where('nip', 'T1002')->first(); 
     $user = $teacher->user;
     $class = $teacher->homeroomClass;
     
@@ -322,7 +322,7 @@ test('T4_CRUD_02: Delete schedule item by homeroom teacher', function () {
 });
 
 test('T4_CRUD_03: Set class schedule by homeroom teacher', function () {
-    $teacher = Teacher::where('nip', 'T1002')->first(); // Homeroom of 10-A
+    $teacher = Teacher::where('nip', 'T1002')->first(); 
     $user = $teacher->user;
     $class = $teacher->homeroomClass;
     $students = Student::where('school_class_id', $class->id)->take(3)->get();
@@ -330,7 +330,7 @@ test('T4_CRUD_03: Set class schedule by homeroom teacher', function () {
 
     $token = $user->createToken('test-token')->plainTextToken;
 
-    // Successful set
+    
     $response = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson("/api/piket/class-schedule", [
@@ -345,13 +345,13 @@ test('T4_CRUD_03: Set class schedule by homeroom teacher', function () {
             'day_of_week' => 'Wednesday',
         ]);
 
-    // Check database has correct count of Wednesday entries
+    
     $count = PiketTeam::where('school_class_id', $class->id)
         ->where('day_of_week', 'Wednesday')
         ->count();
     expect($count)->toBe(3);
 
-    // Fails on Sunday
+    
     $responseSunday = $this->withHeaders([
         'Authorization' => "Bearer $token",
     ])->postJson("/api/piket/class-schedule", [
@@ -360,7 +360,7 @@ test('T4_CRUD_03: Set class schedule by homeroom teacher', function () {
     ]);
     $responseSunday->assertStatus(422);
 
-    // Fails when student is from different class
+    
     $otherStudent = Student::where('school_class_id', '!=', $class->id)->first();
     $responseWrongClass = $this->withHeaders([
         'Authorization' => "Bearer $token",

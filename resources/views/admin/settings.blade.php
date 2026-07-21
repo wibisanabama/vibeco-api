@@ -100,7 +100,7 @@
 
 @section('content')
 <div class="split-layout">
-    <!-- Parameter settings -->
+    
     <div class="glass-card">
         <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 24px;">Konfigurasi Parameter</h2>
         
@@ -138,11 +138,11 @@
         </form>
     </div>
 
-    <!-- Holidays settings -->
+    
     <div class="glass-card">
         <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 24px;">Manajemen Hari Libur</h2>
         
-        <!-- Add Holiday form -->
+        
         <form action="{{ route('admin.settings.holidays.store') }}" method="POST" style="margin-bottom: 32px;">
             @csrf
             <div class="form-row">
@@ -160,7 +160,7 @@
             </button>
         </form>
 
-        <!-- Holiday list -->
+        
         <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Daftar Libur Terdaftar</h3>
         <div class="table-container">
             <table>

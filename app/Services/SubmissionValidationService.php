@@ -10,22 +10,14 @@ use Carbon\Carbon;
 
 class SubmissionValidationService
 {
-    /**
-     * Validate submission requirements.
-     *
-     * @param Student $student
-     * @param float $latitude
-     * @param float $longitude
-     * @param Carbon|null $dateTime
-     * @return array ['valid' => bool, 'message' => string|null]
-     */
+    
     public function validate(Student $student, float $latitude, float $longitude, ?Carbon $dateTime = null): array
     {
         $dateTime = $dateTime ? $dateTime->copy()->setTimezone('Asia/Jakarta') : Carbon::now('Asia/Jakarta');
         $dateStr = $dateTime->toDateString();
         $timeStr = $dateTime->format('H:i:s');
 
-        // 1. Sunday check (Allow if student is explicitly scheduled for Sunday piket)
+        
         if ($dateTime->isSunday()) {
             $isOnDutySunday = PiketTeam::where('student_id', $student->id)
                 ->where('day_of_week', 'Sunday')
@@ -38,7 +30,7 @@ class SubmissionValidationService
             }
         }
 
-        // 2. Holiday check
+        
         $isHoliday = Holiday::whereDate('date', $dateStr)->exists();
         if ($isHoliday) {
             return [
@@ -47,8 +39,8 @@ class SubmissionValidationService
             ];
         }
 
-        // 3. Duty check (Student is on duty on this day of week)
-        $dayOfWeek = $dateTime->format('l'); // e.g. Monday, Tuesday
+        
+        $dayOfWeek = $dateTime->format('l'); 
         $isOnDuty = PiketTeam::where('student_id', $student->id)
             ->where('day_of_week', $dayOfWeek)
             ->exists();
@@ -60,7 +52,7 @@ class SubmissionValidationService
             ];
         }
 
-        // 4. Time-window check
+        
         $startTimeStr = AppSetting::where('key', 'upload_start_time')->value('value')
             ?? AppSetting::where('key', 'piket_start_time')->value('value')
             ?? '06:00';
@@ -79,10 +71,10 @@ class SubmissionValidationService
             ];
         }
 
-        // 5. Geofencing check (Haversine distance)
+        
         $schoolLat = (float) (AppSetting::where('key', 'school_latitude')->value('value') ?? -6.826834);
         $schoolLng = (float) (AppSetting::where('key', 'school_longitude')->value('value') ?? 107.137322);
-        $radius = (float) (AppSetting::where('key', 'school_radius')->value('value') ?? 100.0); // in meters
+        $radius = (float) (AppSetting::where('key', 'school_radius')->value('value') ?? 100.0); 
 
         $distance = $this->calculateDistance($latitude, $longitude, $schoolLat, $schoolLng);
 
@@ -98,12 +90,10 @@ class SubmissionValidationService
         ];
     }
 
-    /**
-     * Calculate Haversine distance in meters.
-     */
+    
     private function calculateDistance(float $lat1, float $lon1, float $lat2, float $lon2): float
     {
-        $earthRadius = 6371000; // in meters
+        $earthRadius = 6371000; 
 
         $latFrom = deg2rad($lat1);
         $lonFrom = deg2rad($lon1);

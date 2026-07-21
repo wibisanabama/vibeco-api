@@ -22,17 +22,17 @@ Route::middleware('auth.custom')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::get('/student/profile', [StudentProfileController::class, 'show'])->middleware('role:student');
     
-    // AI Classroom Analysis
+    
     Route::post('/ai/analyze-class', [AiAnalysisController::class, 'analyze']);
     Route::get('/monthly-class-scores', [MonthlyClassScoreController::class, 'index']);
 
-    // Submissions & logs
+    
     Route::post('/piket/submissions', [SubmissionController::class, 'store'])->middleware('role:student');
     Route::get('/piket/submissions', [SubmissionController::class, 'history']);
     Route::get('/piket/submissions/{id}', [SubmissionController::class, 'show']);
     Route::get('/piket/history', [SubmissionController::class, 'history']);
 
-    // Rankings
+    
     Route::get('/rankings', [RankingController::class, 'index']);
     Route::get('/rankings/daily', function (Illuminate\Http\Request $request) {
         $request->merge(['interval' => 'daily']);
@@ -49,7 +49,7 @@ Route::middleware('auth.custom')->group(function () {
     Route::get('/rankings/cleanest-day', [RankingController::class, 'cleanestDay']);
     Route::get('/rankings/class', [RankingController::class, 'cleanestDay']);
 
-    // Schedules
+    
     Route::get('/schedule', [ScheduleController::class, 'index']);
     Route::get('/schedule/my-team', [ScheduleController::class, 'myTeam'])->middleware('role:student');
     Route::get('/piket/today-duty', [ScheduleController::class, 'todayDuty'])->middleware('role:student');
@@ -61,12 +61,12 @@ Route::middleware('auth.custom')->group(function () {
     Route::put('/piket/schedule/{id}', [ScheduleController::class, 'updateSchedule'])->middleware('role:teacher');
     Route::delete('/piket/schedule/{id}', [ScheduleController::class, 'destroySchedule'])->middleware('role:teacher');
 
-    // PLH Teacher Verification
+    
     Route::get('/piket/verification-queue', [VerificationController::class, 'queue'])->middleware('role:teacher:plh');
     Route::post('/piket/verify', [VerificationController::class, 'verify'])->middleware('role:teacher:plh');
     Route::get('/class/monitor', [VerificationController::class, 'monitor'])->middleware('role:teacher');
 
-    // App Settings & Holidays
+    
     Route::get('/settings', [AdminSettingsController::class, 'index']);
     Route::get('/settings/holidays', [AdminSettingsController::class, 'listHolidays']);
     Route::post('/settings/holidays', [AdminSettingsController::class, 'storeHoliday'])->middleware('role:admin');

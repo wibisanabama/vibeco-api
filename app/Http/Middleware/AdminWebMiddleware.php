@@ -10,9 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminWebMiddleware
 {
-    /**
-     * Handle an incoming request.
-     */
+    
     public function handle(Request $request, Closure $next): Response
     {
         if (!Auth::check() || !(Auth::user()->userable instanceof Admin)) {

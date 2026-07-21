@@ -11,9 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthenticateCustom
 {
-    /**
-     * Handle an incoming request.
-     */
+    
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->isMethod('OPTIONS')) {
@@ -23,7 +21,7 @@ class AuthenticateCustom
                 ->header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
         }
 
-        // 1. Clear any cached user state from previous requests (critical for testing)
+        
         Auth::forgetUser();
         
         $sanctumGuard = Auth::guard('sanctum');
@@ -34,12 +32,12 @@ class AuthenticateCustom
             $sanctumGuard->forgetUser();
         }
 
-        // 2. Try token in Authorization header
+        
         $authorization = $request->header('Authorization');
         if ($authorization && str_starts_with($authorization, 'Bearer ')) {
             $token = substr($authorization, 7);
             
-            // Check if it's a JWT (JWT has 3 parts separated by dots)
+            
             if (count(explode('.', $token)) === 3) {
                 $payload = JwtService::validateToken($token);
                 if ($payload) {
@@ -51,7 +49,7 @@ class AuthenticateCustom
                     }
                 }
             } else {
-                // Try Sanctum
+                
                 if ($sanctumGuard->check()) {
                     $user = $sanctumGuard->user();
                     Auth::setUser($user);
@@ -61,7 +59,7 @@ class AuthenticateCustom
             }
         }
 
-        // 3. Try default guard (for actingAs in tests)
+        
         if (Auth::check()) {
             $user = Auth::user();
             $request->setUserResolver(fn() => $user);

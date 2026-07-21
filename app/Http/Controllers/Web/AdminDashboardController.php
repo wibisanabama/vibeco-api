@@ -16,9 +16,7 @@ use Carbon\Carbon;
 
 class AdminDashboardController extends Controller
 {
-    /**
-     * Dashboard overview panel.
-     */
+    
     public function index()
     {
         $stats = [
@@ -36,9 +34,7 @@ class AdminDashboardController extends Controller
         return view('admin.dashboard', compact('stats', 'recentSubmissions'));
     }
 
-    /**
-     * Manage classes page.
-     */
+    
     public function classes()
     {
         $classes = SchoolClass::with('homeroomTeacher')->orderBy('name', 'asc')->get();
@@ -47,9 +43,7 @@ class AdminDashboardController extends Controller
         return view('admin.classes', compact('classes', 'teachers'));
     }
 
-    /**
-     * Store or update a class.
-     */
+    
     public function storeClass(Request $request)
     {
         $request->validate([
@@ -71,27 +65,21 @@ class AdminDashboardController extends Controller
         return redirect()->route('admin.classes')->with('success', 'Kelas berhasil disimpan.');
     }
 
-    /**
-     * Delete a class.
-     */
+    
     public function deleteClass($id)
     {
         SchoolClass::findOrFail($id)->delete();
         return redirect()->route('admin.classes')->with('success', 'Kelas berhasil dihapus.');
     }
 
-    /**
-     * Manage teachers page.
-     */
+    
     public function teachers()
     {
         $teachers = Teacher::with('homeroomClass')->orderBy('name', 'asc')->get();
         return view('admin.teachers', compact('teachers'));
     }
 
-    /**
-     * Store a teacher and create login account.
-     */
+    
     public function storeTeacher(Request $request)
     {
         $request->validate([
@@ -117,9 +105,7 @@ class AdminDashboardController extends Controller
         return redirect()->route('admin.teachers')->with('success', 'Guru dan akun login berhasil didaftarkan.');
     }
 
-    /**
-     * Toggle teacher PLH role.
-     */
+    
     public function togglePlh($id)
     {
         $teacher = Teacher::findOrFail($id);
@@ -128,22 +114,18 @@ class AdminDashboardController extends Controller
         return redirect()->route('admin.teachers')->with('success', 'Status PLH Guru berhasil diubah.');
     }
 
-    /**
-     * Delete a teacher.
-     */
+    
     public function deleteTeacher($id)
     {
         $teacher = Teacher::findOrFail($id);
-        // Delete corresponding polymorphic User first
+        
         User::where('userable_type', Teacher::class)->where('userable_id', $teacher->id)->delete();
         $teacher->delete();
 
         return redirect()->route('admin.teachers')->with('success', 'Guru dan akun login berhasil dihapus.');
     }
 
-    /**
-     * Manage students page.
-     */
+    
     public function students(Request $request)
     {
         $query = Student::with('schoolClass');
@@ -156,9 +138,7 @@ class AdminDashboardController extends Controller
         return view('admin.students', compact('students', 'classes'));
     }
 
-    /**
-     * Store a student and create login account.
-     */
+    
     public function storeStudent(Request $request)
     {
         $request->validate([
@@ -184,9 +164,7 @@ class AdminDashboardController extends Controller
         return redirect()->route('admin.students')->with('success', 'Siswa dan akun login berhasil didaftarkan.');
     }
 
-    /**
-     * Delete a student.
-     */
+    
     public function deleteStudent($id)
     {
         $student = Student::findOrFail($id);
@@ -196,9 +174,7 @@ class AdminDashboardController extends Controller
         return redirect()->route('admin.students')->with('success', 'Siswa dan akun login berhasil dihapus.');
     }
 
-    /**
-     * Manage app settings & holidays.
-     */
+    
     public function settings()
     {
         $settings = [
@@ -214,9 +190,7 @@ class AdminDashboardController extends Controller
         return view('admin.settings', compact('settings', 'holidays'));
     }
 
-    /**
-     * Update app settings.
-     */
+    
     public function updateSettings(Request $request)
     {
         $request->validate([
@@ -234,9 +208,7 @@ class AdminDashboardController extends Controller
         return redirect()->route('admin.settings')->with('success', 'Konfigurasi parameter berhasil diperbarui.');
     }
 
-    /**
-     * Add a holiday.
-     */
+    
     public function storeHoliday(Request $request)
     {
         $request->validate([
@@ -249,9 +221,7 @@ class AdminDashboardController extends Controller
         return redirect()->route('admin.settings')->with('success', 'Hari libur berhasil ditambahkan.');
     }
 
-    /**
-     * Delete a holiday.
-     */
+    
     public function deleteHoliday($id)
     {
         Holiday::findOrFail($id)->delete();

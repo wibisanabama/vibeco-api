@@ -22,7 +22,7 @@ class EditTeacher extends EditRecord
 
     protected function afterSave(): void
     {
-        /** @var Teacher $teacher */
+        
         $teacher = $this->record;
         $user = $teacher->user;
 
