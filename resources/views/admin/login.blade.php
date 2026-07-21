@@ -42,7 +42,7 @@
             max-width: 420px;
             background: var(--bg-card);
             backdrop-filter: blur(16px);
-            border: 1px solid var(--border-color);
+            border: none;
             border-radius: 16px;
             padding: 40px;
             box-shadow: none; /* No shadow */
@@ -83,7 +83,7 @@
             width: 100%;
             padding: 12px 16px;
             background-color: rgba(9, 24, 15, 0.5);
-            border: 1px solid var(--border-color);
+            border: 1px solid transparent;
             border-radius: 8px;
             color: #ffffff;
             font-size: 14px;
