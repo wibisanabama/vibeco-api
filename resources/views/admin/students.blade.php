@@ -121,7 +121,7 @@
             
             <form action="{{ route('admin.students') }}" method="GET" style="display: flex; gap: 8px;">
                 <select name="school_class_id" style="padding: 6px 12px; width: auto; font-size: 13px;" onchange="this.form.submit()">
-                    <option value="">-- Semua Kelas --</option>
+                    <option value="">Semua Kelas</option>
                     @foreach($classes as $class)
                         <option value="{{ $class->id }}" {{ request('school_class_id') == $class->id ? 'selected' : '' }}>
                             Kelas {{ $class->name }}
@@ -186,7 +186,7 @@
             <div class="form-group">
                 <label for="student-class">Penempatan Kelas</label>
                 <select id="student-class" name="school_class_id" required>
-                    <option value="">-- Pilih Kelas --</option>
+                    <option value="">Pilih Kelas</option>
                     @foreach($classes as $class)
                         <option value="{{ $class->id }}">{{ $class->name }}</option>
                     @endforeach
