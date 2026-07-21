@@ -91,18 +91,6 @@
                 top: 100%;
             }
         }
-
-        @keyframes pulse-slow {
-            0%, 100% {
-                opacity: 0.1;
-                transform: scale(1);
-            }
-            50% {
-                opacity: 0.2;
-                transform: scale(1.15);
-            }
-        }
-
         .scanner-line {
             height: 3px;
             background: linear-gradient(to right, transparent, #22c55e, transparent);
@@ -111,25 +99,8 @@
             width: 100%;
             animation: scan-line-movement 3.5s ease-in-out infinite;
         }
-
-
-
-
-
         .flow-line {
             background: rgba(34, 197, 94, 0.2);
-        }
-
-        /* Scroll Animate Classes */
-        .fade-in-element {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .fade-in-element.visible {
-            opacity: 1;
-            transform: translateY(0);
         }
     </style>
 </head>
@@ -202,7 +173,7 @@
         </section>
 
         <!-- 2. Tentang Project & Latar Belakang Section -->
-        <section id="tentang" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16 fade-in-element">
+        <section id="tentang" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Tentang Project</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Solusi AI Penjaga Kebersihan Kelas</h2>
@@ -256,7 +227,7 @@
         </section>
 
         <!-- 3. Fitur Utama Section -->
-        <section id="fitur" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16 fade-in-element">
+        <section id="fitur" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Fitur Unggulan</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Sistem Cerdas Penuh Inovasi</h2>
@@ -314,7 +285,7 @@
         </section>
 
         <!-- 4. Cara Kerja Section -->
-        <section id="cara" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16 fade-in-element">
+        <section id="cara" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Alur Sistem</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Bagaimana VibEco Bekerja?</h2>
@@ -361,7 +332,7 @@
         </section>
 
         <!-- 5. Arsitektur Sistem Section -->
-        <section id="arsitektur" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16 fade-in-element">
+        <section id="arsitektur" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Sistem Infrastruktur</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Arsitektur Data Alir VibEco</h2>
@@ -442,7 +413,7 @@
         </section>
 
         <!-- 7. Tim Pengembang & Kompetisi Section -->
-        <section id="tim" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16 fade-in-element">
+        <section id="tim" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center scroll-mt-20 space-y-16">
             <div class="text-center space-y-3">
                 <span class="text-ecoGreen-400 text-xs font-bold uppercase tracking-widest block font-outfit">Tim Pengembang</span>
                 <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight font-outfit">Di Balik VibEco</h2>
@@ -521,26 +492,7 @@
 
     <!-- JavaScript Carousel & Animations -->
     <script>
-        // Scroll Animations (Intersection Observer)
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
         document.addEventListener('DOMContentLoaded', () => {
-            // Observe elements for animations
-            document.querySelectorAll('.fade-in-element').forEach(el => {
-                observer.observe(el);
-            });
-
             // Scroll Spy to highlight active nav link
             const sections = document.querySelectorAll('section[id]');
             const navLinks = document.querySelectorAll('nav a');
