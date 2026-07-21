@@ -1,88 +1,124 @@
-# SmartClean API (Vibeco-API)
+# SmartClean API (vibeco-api)
 
-SmartClean (ZieClean) adalah sistem manajemen kebersihan piket berbasis AI yang diimplementasikan di SMKN 1 Cianjur. Repositori ini berisi **Laravel Backend API** yang digunakan untuk mendukung aplikasi mobile siswa (SmartClean Siswa), aplikasi mobile guru (SmartClean Guru), dan menyediakan panel administrasi berbasis web.
+SmartClean is an AI-powered cleanliness monitoring and management system designed for SMKN 1 Cianjur. This repository contains the Laravel backend REST API that supports the student mobile app, teacher mobile app, and the web administration panel.
 
----
+## Features
 
-## Fitur Utama
+- Polymorphic Authentication: Unified login gateway utilizing JWT (JSON Web Tokens) for students (NIS), teachers (NIP), and session-based auth for administrators (Email).
+- AI Cleanliness Scoring: Automated image analysis using the Google Gemini Pro Vision API to evaluate classroom cleanliness and provide structured feedback.
+- Piket Schedule Management: Homeroom teachers can manage daily piket shifts, student assignments, and weekly class rosters.
+- Real-time Leaderboard: Automating scoring aggregates (daily, weekly, monthly) to rank classroom cleanliness performance.
+- Verification Workflow: Dedicated review queue for PLH teachers to approve, reject, or manually adjust AI cleanliness scores.
+- Administration Control Panel: Web dashboard powered by Filament v3 for managing school classes, students, teachers, holidays, and settings.
 
-- **Autentikasi Multi-User**: Autentikasi terpisah untuk Admin (Web), Guru (Mobile), dan Siswa (Mobile) menggunakan JWT custom dan session.
-- **AI Cleanliness Scanner**: Analisis foto kebersihan kelas secara otomatis menggunakan Gemini AI API.
-- **Piket Schedule Management**: Pengaturan jadwal piket harian kelas.
-- **Real-time Leaderboard & Scoring**: Kalkulasi otomatis skor kebersihan harian/bulanan kelas berdasarkan penilaian AI dan verifikasi guru.
-- **Verification Queue**: Sistem antrean bagi guru untuk melakukan verifikasi hasil piket siswa.
-- **Filament Admin Panel**: Dashboard admin berbasis web untuk mengelola data kelas, siswa, guru, jadwal libur, dan riwayat submit kebersihan.
+## Technology Stack
 
----
+- Core Framework: Laravel 11.x
+- Admin Interface: Filament v3
+- Tokens & Auth: Firebase PHP-JWT (JWT-based API authentication)
+- AI Engine: Google Gemini API (Google Generative Language SDK)
+- Database: MySQL / MariaDB (production), SQLite (testing)
 
-## Tech Stack
+## Prerequisites
 
-- **Framework**: Laravel 11.x
-- **Admin Panel**: Filament v3
-- **Autentikasi**: Firebase PHP-JWT & Laravel Sanctum
-- **Integrasi AI**: Gemini AI (Google Generative Language API)
-- **Database**: MySQL / MariaDB
+- PHP >= 8.2 (required extensions: pdo_mysql, openssl, mbstring, xml, gd, zip)
+- Composer >= 2.0
+- MySQL >= 8.0 or MariaDB >= 10.4
 
----
+## Getting Started
 
-## Persyaratan Sistem
+### 1. Repository Setup
 
-- PHP >= 8.2
-- Composer
-- Ekstensi PHP yang dibutuhkan Laravel (PDO, OpenSSL, Mbstring, XML, GD, dll.)
-- MySQL/MariaDB
+Clone the repository and enter the directory:
 
----
-
-## Panduan Instalasi & Setup
-
-### 1. Clone Repositori
 ```bash
 git clone https://github.com/wibisanabama/vibeco-api.git
 cd vibeco-api
 ```
 
-### 2. Install Dependencies
+### 2. Dependency Installation
+
+Install backend PHP packages using Composer:
+
 ```bash
 composer install
 ```
 
-### 3. Setup Environment File
-Salin file `.env.example` ke `.env` dan konfigurasikan database serta API Key Anda:
+### 3. Environment Configuration
+
+Copy the example configuration file:
+
 ```bash
 cp .env.example .env
 ```
-Sesuaikan konfigurasi berikut di `.env`:
+
+Configure your local database and API credentials in `.env`:
+
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=nama_database_anda
-DB_USERNAME=username_database_anda
-DB_PASSWORD=password_database_anda
+DB_DATABASE=your_database_name
+DB_USERNAME=your_database_user
+DB_PASSWORD=your_database_password
 
-GEMINI_API_KEY=api_key_gemini_anda
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-### 4. Generate Application Key
+### 4. Key Generation
+
+Generate the application encryption key:
+
 ```bash
 php artisan key:generate
 ```
 
-### 5. Jalankan Migrasi & Seeder
-Buat skema database dan isi data awal dummy (kelas Romawi X, XI, XII, 5 guru acak, dan 45 siswa jadwal terdistribusi):
+### 5. Database Migration and Seeding
+
+Run database migrations and seed default values:
+
 ```bash
 php artisan migrate --seed
 ```
 
-### 6. Menjalankan Server Lokal
+Note on Seeder Behavior:
+- Testing Environment: Seeds static E2E test data (homeroom teachers, Plh teachers, test students, and fixed app settings).
+- Development/Production Environment: Seeds randomized student datasets, SMKN 1 Cianjur class structures (X, XI, XII), and distributed piket schedules.
+
+### 6. Local Server Execution
+
+Start the Laravel development server:
+
 ```bash
 php artisan serve
 ```
-API Anda akan berjalan di `http://127.0.0.1:8000`.
 
----
+The API endpoints will be accessible at `http://127.0.0.1:8000`.
 
-## Lisensi
+## Testing
 
-Proyek ini dirilis di bawah lisensi [MIT](LICENSE).
+Run the automated test suite to verify endpoint integrations:
+
+```bash
+php artisan test
+```
+
+The test suite consists of 116 tests covering:
+- Authentication & RBAC (Student, Homeroom Teacher, PLH Teacher, Administrator)
+- Image upload, geolocation geofencing, time-window checking, and holiday blocking rules
+- Score verification workflows and automated weekly/monthly leaderboard updates
+
+## Deployment
+
+Deployments are executed to the production FTP server by packaging the cleaned repository assets:
+
+1. Stage and commit changes in Git.
+2. Push commits to the `main` branch.
+3. Run the deployment script to pack and upload assets:
+   ```bash
+   python scratch/deploy_ftp.py
+   ```
+
+## License
+
+This project is open-sourced software licensed under the [MIT license](LICENSE).
