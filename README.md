@@ -176,6 +176,10 @@ To deploy changes to the live production server via FTP deployment automation:
 
 ---
 
-## License
+## Copyright & License Notice
 
-This project is licensed under the MIT License.
+Copyright (c) 2026 Wibisanabama. All Rights Reserved.
+
+This software and associated documentation files are proprietary and confidential. Developed specifically for the LKSN AI 2026 competition, this repository is made publicly available strictly for portfolio presentation, code review, and educational demonstration purposes. 
+
+No permission is granted to copy, modify, merge, publish, distribute, sublicense, sell, host, or reuse any portion of this codebase for commercial or non-commercial purposes without explicit prior written consent from the copyright holder.
