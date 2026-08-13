@@ -178,6 +178,6 @@ To deploy changes to the live production server via FTP deployment automation:
 
 ## License
 
-Copyright (c) 2026 Wibisanabama. All rights reserved.
+Copyright 2026. All rights reserved.
 
 This repository is published for portfolio display purposes only. Unauthorized copying, modification, distribution, or reuse of this code is strictly prohibited.
