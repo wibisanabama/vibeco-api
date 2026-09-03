@@ -1,183 +1,135 @@
-# SmartClean API (VibEco Backend)
+# VibEco API
 
-SmartClean API is a robust backend RESTful service and administrative panel designed for managing and monitoring school classroom cleanliness using artificial intelligence at SMKN 1 Cianjur. Built on Laravel, the system processes multimodal cleanliness inspection reports, enforces geofencing and operational time windows, calculates real-time class cleanliness leaderboards, and provides role-based administrative workflows for students, teachers, and school administrators.
+Backend sistem pengelolaan kebersihan kelas di SMKN 1 Cianjur. Menyediakan REST API untuk aplikasi Flutter siswa dan guru, serta panel administrasi berbasis web.
 
----
+## Fitur
 
-## Technical Features
+- Autentikasi siswa, guru, dan administrator.
+- Pengelolaan kelas, siswa, guru, jadwal piket, dan hari libur.
+- Pengiriman laporan dengan 3–5 foto, koordinat lokasi, dan data kehadiran.
+- Validasi jadwal piket, jam unggah, radius sekolah, dan satu laporan per kelas per hari.
+- Penilaian foto kelas melalui Google Gemini.
+- Verifikasi laporan oleh guru PLH: menyetujui, menolak, atau menyesuaikan skor.
+- Riwayat laporan, monitoring kelas, dan peringkat harian, mingguan, serta bulanan.
 
-- **Polymorphic Authentication Gateway**: Unified API authentication leveraging JSON Web Tokens (JWT) for mobile clients (Students using NIS, Teachers using NIP) alongside session-based web authentication for administrators.
-- **Automated AI Cleanliness Assessment**: Integration with Google Gemini Vision API (`gemini-2.0-flash`) for automated visual inspection of submitted classroom photos, evaluating cleanliness levels, identifying waste items, and generating structured scoring metrics.
-- **Geofencing & Operational Time Enforcement**: Real-time GPS coordinate validation ensuring reports are submitted within designated school boundary radius and allowed operational hours (06:00 - 18:00 WIB), blocking submissions on registered holidays.
-- **Verification & Approval Workflow**: Review pipeline for Pembina Lingkungan Hidup (PLH) teachers to inspect AI-generated scores, approve or reject submissions, adjust scores, and add feedback.
-- **Automated Ranking & Score Aggregation**: Dynamic background score computation providing daily, weekly, and monthly cleanliness leaderboards per class.
-- **Administrative Control Panel**: Web-based administration interface for managing classes, students, teachers, duty schedules, holiday calendars, geofence radius, and submission time windows.
+## Teknologi
 
----
+- PHP 8.2 atau lebih baru dan Laravel 12.
+- MySQL atau MariaDB.
+- Laravel Sanctum dan layanan JWT internal untuk autentikasi API.
+- Filament 3 dan Blade untuk antarmuka administrasi.
+- Pest dan PHPUnit untuk pengujian.
 
-## Technology Stack
+## Persyaratan
 
-- **Framework**: Laravel 12.x
-- **Runtime**: PHP 8.2+
-- **Database Engine**: MySQL 8.0+ / MariaDB 10.4+ (Production), SQLite (Testing)
-- **Authentication**: Custom JWT Service (Firebase PHP-JWT) & Laravel Sanctum
-- **AI Integration**: Google Gemini API (Google Generative AI SDK)
-- **Frontend / Landing Page**: Blade Templates & Tailwind CSS
+- PHP beserta ekstensi yang dibutuhkan Composer dan driver database yang digunakan.
+- Composer 2.
+- MySQL atau MariaDB yang sudah berjalan.
+- API key Google Gemini untuk penilaian foto.
+- Ekstensi PDO SQLite untuk menjalankan pengujian.
 
----
+## Instalasi Lokal
 
-## Prerequisites
+1. Clone repositori dan pasang dependensi:
 
-Ensure the target environment meets the following requirements before installation:
-
-- **PHP**: Version 8.2 or higher
-- **PHP Extensions**: `pdo_mysql`, `openssl`, `mbstring`, `xml`, `gd`, `zip`, `curl`, `json`
-- **Composer**: Version 2.5 or higher
-- **Database**: MySQL 8.0+, MariaDB 10.4+, or SQLite 3
-
----
-
-## Environment Configuration
-
-Create the local environment configuration file from the provided template:
-
-```bash
-cp .env.example .env
-```
-
-Configure the essential environment variables in `.env`:
-
-```env
-APP_NAME=SmartClean
-APP_ENV=local
-APP_KEY=
-APP_DEBUG=true
-APP_URL=http://localhost:8000
-
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=smartclean_db
-DB_USERNAME=root
-DB_PASSWORD=
-
-JWT_SECRET=your_jwt_secret_key_here
-
-GEMINI_API_KEY=your_google_gemini_api_key_here
-```
-
-Generate the application encryption key:
-
-```bash
-php artisan key:generate
-```
-
----
-
-## Installation & Setup
-
-1. **Clone Repository**:
-   ```bash
+   ```sh
    git clone https://github.com/wibisanabama/vibeco-api.git
    cd vibeco-api
-   ```
-
-2. **Install Dependencies**:
-   ```bash
    composer install
    ```
 
-3. **Run Database Migrations & Seeders**:
-   ```bash
-   php artisan migrate --seed
+2. Salin konfigurasi lingkungan:
+
+   ```sh
+   cp .env.example .env
    ```
 
-4. **Start Development Server**:
-   ```bash
+   Pada PowerShell, gunakan `Copy-Item .env.example .env`.
+
+3. Buat database kosong bernama `vibeco_api`. Sesuaikan konfigurasi berikut di `.env`:
+
+   ```dotenv
+   APP_NAME=VibEco
+   APP_URL=http://127.0.0.1:8000
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=vibeco_api
+   DB_USERNAME=your_database_user
+   DB_PASSWORD=your_database_password
+
+   GEMINI_API_KEY=your_gemini_api_key
+   GEMINI_MODEL=your_gemini_model
+   ```
+
+   Ganti nilai placeholder dengan konfigurasi lokal. Isi `GEMINI_MODEL` dengan ID model yang tersedia untuk API key Anda. Jangan commit file `.env`.
+
+4. Buat application key, tabel database, dan tautan penyimpanan foto:
+
+   ```sh
+   php artisan key:generate
+   php artisan migrate
+   php artisan storage:link
+   ```
+
+5. Jalankan server:
+
+   ```sh
    php artisan serve
    ```
-   The server will be available at `http://127.0.0.1:8000`.
 
----
+   Aplikasi tersedia di `http://127.0.0.1:8000`, API di `/api`, dan panel admin di `/admin`.
 
-## API Endpoints Reference
+### Data Awal
 
-### Authentication
-- `POST /api/login` - General login endpoint
-- `POST /api/student/login` - Student login via NIS
-- `POST /api/teacher/login` - Teacher login via NIP
-- `POST /api/logout` - Invalidate current session/token (Authenticated)
-- `GET /api/me` - Fetch authenticated user details
+Untuk mengisi data awal pada database pengembangan baru:
 
-### Submissions & Inspection
-- `POST /api/piket/submissions` - Submit classroom cleanliness photos with GPS coordinates (Student)
-- `GET /api/piket/submissions` - Retrieve submission history
-- `GET /api/piket/submissions/{id}` - Retrieve details of a specific submission
+```sh
+php artisan db:seed
+```
 
-### Schedule & Duty Management
-- `GET /api/schedule` - Fetch global duty schedule
-- `GET /api/schedule/my-team` - Fetch duty team for logged-in student (Student)
-- `GET /api/piket/today-duty` - Check if logged-in student has duty today (Student)
-- `POST /api/piket/class-schedule` - Update class duty schedule (Teacher)
+Seeder menghapus data pengguna, kelas, jadwal, laporan, dan skor yang sudah ada sebelum mengisi ulang. Jangan jalankan pada database yang datanya perlu dipertahankan. Tinjau `database/seeders/DatabaseSeeder.php` dan ubah kredensial akun bawaan sebelum digunakan di luar pengembangan lokal.
 
-### Leaderboard & Rankings
-- `GET /api/rankings` - Fetch overall class cleanliness rankings
-- `GET /api/rankings/daily` - Fetch daily rankings
-- `GET /api/rankings/weekly` - Fetch weekly rankings
-- `GET /api/rankings/monthly` - Fetch monthly rankings
+## Penggunaan API
 
-### Verification & Monitoring (PLH / Teachers)
-- `GET /api/piket/verification-queue` - Fetch pending verification queue (PLH Teacher)
-- `POST /api/piket/verify` - Approve, reject, or adjust submission score (PLH Teacher)
-- `GET /api/class/monitor` - Monitor class performance history (Teacher)
+Endpoint login tersedia tanpa token:
 
-### Settings & Configuration (Admin)
-- `GET /api/settings` - Fetch application settings (Geofence, time windows)
-- `POST /api/settings/geofence` - Update school geofence latitude, longitude, and radius (Admin)
-- `POST /api/settings/time-window` - Update allowed submission start and end times (Admin)
-- `GET /api/settings/holidays` - List registered holidays
-- `POST /api/settings/holidays` - Add new holiday (Admin)
-- `DELETE /api/settings/holidays/{id}` - Remove holiday (Admin)
+- `POST /api/login`: menerima NIS, NIP, atau email beserta password; menghasilkan token Sanctum.
+- `POST /api/student/login`: menerima NIS dan password; menghasilkan JWT.
+- `POST /api/teacher/login`: menerima NIP dan password; menghasilkan JWT.
 
----
+Endpoint lain memerlukan header `Authorization: Bearer <token>`. Hak akses tambahan mengikuti peran pengguna.
 
-## Testing & Quality Assurance
+Rute utama mencakup `/api/piket/submissions`, `/api/schedule`, `/api/rankings`, `/api/piket/verification-queue`, dan `/api/settings`. Definisi lengkap tersedia di `routes/api.php`.
 
-Automated unit and integration tests are powered by PHPUnit and Pest PHP.
+Untuk melihat daftar rute:
 
-Run the test suite:
+```sh
+php artisan route:list --path=api
+```
 
-```bash
+## Pengujian
+
+```sh
 php artisan test
 ```
 
-The automated test suite covers 116+ test cases including:
-- Authentication & Role-Based Access Control (RBAC)
-- Geofencing coordinate distance calculation & boundary checks
-- Submission time window and holiday restriction validation
-- Automated score aggregation and leaderboard updates
-- Verification workflow permissions and state changes
+Konfigurasi `phpunit.xml` menggunakan SQLite in-memory. Pengujian mencakup autentikasi, jadwal, unggah laporan, penilaian AI, verifikasi, peringkat, dan administrasi.
 
----
+## Struktur Proyek
 
-## Deployment Workflow
+- `app/Http/Controllers/Api/`: endpoint API.
+- `app/Http/Controllers/Web/`: halaman administrasi Blade.
+- `app/Filament/`: resource dan halaman panel Filament.
+- `app/Models/`: model, relasi, dan perhitungan skor kelas.
+- `app/Services/`: integrasi AI, JWT, dan validasi laporan.
+- `database/`: migrasi, factory, dan seeder.
+- `routes/`: definisi rute API dan web.
+- `tests/`: pengujian otomatis.
 
-To deploy changes to the live production server via FTP deployment automation:
+## Hak Penggunaan
 
-1. Verify all automated tests pass locally:
-   ```bash
-   php artisan test
-   ```
-2. Ensure working directory changes are committed.
-3. Execute the deployment script:
-   ```bash
-   python scratch/ftp_deploy.py
-   ```
+Copyright 2026. Seluruh hak dilindungi.
 
----
-
-## License
-
-Copyright 2026. All rights reserved.
-
-This repository is published for portfolio display purposes only. Unauthorized copying, modification, distribution, or reuse of this code is strictly prohibited.
+Repositori ini dipublikasikan untuk portofolio. Penyalinan, modifikasi, distribusi, atau penggunaan ulang kode tanpa izin tidak diperbolehkan.
